@@ -1,0 +1,8 @@
+/build/
+/out/
+__pycache__/
+*.pyc
+.env
+/video/work/
+/video/out/
+/video/*.mp4
