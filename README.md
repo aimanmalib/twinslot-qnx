@@ -112,7 +112,7 @@ My target is the QNX 8.0 quick start image for x86_64 (QNX SDP 8.0), running in 
 ```sh
 bash scripts/qnx-sync.sh    # copy git HEAD to ~/twinslot/src on the target
 bash scripts/qnx-build.sh   # make qnx there, with the target's own clang
-bash scripts/qnx-run.sh     # play every scenario, bring back results/qnx/*.jsonl and RUN.md
+bash scripts/qnx-run.sh     # play every scenario, bring back one JSON-lines file per run
 ```
 
 Each run is checked against its scenario by `tools/qnx_results.py`. Only `ts-launch` starts with `sudo -n`, and it drops back to the user before it starts anything. At the end the run stops only the pids it recorded. Two trial scenarios in `scenarios/trial/` carry a correctly signed version 2 that crashes (`v2-bad`) or never reports healthy (`v2-silent`); on QNX both must roll back. The kit is tested on the host with a stand-in for `ts-launch` ([ADR 0008](docs/decisions/0008-target-run-kit.md)); the first target run is next. CI runs host tests only; no QNX software is used in CI.
