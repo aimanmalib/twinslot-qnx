@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
-# Shared by scripts/qnx-on-target.sh and qnx-cut-on-target.sh (sourced, POSIX
-# sh, ON the QNX target, from the work folder). Sets top, src, bin, devdir,
+# Shared by scripts/qnx-on-target.sh, qnx-cut-on-target.sh and
+# qnx-attacker-on-target.sh (sourced, POSIX sh, ON the QNX target, from the
+# work folder). Sets top, src, bin, devdir,
 # limit, sudo and run=$top/run/$1, and gives:
 #   tl_json TEXT             TEXT with \ and " escaped for a JSON string
-#   tl_header NAME [EXTRA]   the run header line (host name replaced, no time)
+#   tl_header NAME [EXTRA]   the run header line (host name replaced, no time;
+#                            the host script it names = $tl_script)
 #   tl_init SCEN             a fresh device in $run/dev for scenario SCEN
 #   tl_launch TAG ARGS...    start ts-launch in the background; its events go
 #                            to $run/TAG.events, its exit code to $run/TAG.rc
@@ -34,9 +36,9 @@ tl_json() {
 }
 
 tl_header() {
-    printf '{"event":"run","target":"qnx","system":"%s","repo":"%s","scenario":"%s","script":"scripts/qnx-run.sh"%s}\n' \
+    printf '{"event":"run","target":"qnx","system":"%s","repo":"%s","scenario":"%s","script":"%s"%s}\n' \
         "$(tl_json "$(uname -a | awk '{ $2 = "qnx-target"; print }')")" \
-        "$(cat "$src/REVISION" 2> /dev/null || echo unknown)" "$(tl_json "$1")" "${2:-}"
+        "$(cat "$src/REVISION" 2> /dev/null || echo unknown)" "$(tl_json "$1")" "${tl_script:-scripts/qnx-run.sh}" "${2:-}"
 }
 
 tl_init() {

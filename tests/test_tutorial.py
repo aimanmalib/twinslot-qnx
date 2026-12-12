@@ -3,22 +3,15 @@
 its attack is accepted, its patch applies and builds, the same attack is then refused
 with the output the page shows, and the seven committed scenarios keep their verdicts."""
 import pathlib
-import re
 import shutil
 import subprocess
 import tempfile
 import unittest
 
 from tests.helpers import CRYPTO, ROOT
+from tools.codelab import PAGE as PAGE_FILE, block
 
-PAGE = (ROOT / "docs" / "tutorial.md").read_text()
-
-
-def block(marker):
-    m = re.search(r"<!-- codelab:%s -->\n```\w+\n(.*?)```" % marker, PAGE, re.S)
-    if m is None:
-        raise AssertionError("docs/tutorial.md has no codelab:%s block" % marker)
-    return m.group(1)
+PAGE = PAGE_FILE.read_text()
 
 
 def run(cwd, *cmd, stdin=None):

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# Shared by scripts/qnx-sync.sh, qnx-build.sh and qnx-run.sh (sourced, not run).
+# Shared by scripts/qnx-sync.sh, qnx-build.sh, qnx-run.sh and qnx-attacker.sh
+# (sourced, not run).
 #
 # The target is reached over SSH as a normal user. Settings (environment):
 #   TS_QNX_HOST    SSH host or alias of the QNX 8.0 target    (default qnx-target)
@@ -33,4 +34,19 @@ tq_home() {
 # tq CMD: run CMD on the target inside the work folder.
 tq() {
     tq_home "cd '$TS_QNX_DIR' && $*"
+}
+
+# tq_require_head: stop unless this is a git checkout whose HEAD is the commit
+# qnx-sync.sh copied to the target (src/REVISION). Sets head.
+tq_require_head() {
+    if ! head=$(git rev-parse HEAD 2> /dev/null); then
+        echo "not a git checkout: $(basename "$0") compares the target with HEAD; run scripts/qnx-sync.sh from a clone" >&2
+        exit 2
+    fi
+    local remote
+    remote=$(tq 'cat src/REVISION' || true)
+    if [ "$remote" != "$head" ]; then
+        echo "the target has '${remote:-nothing}', not HEAD $head: run scripts/qnx-sync.sh and qnx-build.sh" >&2
+        exit 2
+    fi
 }

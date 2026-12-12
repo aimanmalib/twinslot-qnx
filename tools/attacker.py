@@ -10,8 +10,9 @@ update check (build/host/bin/ts-verify). Python standard library only.
       TWINSLOT_LLM_URL, TWINSLOT_LLM_MODEL and TWINSLOT_LLM_KEY; without them it
       prints a message and exits 0. Every proposal is checked against the
       operation schema (tools/attacker_ops.py) and dropped when it fails.
-  attacker.py replay [--corpus FILE] [--bin DIR] [--report-dir DIR]
+  attacker.py replay [--corpus FILE] [--bin DIR] [--report-dir DIR] [--jsonl]
       run every package through ts-verify; write REPORT.md and report.json.
+      --jsonl also prints one line per package (scripts/qnx-attacker.sh).
       Exit 1 when a mutated package is accepted or the control is not.
 
 Each package lists operations on a copy of scenarios/attacks/update-ok. The
@@ -188,11 +189,14 @@ def replay(args):
             v = run_verify(args.bin, dest)
             results.append({"id": p["id"], "origin": p["origin"], "ops": [o["op"] for o in p["ops"]],
                             "verdict": v["verdict"], "reason": v["reason"]})
+            if args.jsonl:
+                print(line(dict(results[-1], event="package")), flush=True)
     rel = corpus.resolve().relative_to(ROOT) if corpus.resolve().is_relative_to(ROOT) else corpus.name
     summary = report.summarize(header, str(rel), hashlib.sha256(corpus.read_bytes()).hexdigest(), results)
     report.write(pathlib.Path(args.report_dir), summary, packages, EXAMPLES)
     print("attacker: %d packages, %d rejected, %d mutated accepted, control %s" % (
-        summary["packages"], summary["rejected"], summary["mutated_accepted"], summary["control"]))
+        summary["packages"], summary["rejected"], summary["mutated_accepted"], summary["control"]),
+        file=sys.stderr if args.jsonl else sys.stdout)
     return 0 if summary["mutated_accepted"] == 0 and summary["control"] == "ACCEPTED" else 1
 
 
@@ -212,6 +216,7 @@ def main(argv=None):
     r.add_argument("--corpus", default=str(CORPUS))
     r.add_argument("--bin", default=str(ROOT / "build" / "host" / "bin"))
     r.add_argument("--report-dir", default=str(REPORT_DIR))
+    r.add_argument("--jsonl", action="store_true", help="one JSON line per package on stdout")
     args = ap.parse_args(argv)
     return {"mutate": mutate, "llm": llm, "replay": replay}[args.cmd](args)
 
