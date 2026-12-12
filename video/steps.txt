@@ -1,0 +1,30 @@
+# The demo video's terminal take, played by video/play.sh (video/record.sh records it).
+# One command per line, typed and really run against the QNX 8.0 target.
+# "@mark NAME" notes where a part starts, "@wait N" holds the screen for N seconds,
+# "@say TEXT" prints a dim comment line.
+@wait 1
+@mark system
+bash scripts/qnx-show.sh --system
+@mark attacks
+@say six attacks on the update, each one a scenario in scenarios/attacks/
+bash scripts/qnx-show.sh --brief freeze rollback mix-and-match arbitrary-software endless-data partial-key
+@wait 3
+@mark update
+bash scripts/qnx-show.sh update-ok
+@wait 2
+@mark cut
+@say the same update, with kill -9 sent to ts-agent at crash point 4
+bash scripts/qnx-show.sh --cut update-ok 4
+@wait 2
+@mark rollback
+@say version 2 crashes on its trial boot
+bash scripts/qnx-show.sh v2-bad
+@wait 2
+@mark eacces
+@say another process writes /dev/twinslot/active during the update
+bash scripts/qnx-show.sh eacces
+@wait 2
+@mark attacker
+bash scripts/qnx-show.sh --attacker
+@wait 3
+@mark end

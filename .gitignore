@@ -6,3 +6,4 @@ __pycache__/
 /video/work/
 /video/out/
 /video/*.mp4
+/video/assets/*.mp4
