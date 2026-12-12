@@ -45,10 +45,13 @@ tests only; no QNX software is used in CI.
 
 ## Cryptography
 
-I do not write crypto primitives. Ed25519 and SHA-512 come from
-[Monocypher](https://monocypher.org/) 4.0.2 and JSON parsing from
-[jsmn](https://github.com/zserge/jsmn) 1.1.0, both vendored unchanged in `third_party/vendor/`
-with their licences. Versions and checksums are in `third_party/VERSIONS`.
+I do not write crypto primitives. Ed25519 and SHA-256 come from the platform OpenSSL 3
+library (`libcrypto`), on the Linux host and on the QNX 8.0 target alike. One file,
+`src/core/crypto.c`, talks to it; everything else calls that facade. JSON parsing comes from
+[jsmn](https://github.com/zserge/jsmn) 1.1.0, vendored unchanged in `third_party/vendor/jsmn/`.
+If a target's OpenSSL ever lacks Ed25519, `make host CRYPTO=monocypher` fetches Monocypher 4.0.2
+at build time and checks every file against a pinned checksum; nothing from it is committed.
+Pins are in `third_party/VERSIONS`, licences in `THIRD_PARTY.md`.
 
 ## Licence
 

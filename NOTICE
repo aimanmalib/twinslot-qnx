@@ -2,19 +2,25 @@ twinslot-qnx
 Copyright 2026 Muhammad Aiman
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
-Educational prototype — not production automotive software.
+Educational prototype. Not production automotive software.
 
 This product includes third-party software, kept unchanged under third_party/vendor/
 with its original licence next to it:
 
-  Monocypher 4.0.2 (https://monocypher.org/)
-    Copyright (c) 2017-2023, Loup Vaillant; 2017-2019, Michael Savage;
-    2017-2023, Fabio Scotoni. Dual-licensed BSD-2-Clause OR CC0-1.0;
-    used here under the 2-clause BSD licence (third_party/vendor/monocypher/LICENSE).
-
   jsmn 1.1.0 (https://github.com/zserge/jsmn)
     Copyright (c) 2010 Serge A. Zaitsev. MIT licence
     (third_party/vendor/jsmn/LICENSE).
+
+This product links at run time to a library it does not include:
+
+  OpenSSL 3 libcrypto (https://www.openssl.org/), Apache License 2.0,
+  provided by the operating system.
+
+An optional build path (make host CRYPTO=monocypher) downloads, at build time,
+Monocypher 4.0.2 (https://monocypher.org/), Copyright (c) 2017-2023 Loup Vaillant,
+2017-2019 Michael Savage, 2017-2023 Fabio Scotoni, dual-licensed BSD-2-Clause OR
+CC0-1.0. It is not part of this repository; binaries built that way carry its
+2-clause BSD licence.
 
 "Uptane" is used only to name the published threat model this prototype studies.
 twinslot-qnx is Uptane-style, not a conformant implementation, and is not

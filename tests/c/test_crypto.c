@@ -2,7 +2,11 @@
 /*
  * Host/target test driver for the crypto facade. Driven by tests/test_crypto.py.
  *   test_crypto ed25519 <seed-hex> <public-hex> <msg-hex|-> <sig-hex>
- *   test_crypto sha512 <msg-hex|-> <digest-hex>
+ *       derive, sign and verify against a known-answer vector
+ *   test_crypto verify <public-hex> <msg-hex|-> <sig-hex>
+ *       verify only: prints "valid" or "invalid" and exits 0
+ *   test_crypto sha256 <msg-hex|-> <digest-hex>
+ *   test_crypto backend
  * Prints "ok" and exits 0, or prints the failed check and exits 1.
  */
 #include <stdio.h>
@@ -50,13 +54,17 @@ static int run_ed25519(char **argv)
         unhex(argv[3], sig, sizeof sig, &sig_len) || sig_len != TS_ED25519_SIG_LEN) {
         return fail("bad hex argument");
     }
-    uint8_t secret[TS_ED25519_SECRET_LEN], got_pub[TS_ED25519_PUBLIC_LEN], got_sig[TS_ED25519_SIG_LEN];
-    ts_ed25519_keypair(secret, got_pub, seed);
+    uint8_t got_pub[TS_ED25519_PUBLIC_LEN], got_sig[TS_ED25519_SIG_LEN];
+    if (ts_ed25519_public(got_pub, seed) != TS_CRYPTO_OK) {
+        return fail("public key derivation reported an error");
+    }
     if (!ts_bytes_equal(got_pub, pub, sizeof got_pub)) {
         return fail("derived public key differs");
     }
-    ts_ed25519_sign(got_sig, secret, msg, msg_len);
-    ts_wipe(secret, sizeof secret);
+    if (ts_ed25519_sign(got_sig, seed, msg, msg_len) != TS_CRYPTO_OK) {
+        return fail("signing reported an error");
+    }
+    ts_wipe(seed, sizeof seed);
     if (!ts_bytes_equal(got_sig, sig, sizeof got_sig)) {
         return fail("signature differs");
     }
@@ -76,15 +84,30 @@ static int run_ed25519(char **argv)
     return 0;
 }
 
-static int run_sha512(char **argv)
+static int run_verify(char **argv)
 {
-    uint8_t msg[MAX_MSG], want[TS_SHA512_LEN + 1], got[TS_SHA512_LEN];
-    size_t msg_len, want_len;
-    if (unhex(argv[0], msg, sizeof msg, &msg_len) ||
-        unhex(argv[1], want, sizeof want, &want_len) || want_len != TS_SHA512_LEN) {
+    uint8_t pub[64], sig[128], msg[MAX_MSG];
+    size_t pub_len, sig_len, msg_len;
+    if (unhex(argv[0], pub, sizeof pub, &pub_len) || pub_len != TS_ED25519_PUBLIC_LEN ||
+        unhex(argv[1], msg, sizeof msg, &msg_len) ||
+        unhex(argv[2], sig, sizeof sig, &sig_len) || sig_len != TS_ED25519_SIG_LEN) {
         return fail("bad hex argument");
     }
-    ts_sha512(got, msg, msg_len);
+    puts(ts_ed25519_verify(sig, pub, msg, msg_len) ? "valid" : "invalid");
+    return 0;
+}
+
+static int run_sha256(char **argv)
+{
+    uint8_t msg[MAX_MSG], want[TS_SHA256_LEN + 1], got[TS_SHA256_LEN];
+    size_t msg_len, want_len;
+    if (unhex(argv[0], msg, sizeof msg, &msg_len) ||
+        unhex(argv[1], want, sizeof want, &want_len) || want_len != TS_SHA256_LEN) {
+        return fail("bad hex argument");
+    }
+    if (ts_sha256(got, msg, msg_len) != TS_CRYPTO_OK) {
+        return fail("sha256 reported an error");
+    }
     if (!ts_bytes_equal(got, want, sizeof got)) {
         return fail("digest differs");
     }
@@ -97,9 +120,17 @@ int main(int argc, char **argv)
     if (argc == 6 && strcmp(argv[1], "ed25519") == 0) {
         return run_ed25519(argv + 2);
     }
-    if (argc == 4 && strcmp(argv[1], "sha512") == 0) {
-        return run_sha512(argv + 2);
+    if (argc == 5 && strcmp(argv[1], "verify") == 0) {
+        return run_verify(argv + 2);
     }
-    fprintf(stderr, "usage: %s ed25519 SEED PUB MSG SIG | sha512 MSG DIGEST\n", argv[0]);
+    if (argc == 4 && strcmp(argv[1], "sha256") == 0) {
+        return run_sha256(argv + 2);
+    }
+    if (argc == 2 && strcmp(argv[1], "backend") == 0) {
+        puts(ts_crypto_backend());
+        return 0;
+    }
+    fprintf(stderr, "usage: %s ed25519 SEED PUB MSG SIG | verify PUB MSG SIG | sha256 MSG DIGEST | backend\n",
+            argv[0]);
     return 2;
 }

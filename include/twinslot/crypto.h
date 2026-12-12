@@ -1,9 +1,15 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * twinslot crypto facade. The only place that touches the vendored
- * Monocypher API; the rest of twinslot calls these functions.
- * No primitive is implemented here: Ed25519 and SHA-512 come from
- * Monocypher (third_party/vendor/monocypher).
+ * twinslot crypto facade. The only file that talks to a crypto library is
+ * src/core/crypto.c; the rest of twinslot calls these functions.
+ * No primitive is implemented in twinslot. Ed25519 (RFC 8032) and SHA-256
+ * (FIPS 180-4) come from the platform OpenSSL 3 libcrypto through its EVP
+ * interface. Build option CRYPTO=monocypher takes Ed25519 from Monocypher
+ * 4.0.2 instead (fetched at build time, pinned by checksum); SHA-256 still
+ * comes from OpenSSL.
+ *
+ * Every function fails closed: a library error is reported as an error or
+ * as "signature not valid", never as success, and never aborts.
  */
 #ifndef TWINSLOT_CRYPTO_H
 #define TWINSLOT_CRYPTO_H
@@ -11,30 +17,37 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define TS_SHA512_LEN 64
+#define TS_SHA256_LEN 32
 #define TS_ED25519_SEED_LEN 32
-#define TS_ED25519_SECRET_LEN 64
 #define TS_ED25519_PUBLIC_LEN 32
 #define TS_ED25519_SIG_LEN 64
 
-/* SHA-512 of msg[0..len). */
-void ts_sha512(uint8_t out[TS_SHA512_LEN], const uint8_t *msg, size_t len);
+enum ts_crypto_status {
+    TS_CRYPTO_OK = 0,
+    TS_CRYPTO_ERR = -1 /* the crypto library refused or failed */
+};
 
-/* Derive an Ed25519 key pair (RFC 8032) from a 32-byte seed.
- * The seed is read, not modified. */
-void ts_ed25519_keypair(uint8_t secret[TS_ED25519_SECRET_LEN],
-                        uint8_t public_key[TS_ED25519_PUBLIC_LEN],
-                        const uint8_t seed[TS_ED25519_SEED_LEN]);
+/* SHA-256 of msg[0..len). Returns TS_CRYPTO_OK or TS_CRYPTO_ERR. */
+int ts_sha256(uint8_t out[TS_SHA256_LEN], const uint8_t *msg, size_t len);
 
-/* Sign msg with an expanded secret key from ts_ed25519_keypair. */
-void ts_ed25519_sign(uint8_t sig[TS_ED25519_SIG_LEN],
-                     const uint8_t secret[TS_ED25519_SECRET_LEN],
-                     const uint8_t *msg, size_t len);
+/* Public key for a 32-byte Ed25519 seed (the RFC 8032 private key). */
+int ts_ed25519_public(uint8_t public_key[TS_ED25519_PUBLIC_LEN],
+                      const uint8_t seed[TS_ED25519_SEED_LEN]);
 
-/* Returns 1 when sig is a valid signature of msg under public_key, else 0. */
+/* Sign msg with the key derived from seed. Used by tools/ts-repo only;
+ * the update client verifies and never signs. */
+int ts_ed25519_sign(uint8_t sig[TS_ED25519_SIG_LEN],
+                    const uint8_t seed[TS_ED25519_SEED_LEN],
+                    const uint8_t *msg, size_t len);
+
+/* Returns 1 when sig is a valid signature of msg under public_key.
+ * Returns 0 for an invalid signature and for any library error. */
 int ts_ed25519_verify(const uint8_t sig[TS_ED25519_SIG_LEN],
                       const uint8_t public_key[TS_ED25519_PUBLIC_LEN],
                       const uint8_t *msg, size_t len);
+
+/* Name of the Ed25519 backend in this build: "openssl" or "monocypher". */
+const char *ts_crypto_backend(void);
 
 /* Constant-time comparison of two byte strings of equal length.
  * Returns 1 when equal, else 0. */

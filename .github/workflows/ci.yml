@@ -15,5 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: OpenSSL 3 development files (Ubuntu package; crypto comes from the platform)
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev
       - name: Quality gate (gcc build + unittest)
         run: bash scripts/gerbang-ujian.sh

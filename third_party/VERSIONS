@@ -1,14 +1,27 @@
-# Vendored third-party code. Files are copied unchanged from the upstream tag.
-# Each folder also has SUMBER.json with the same facts in machine-readable form.
-# Columns: name  version  upstream  commit  licence  file  sha256
+# Third-party code and its pins. Columns are described in each section.
+# THIRD_PARTY.md explains the same facts in prose.
 
-monocypher  4.0.2   https://github.com/LoupVaillant/Monocypher  0d85f98c9d9b0227e42cf795cb527dff372b40a4  BSD-2-Clause OR CC0-1.0 (used under BSD-2-Clause)
-  vendor/monocypher/monocypher.c          02174117935699d418443c75a558a287deb06ef8cf7c1adced61d9047d2f323d  (upstream src/monocypher.c)
-  vendor/monocypher/monocypher.h          fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3  (upstream src/monocypher.h)
-  vendor/monocypher/monocypher-ed25519.c  97d581639dfa72be08a6d57deb7d79b736be001cb416819cab196d22559d242b  (upstream src/optional/monocypher-ed25519.c)
-  vendor/monocypher/monocypher-ed25519.h  3a3035181f991a158d0e1c7567258f0bae8ba0f1f23c5512b4a1db1b3c9730ce  (upstream src/optional/monocypher-ed25519.h)
-  vendor/monocypher/LICENSE               a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0  (upstream LICENCE.md)
+# 1. Vendored: copied unchanged from the upstream tag into third_party/vendor/.
+#    The folder also has SUMBER.json with the same facts in machine-readable form.
+#    name  version  upstream  commit  licence / then: file  sha256
 
 jsmn        1.1.0   https://github.com/zserge/jsmn              fdcef3ebf886fa210d14956d3c068a653e76a24e  MIT
   vendor/jsmn/jsmn.h                      1ed6154dedf009212a08a397e9c4ed50a0ce31d5a8301bb294e137ae3188c13b  (upstream jsmn.h)
   vendor/jsmn/LICENSE                     4675b94a50d2afe811c52785463c854f1156056632cce17cc7133939eac8ed55  (upstream LICENSE)
+
+# 2. System library: linked dynamically, not vendored, not committed.
+#    OpenSSL 3 libcrypto (https://www.openssl.org/)  Apache-2.0
+#    Ed25519 (RFC 8032) and SHA-256 (FIPS 180-4) through the EVP interface.
+
+# 3. Fetched at build time, second path only (make host CRYPTO=monocypher).
+#    scripts/fetch-monocypher.sh downloads each file from the pinned upstream commit
+#    into build/third_party/monocypher/ and stops when any sha256 differs.
+#    Nothing here is committed.
+#    fetch  name  version  upstream-raw-base  / then: fetch-file  upstream-path  local-name  sha256
+
+fetch-source  monocypher  4.0.2  https://raw.githubusercontent.com/LoupVaillant/Monocypher/0d85f98c9d9b0227e42cf795cb527dff372b40a4  BSD-2-Clause OR CC0-1.0 (used under BSD-2-Clause)
+  fetch-file  src/monocypher.c                   monocypher.c          02174117935699d418443c75a558a287deb06ef8cf7c1adced61d9047d2f323d
+  fetch-file  src/monocypher.h                   monocypher.h          fcaf6ed771358bb4f40fba016f6518ae86ec02b1b877d2cc35ad92d3a26fd7b3
+  fetch-file  src/optional/monocypher-ed25519.c  monocypher-ed25519.c  97d581639dfa72be08a6d57deb7d79b736be001cb416819cab196d22559d242b
+  fetch-file  src/optional/monocypher-ed25519.h  monocypher-ed25519.h  3a3035181f991a158d0e1c7567258f0bae8ba0f1f23c5512b4a1db1b3c9730ce
+  fetch-file  LICENCE.md                         LICENSE               a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0
