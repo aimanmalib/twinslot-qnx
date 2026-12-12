@@ -161,4 +161,4 @@ The last line must still read `7/7 scenarios gave the expected verdict`. A new c
 
 ## Where this runs
 
-I run this codelab on the host. The verifier is the same portable C11 code on the QNX 8.0 target, built there with `make qnx`; the seven scenarios pass there too, in the target runs committed under `results/qnx/` ([RUN.md](../results/qnx/RUN.md)).
+I run this codelab on the host. The verifier is the same portable C11 code on the QNX 8.0 target, built there with `make qnx`; the seven scenarios pass there too, in the target runs committed under `results/qnx/` ([RUN.md](../results/qnx/RUN.md)). `scripts/qnx-attacker.sh` also runs this codelab on the target, in a scratch copy: the attack is accepted, the patch builds with the target's clang, and the attack is refused with the line from step 4 ([attacker.md](../results/qnx/attacker.md)).

@@ -136,5 +136,22 @@ class OnTargetReplay(unittest.TestCase):
         self.assertEqual(leftover, [], "the replay left scratch packages behind")
 
 
+class CommittedTargetRuns(unittest.TestCase):
+    """results/qnx/attacker/ came from the QNX target, passes the checker, and
+    results/qnx/attacker.md is exactly what the checker writes for it."""
+
+    def test_committed_runs_pass_and_the_report_is_current(self):
+        runs = ROOT / "results" / "qnx" / "attacker"
+        self.assertEqual(sorted(p.name for p in runs.glob("*.jsonl")), ["attacker.jsonl", "codelab.jsonl"])
+        with tempfile.TemporaryDirectory() as tmp:
+            md = pathlib.Path(tmp) / "attacker.md"
+            r = subprocess.run(["python3", str(ROOT / "tools" / "qnx_attacker.py"), "--results", str(runs),
+                                "--report", str(md)], capture_output=True, text=True, check=False)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertEqual(md.read_text(), (ROOT / "results" / "qnx" / "attacker.md").read_text())
+        heads = [json.loads(p.read_text().splitlines()[0]) for p in sorted(runs.glob("*.jsonl"))]
+        self.assertTrue(all(h["system"].startswith("QNX qnx-target 8.0") for h in heads))
+
+
 if __name__ == "__main__":
     unittest.main()

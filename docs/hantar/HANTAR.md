@@ -109,6 +109,11 @@ stops itself at crash point k, the run script sends it `kill -9`, and `ts-launch
 resume. 44 of 44 cuts recover (`results/qnx/crashcut.md`): 21 points for a healthy new version,
 21 for a faulty one, the same points as the host run, plus `kill -9` to the `ts-slotd` resource manager
 during a trial boot and to the new application while it is on trial (rolled back).
+
+`scripts/qnx-attacker.sh` replays all 150 broken packages of the attacker corpus through the `ts-verify`
+built on the target, 0 accepted, each with the same refusal reason as on the host, and runs the codelab
+there: the attack is accepted, the patch builds with the target's clang, and the same attack is refused
+(`results/qnx/attacker.md`).
 Each run file starts with `uname -a`
 (host name replaced) and the commit it ran.
 
@@ -126,7 +131,7 @@ crash points, and the result files carry no clock times.
 ## Accomplishments that I'm proud of
 
 6 attacks refused for 6 different reasons, 42 of 42 crash points recovered, 150 generated broken
-packages with 0 accepted, 10 of 10 QNX target runs that match their scenario, and 44 of 44 crash cuts
+packages with 0 accepted (and 0 of the same 150 on the QNX target), 10 of 10 QNX target runs that match their scenario, and 44 of 44 crash cuts
 recovered on the QNX target, all from committed files that the tests recompute.
 
 ## What I learned
@@ -136,15 +141,15 @@ pointer to it changes last, in one rename, and the old slot is kept until the ne
 
 ## What's next
 
-The attacker corpus replayed on the QNX target, and a power-cut test on a real board, which a `kill -9`
-cannot stand in for.
+A power-cut test on a real board, which a `kill -9` cannot stand in for, and attacker operations that
+stretch metadata lifetimes, so the attacker can find the gap the codelab closes by itself.
 
 ## Limitations
 
 - A teaching prototype. It is not fit for any vehicle, and the keys in the repository are test keys.
 - Uptane-style, not a conformant implementation. No claim about R156, ISO 24089 or ISO 26262.
-- On the QNX target I have run the scenarios, two trial boots, the `EACCES` probe and the crash-cut.
-  The attacker corpus has run on the host only so far.
+- On the QNX target I have run the scenarios, two trial boots, the `EACCES` probe, the crash-cut, the
+  attacker corpus and the codelab. The language model path of the attacker has not run there.
 - The cut is a `SIGKILL`, not a power loss: it proves the order of writes and the recovery rule.
 - The dashboard replays recorded files. It does not run the client and shows no timing.
 

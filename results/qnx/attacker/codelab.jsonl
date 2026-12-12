@@ -1,0 +1,7 @@
+{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","repo":"dd7e7534dc052b633519c86c5d44e94609503993","scenario":"codelab","script":"scripts/qnx-attacker.sh"}
+{"event":"codelab","step":"build-before","rc":0,"line":"clang -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -O2 -Iinclude -Ithird_party/vendor/jsmn  tools/ts-repo.c build/qnx/libtwinslot.a -lcrypto -o build/qnx/bin/ts-repo"}
+{"event":"codelab","step":"before","rc":0,"line":"ACCEPTED vehicle-app version 2 (37 bytes, sha256 8c88e826820300a07ec8665a3ff927102e3c327e6ff91c545827e644c778c9d0)"}
+{"event":"codelab","step":"patch","rc":0,"line":"patching config/client.conf"}
+{"event":"codelab","step":"build-after","rc":0,"line":"clang -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -O2 -Iinclude -Ithird_party/vendor/jsmn  tools/ts-repo.c build/qnx/libtwinslot.a -lcrypto -o build/qnx/bin/ts-repo"}
+{"event":"codelab","step":"after","rc":1,"line":"REJECTED lifetime-too-long (director timestamp.json expires in 3153596400 s, limit 2678400 s)"}
+{"event":"end","rc":0,"timeout":false}

@@ -64,8 +64,12 @@ def qnx_counts():
     cut = (ROOT / "results" / "qnx" / "crashcut.md").read_text(encoding="utf-8")
     recovered, cuts = re.search(r"Cuts recovered: \*\*(\d+)/(\d+)\*\*", cut).groups()
     points = re.search(r"Crash points: update-ok (\d+), v2-bad (\d+)", cut).groups()
+    att = (ROOT / "results" / "qnx" / "attacker.md").read_text(encoding="utf-8")
+    replayed = re.search(r"\| broken packages replayed \| (\d+) \|", att).group(1)
+    accepted = re.search(r"\| \*\*accepted \(must be 0\)\*\* \| \*\*(\d+)\*\* \|", att).group(1)
     return {"qnx_runs": len(runs), "qnx_matched": int(matched), "qnx_cuts": int(cuts),
-            "qnx_recovered": int(recovered), "qnx_points": int(points[0]), "qnx_points_bad": int(points[1])}
+            "qnx_recovered": int(recovered), "qnx_points": int(points[0]), "qnx_points_bad": int(points[1]),
+            "qnx_packages": int(replayed), "qnx_packages_accepted": int(accepted)}
 
 
 def published_counts():
@@ -88,7 +92,8 @@ class HantarNumbersTest(unittest.TestCase):
             section("Accomplishments that I'm proud of"),
             f"{n['attacks']} attacks refused for {n['attacks']} different reasons, {n['recovered']} of "
             f"{n['cuts']} crash points recovered, {n['packages']} generated broken packages with "
-            f"{n['accepted']} accepted, {n['qnx_matched']} of {n['qnx_runs']} QNX target runs that "
+            f"{n['accepted']} accepted (and {n['qnx_packages_accepted']} of the same {n['qnx_packages']} on the QNX "
+            f"target), {n['qnx_matched']} of {n['qnx_runs']} QNX target runs that "
             f"match their scenario, and {n['qnx_recovered']} of {n['qnx_cuts']} crash cuts recovered on the "
             f"QNX target, all from committed files that the tests recompute.")
 
@@ -99,6 +104,8 @@ class HantarNumbersTest(unittest.TestCase):
         self.assertIn("EACCES", section("QNX connection"))
         self.assertIn(f"{n['qnx_matched']} of {n['qnx_runs']} runs that match their scenario", description())
         self.assertIn(f"{n['qnx_recovered']} of {n['qnx_cuts']} cuts recover", section("QNX connection"))
+        self.assertIn(f"all {n['qnx_packages']} broken packages of the attacker corpus through the `ts-verify` "
+                      f"built on the target, {n['qnx_packages_accepted']} accepted", flat(section("QNX connection")))
 
     def test_every_number_is_a_published_count_or_named_version(self):
         body = text()
