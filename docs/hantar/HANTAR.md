@@ -29,7 +29,7 @@ QNX-specific Technologies.
 - Repository: https://github.com/aimanmalib/twinslot-qnx
 - Tutorial (codelab): https://github.com/aimanmalib/twinslot-qnx/blob/main/docs/tutorial.md
 - Results: https://github.com/aimanmalib/twinslot-qnx/tree/main/results
-- Video (YouTube): the link is added here when the video is uploaded. Most of it is one live terminal
+- Video (YouTube): https://youtu.be/VvC5lF1bngM. Most of it is one live terminal
   take on the QNX 8.0 target: the six attacks refused, the good update committed, a `kill -9` to the
   installer mid-install and the resume, a broken new version rolled back, the `EACCES` probe and the
   attacker corpus. Each command in it is listed in `video/steps.txt` and can be run again.

@@ -216,3 +216,17 @@ class HantarShapeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VideoLinkTest(unittest.TestCase):
+    # The README head and the Links field carry the same YouTube link, and the README's length in
+    # seconds is the committed video's length (video/JANA.json), rounded down.
+    LINK = re.compile(r"https://youtu\.be/[\w-]{11}\b")
+
+    def test_readme_head_and_links_field_share_the_youtube_link(self):
+        head = "\n".join((ROOT / "README.md").read_text(encoding="utf-8").splitlines()[:25])
+        readme_links = set(self.LINK.findall(head))
+        self.assertEqual(len(readme_links), 1)
+        self.assertEqual(set(self.LINK.findall(section("Links"))), readme_links)
+        seconds = int(json.loads((ROOT / "video" / "JANA.json").read_text(encoding="utf-8"))["ukur"]["tempoh_video"])
+        self.assertIn(f"▶ Video, {seconds} s</a>", head)
