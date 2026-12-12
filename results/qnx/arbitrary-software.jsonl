@@ -1,0 +1,18 @@
+{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","repo":"65557b48044e795a8a83044b93e2b50cc56a73af","scenario":"arbitrary-software","script":"scripts/qnx-run.sh"}
+{"event":"abilities","role":"ts-launch","pid":172216358,"uid":1000,"kept":"pathspace","locked":true}
+{"event":"spawn","role":"ts-slotd","pid":172220455}
+{"event":"ready","role":"ts-slotd","pid":172220455,"state":true}
+{"event":"reconcile","role":"ts-launch","active":"a","version":1,"pending":"-"}
+{"event":"spawn","role":"ts-vehicle-app","pid":172220456}
+{"event":"app","role":"ts-vehicle-app","pid":172220456,"version":1,"behaviour":"healthy"}
+{"event":"spawn","role":"ts-agent","pid":172220457}
+{"event":"writer","role":"ts-slotd","pid":172220457}
+{"event":"start","role":"ts-agent","pid":172220457,"resume":false}
+{"event":"step","role":"ts-agent","step":"outcome","detail":"REJECTED: target-hash-mismatch (image vehicle-app)"}
+{"event":"result","role":"ts-agent","outcome":"REJECTED"}
+{"event":"exit","role":"ts-agent","code":1,"signal":0}
+{"event":"reconcile","role":"ts-launch","active":"a","version":1,"pending":"-"}
+{"event":"done","role":"ts-launch","agent_exit":1}
+{"event":"stop","role":"ts-vehicle-app","pid":172220456}
+{"event":"stop","role":"ts-slotd","pid":172220455}
+{"event":"end","rc":1,"timeout":false}

@@ -1,0 +1,18 @@
+{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","repo":"65557b48044e795a8a83044b93e2b50cc56a73af","scenario":"freeze","script":"scripts/qnx-run.sh"}
+{"event":"abilities","role":"ts-launch","pid":172699686,"uid":1000,"kept":"pathspace","locked":true}
+{"event":"spawn","role":"ts-slotd","pid":172703783}
+{"event":"ready","role":"ts-slotd","pid":172703783,"state":true}
+{"event":"reconcile","role":"ts-launch","active":"a","version":2,"pending":"-"}
+{"event":"spawn","role":"ts-vehicle-app","pid":172703784}
+{"event":"app","role":"ts-vehicle-app","pid":172703784,"version":1,"behaviour":"healthy"}
+{"event":"spawn","role":"ts-agent","pid":172703785}
+{"event":"writer","role":"ts-slotd","pid":172703785}
+{"event":"start","role":"ts-agent","pid":172703785,"resume":false}
+{"event":"step","role":"ts-agent","step":"outcome","detail":"REJECTED: expired (director timestamp.json)"}
+{"event":"result","role":"ts-agent","outcome":"REJECTED"}
+{"event":"exit","role":"ts-agent","code":1,"signal":0}
+{"event":"reconcile","role":"ts-launch","active":"a","version":2,"pending":"-"}
+{"event":"done","role":"ts-launch","agent_exit":1}
+{"event":"stop","role":"ts-vehicle-app","pid":172703784}
+{"event":"stop","role":"ts-slotd","pid":172703783}
+{"event":"end","rc":1,"timeout":false}
