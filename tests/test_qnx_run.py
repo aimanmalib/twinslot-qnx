@@ -245,3 +245,14 @@ class HostSide(unittest.TestCase):
                                text=True, check=False, env=clean_env(TS_QNX_DIR=bad, TS_SSH="false"))
             self.assertEqual(r.returncode, 2, bad)
             self.assertIn("TS_QNX_DIR", r.stderr)
+
+    def test_run_outside_a_git_checkout_stops_with_a_message(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (pathlib.Path(tmp) / "scripts").mkdir()
+            for f in ("qnx-run.sh", "qnx-lib.sh"):
+                shutil.copy(ROOT / "scripts" / f, pathlib.Path(tmp) / "scripts" / f)
+            r = subprocess.run(["bash", str(pathlib.Path(tmp) / "scripts" / "qnx-run.sh"), "update-ok"],
+                               capture_output=True, text=True, check=False,
+                               env=clean_env(TS_SSH="false", GIT_CEILING_DIRECTORIES=tmp))
+            self.assertEqual(r.returncode, 2, r.stderr)
+            self.assertIn("not a git checkout", r.stderr)

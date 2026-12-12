@@ -21,7 +21,7 @@ twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update 
 2. **The claim I will prove:** six classic update attacks are refused.
    The installer can be killed with `kill -9` at any step, and the car still has a whole version.
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
-3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. The attacker replays 150 generated broken packages and 0 are accepted. 133 host tests pass. A [replay dashboard](#replay-dashboard) plays these runs back from the committed result files. This runs on a host so far. See [Status](#status).
+3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. The attacker replays 150 generated broken packages and 0 are accepted. 134 host tests pass. A [replay dashboard](#replay-dashboard) plays these runs back from the committed result files. This runs on a host so far. See [Status](#status).
 4. **Try it:** `make check && bash scripts/run-attacks.sh && bash scripts/crashcut.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
 5. **QNX part:** the four QNX processes are written ([QNX connection](#qnx-connection)) and compile-checked on the host. Their native build and runs on a real QNX 8.0 target come next. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
 
@@ -51,7 +51,7 @@ Then the installer. `scripts/crashcut.sh` kills it with `SIGKILL` at every crash
 
 The full host suite:
 
-<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 133 tests OK"></p>
+<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 134 tests OK"></p>
 
 ## Replay dashboard
 
@@ -150,11 +150,11 @@ Counts come from the committed test files.
 | AI attacker (`tools/attacker.py`) | done on host: 150 broken packages, 0 accepted ([report](results/attacker/REPORT.md), [ADR 0006](docs/decisions/0006-seeded-attacker.md)) |
 | Replay dashboard (`ui/`) and codelab (`docs/tutorial.md`) | done for the host runs ([ADR 0007](docs/decisions/0007-replay-dashboard.md)) |
 
-The host suite has 133 tests in total.
+The host suite has 134 tests in total.
 
 ## Tests
 
-The host suite has 133 tests in twelve groups, all run by `make check` and by CI:
+The host suite has 134 tests in twelve groups, all run by `make check` and by CI:
 
 - **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
 - **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
@@ -194,7 +194,7 @@ JSON parsing comes from [jsmn](https://github.com/zserge/jsmn) 1.1.0 (MIT), vend
 
 ## Bahasa Melayu
 
-twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini bahagian hos berjalan: pengesah menolak enam serangan, pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali, dan penyerang AI menghasilkan 150 pakej rosak yang semuanya ditolak (133 ujian lulus). Papan pemuka `ui/` memainkan semula larian itu dalam bahasa Inggeris dan Melayu, dan codelab `docs/tutorial.md` menunjukkan cara menambah semakan baharu. Lapisan QNX sudah ditulis; larian pada sasaran QNX 8.0 sebenar menyusul. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
+twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini bahagian hos berjalan: pengesah menolak enam serangan, pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali, dan penyerang AI menghasilkan 150 pakej rosak yang semuanya ditolak (134 ujian lulus). Papan pemuka `ui/` memainkan semula larian itu dalam bahasa Inggeris dan Melayu, dan codelab `docs/tutorial.md` menunjukkan cara menambah semakan baharu. Lapisan QNX sudah ditulis; larian pada sasaran QNX 8.0 sebenar menyusul. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
 
 ## Work with Sasa Teguh
 

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="780" height="2634" viewBox="0 0 780 2634" role="img" aria-label="Terminal: twinslot host test run">
-<rect width="780" height="2634" rx="10" fill="#0f1c17"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="2652" viewBox="0 0 780 2652" role="img" aria-label="Terminal: twinslot host test run">
+<rect width="780" height="2652" rx="10" fill="#0f1c17"/>
 <rect width="780" height="28" rx="10" fill="#1b2e26"/>
 <rect y="18" width="780" height="10" fill="#1b2e26"/>
 <circle cx="16" cy="14" r="5" fill="#e5655c"/>
@@ -93,61 +93,62 @@
 <text x="16" y="1551" fill="#7fd1a8">TrialJudge.test_policy_with_fewer_ticks_than_heartbeats_is_refused ... ok</text>
 <text x="16" y="1569" fill="#7fd1a8">TrialJudge.test_silence_until_the_last_tick_fails ... ok</text>
 <text x="16" y="1587" fill="#7fd1a8">TrialJudge.test_verdict_never_changes ... ok</text>
-<text x="16" y="1605" fill="#7fd1a8">HostSide.test_run_refuses_a_target_that_is_not_at_head ... ok</text>
-<text x="16" y="1623" fill="#7fd1a8">HostSide.test_work_folder_must_stay_under_the_target_home ... ok</text>
-<text x="16" y="1641" fill="#7fd1a8">OnTarget.test_a_pid_the_run_started_and_left_alive_is_reported_and_stopped ... ok</text>
-<text x="16" y="1659" fill="#7fd1a8">OnTarget.test_a_run_that_never_ends_is_stopped_at_the_limit ... ok</text>
-<text x="16" y="1677" fill="#7fd1a8">OnTarget.test_device_init_failure_ends_the_run ... ok</text>
-<text x="16" y="1695" fill="#7fd1a8">OnTarget.test_header_hides_the_host_name_and_names_the_commit ... ok</text>
-<text x="16" y="1713" fill="#7fd1a8">OnTarget.test_probe_from_another_process_reports_eacces ... ok</text>
-<text x="16" y="1731" fill="#7fd1a8">ResultChecker.test_each_kind_of_bad_run_fails ... ok</text>
-<text x="16" y="1749" fill="#7fd1a8">ResultChecker.test_good_runs_pass_and_the_report_counts_them ... ok</text>
-<text x="16" y="1767" fill="#7fd1a8">ResultChecker.test_no_run_files_is_a_failure ... ok</text>
-<text x="16" y="1785" fill="#7fd1a8">TrialScenarios.test_new_images_misbehave_and_must_roll_back ... ok</text>
-<text x="16" y="1803" fill="#7fd1a8">TrialScenarios.test_rebuild_byte_for_byte ... ok</text>
-<text x="16" y="1821" fill="#7fd1a8">TrialScenarios.test_signed_correctly_so_the_update_check_accepts_them ... ok</text>
-<text x="16" y="1839" fill="#7fd1a8">Codelab.test_codelab_end_to_end ... ok</text>
-<text x="16" y="1857" fill="#7fd1a8">Codelab.test_new_reason_has_a_dashboard_label_hint ... ok</text>
-<text x="16" y="1875" fill="#7fd1a8">Files.test_every_run_names_all_three_files_inside_results ... ok</text>
-<text x="16" y="1893" fill="#7fd1a8">Files.test_fonts_match_their_pins_and_carry_the_licence ... ok</text>
-<text x="16" y="1911" fill="#7fd1a8">Files.test_host_run_files_exist_and_parse ... ok</text>
-<text x="16" y="1929" fill="#7fd1a8">Files.test_no_regex_lookbehind_for_older_safari ... ok</text>
-<text x="16" y="1947" fill="#7fd1a8">Files.test_page_loads_nothing_from_the_network ... ok</text>
-<text x="16" y="1965" fill="#7fd1a8">Texts.test_disclaimer_is_on_the_page_in_both_languages ... ok</text>
-<text x="16" y="1983" fill="#7fd1a8">Texts.test_english_and_malay_have_the_same_keys ... ok</text>
-<text x="16" y="2001" fill="#7fd1a8">Texts.test_every_key_the_page_uses_exists ... ok</text>
-<text x="16" y="2019" fill="#7fd1a8">Texts.test_every_scenario_and_reason_in_the_results_has_a_label ... ok</text>
-<text x="16" y="2037" fill="#7fd1a8">BuiltCases.test_commit_stores_new_metadata_and_blocks_replay ... ok</text>
-<text x="16" y="2055" fill="#7fd1a8">BuiltCases.test_director_and_image_must_agree ... ok</text>
-<text x="16" y="2073" fill="#7fd1a8">BuiltCases.test_installed_version_means_no_update ... ok</text>
-<text x="16" y="2091" fill="#7fd1a8">BuiltCases.test_missing_snapshot_is_rejected ... ok</text>
-<text x="16" y="2109" fill="#7fd1a8">BuiltCases.test_one_key_signing_twice_counts_once ... ok</text>
-<text x="16" y="2127" fill="#7fd1a8">BuiltCases.test_other_ecu_gets_no_update ... ok</text>
-<text x="16" y="2145" fill="#7fd1a8">BuiltCases.test_oversized_metadata_is_not_parsed ... ok</text>
-<text x="16" y="2163" fill="#7fd1a8">BuiltCases.test_rejected_update_leaves_trusted_state_alone ... ok</text>
-<text x="16" y="2181" fill="#7fd1a8">BuiltCases.test_role_file_in_the_wrong_place_is_rejected ... ok</text>
-<text x="16" y="2199" fill="#7fd1a8">BuiltCases.test_root_rotation_signed_by_old_and_new_keys_is_followed ... ok</text>
-<text x="16" y="2217" fill="#7fd1a8">BuiltCases.test_root_rotation_without_the_old_keys_is_rejected ... ok</text>
-<text x="16" y="2235" fill="#7fd1a8">BuiltCases.test_short_image_is_rejected ... ok</text>
-<text x="16" y="2253" fill="#7fd1a8">BuiltCases.test_target_older_than_installed_is_rollback ... ok</text>
-<text x="16" y="2271" fill="#7fd1a8">BuiltCases.test_truncated_metadata_is_malformed ... ok</text>
-<text x="16" y="2289" fill="#7fd1a8">CommittedScenarios.test_arbitrary_software_is_rejected ... ok</text>
-<text x="16" y="2307" fill="#e6e2d8">test_committed_attacks_jsonl_is_current (tests.test_verify.CommittedScenarios.test_committed_att</text>
-<text x="16" y="2325" fill="#7fd1a8">The dashboard replays results/host/attacks.jsonl; it must match a fresh run. ... ok</text>
-<text x="16" y="2343" fill="#7fd1a8">CommittedScenarios.test_endless_data_is_rejected ... ok</text>
-<text x="16" y="2361" fill="#7fd1a8">CommittedScenarios.test_freeze_is_rejected ... ok</text>
-<text x="16" y="2379" fill="#7fd1a8">CommittedScenarios.test_jsonl_output_is_one_json_line ... ok</text>
-<text x="16" y="2397" fill="#7fd1a8">CommittedScenarios.test_mix_and_match_is_rejected ... ok</text>
-<text x="16" y="2415" fill="#7fd1a8">CommittedScenarios.test_partial_key_is_rejected ... ok</text>
-<text x="16" y="2433" fill="#7fd1a8">CommittedScenarios.test_rollback_is_rejected ... ok</text>
-<text x="16" y="2451" fill="#7fd1a8">CommittedScenarios.test_runner_passes_all_and_catches_a_wrong_verdict ... ok</text>
-<text x="16" y="2469" fill="#7fd1a8">CommittedScenarios.test_scenarios_rebuild_byte_for_byte ... ok</text>
-<text x="16" y="2487" fill="#7fd1a8">CommittedScenarios.test_six_attacks_fail_for_six_different_reasons ... ok</text>
-<text x="16" y="2505" fill="#7fd1a8">CommittedScenarios.test_update_ok_is_accepted ... ok</text>
-<text x="16" y="2523" fill="#7fd1a8">ParserCases.test_every_parser_case_passes ... ok</text>
-<text x="16" y="2541" fill="#e6e2d8"></text>
-<text x="16" y="2559" fill="#8fa39a">------------------------------------------------------------</text>
-<text x="16" y="2577" fill="#8fa39a">Ran 133 tests</text>
-<text x="16" y="2595" fill="#e6e2d8"></text>
-<text x="16" y="2613" fill="#7fd1a8">OK</text>
+<text x="16" y="1605" fill="#7fd1a8">HostSide.test_run_outside_a_git_checkout_stops_with_a_message ... ok</text>
+<text x="16" y="1623" fill="#7fd1a8">HostSide.test_run_refuses_a_target_that_is_not_at_head ... ok</text>
+<text x="16" y="1641" fill="#7fd1a8">HostSide.test_work_folder_must_stay_under_the_target_home ... ok</text>
+<text x="16" y="1659" fill="#7fd1a8">OnTarget.test_a_pid_the_run_started_and_left_alive_is_reported_and_stopped ... ok</text>
+<text x="16" y="1677" fill="#7fd1a8">OnTarget.test_a_run_that_never_ends_is_stopped_at_the_limit ... ok</text>
+<text x="16" y="1695" fill="#7fd1a8">OnTarget.test_device_init_failure_ends_the_run ... ok</text>
+<text x="16" y="1713" fill="#7fd1a8">OnTarget.test_header_hides_the_host_name_and_names_the_commit ... ok</text>
+<text x="16" y="1731" fill="#7fd1a8">OnTarget.test_probe_from_another_process_reports_eacces ... ok</text>
+<text x="16" y="1749" fill="#7fd1a8">ResultChecker.test_each_kind_of_bad_run_fails ... ok</text>
+<text x="16" y="1767" fill="#7fd1a8">ResultChecker.test_good_runs_pass_and_the_report_counts_them ... ok</text>
+<text x="16" y="1785" fill="#7fd1a8">ResultChecker.test_no_run_files_is_a_failure ... ok</text>
+<text x="16" y="1803" fill="#7fd1a8">TrialScenarios.test_new_images_misbehave_and_must_roll_back ... ok</text>
+<text x="16" y="1821" fill="#7fd1a8">TrialScenarios.test_rebuild_byte_for_byte ... ok</text>
+<text x="16" y="1839" fill="#7fd1a8">TrialScenarios.test_signed_correctly_so_the_update_check_accepts_them ... ok</text>
+<text x="16" y="1857" fill="#7fd1a8">Codelab.test_codelab_end_to_end ... ok</text>
+<text x="16" y="1875" fill="#7fd1a8">Codelab.test_new_reason_has_a_dashboard_label_hint ... ok</text>
+<text x="16" y="1893" fill="#7fd1a8">Files.test_every_run_names_all_three_files_inside_results ... ok</text>
+<text x="16" y="1911" fill="#7fd1a8">Files.test_fonts_match_their_pins_and_carry_the_licence ... ok</text>
+<text x="16" y="1929" fill="#7fd1a8">Files.test_host_run_files_exist_and_parse ... ok</text>
+<text x="16" y="1947" fill="#7fd1a8">Files.test_no_regex_lookbehind_for_older_safari ... ok</text>
+<text x="16" y="1965" fill="#7fd1a8">Files.test_page_loads_nothing_from_the_network ... ok</text>
+<text x="16" y="1983" fill="#7fd1a8">Texts.test_disclaimer_is_on_the_page_in_both_languages ... ok</text>
+<text x="16" y="2001" fill="#7fd1a8">Texts.test_english_and_malay_have_the_same_keys ... ok</text>
+<text x="16" y="2019" fill="#7fd1a8">Texts.test_every_key_the_page_uses_exists ... ok</text>
+<text x="16" y="2037" fill="#7fd1a8">Texts.test_every_scenario_and_reason_in_the_results_has_a_label ... ok</text>
+<text x="16" y="2055" fill="#7fd1a8">BuiltCases.test_commit_stores_new_metadata_and_blocks_replay ... ok</text>
+<text x="16" y="2073" fill="#7fd1a8">BuiltCases.test_director_and_image_must_agree ... ok</text>
+<text x="16" y="2091" fill="#7fd1a8">BuiltCases.test_installed_version_means_no_update ... ok</text>
+<text x="16" y="2109" fill="#7fd1a8">BuiltCases.test_missing_snapshot_is_rejected ... ok</text>
+<text x="16" y="2127" fill="#7fd1a8">BuiltCases.test_one_key_signing_twice_counts_once ... ok</text>
+<text x="16" y="2145" fill="#7fd1a8">BuiltCases.test_other_ecu_gets_no_update ... ok</text>
+<text x="16" y="2163" fill="#7fd1a8">BuiltCases.test_oversized_metadata_is_not_parsed ... ok</text>
+<text x="16" y="2181" fill="#7fd1a8">BuiltCases.test_rejected_update_leaves_trusted_state_alone ... ok</text>
+<text x="16" y="2199" fill="#7fd1a8">BuiltCases.test_role_file_in_the_wrong_place_is_rejected ... ok</text>
+<text x="16" y="2217" fill="#7fd1a8">BuiltCases.test_root_rotation_signed_by_old_and_new_keys_is_followed ... ok</text>
+<text x="16" y="2235" fill="#7fd1a8">BuiltCases.test_root_rotation_without_the_old_keys_is_rejected ... ok</text>
+<text x="16" y="2253" fill="#7fd1a8">BuiltCases.test_short_image_is_rejected ... ok</text>
+<text x="16" y="2271" fill="#7fd1a8">BuiltCases.test_target_older_than_installed_is_rollback ... ok</text>
+<text x="16" y="2289" fill="#7fd1a8">BuiltCases.test_truncated_metadata_is_malformed ... ok</text>
+<text x="16" y="2307" fill="#7fd1a8">CommittedScenarios.test_arbitrary_software_is_rejected ... ok</text>
+<text x="16" y="2325" fill="#e6e2d8">test_committed_attacks_jsonl_is_current (tests.test_verify.CommittedScenarios.test_committed_att</text>
+<text x="16" y="2343" fill="#7fd1a8">The dashboard replays results/host/attacks.jsonl; it must match a fresh run. ... ok</text>
+<text x="16" y="2361" fill="#7fd1a8">CommittedScenarios.test_endless_data_is_rejected ... ok</text>
+<text x="16" y="2379" fill="#7fd1a8">CommittedScenarios.test_freeze_is_rejected ... ok</text>
+<text x="16" y="2397" fill="#7fd1a8">CommittedScenarios.test_jsonl_output_is_one_json_line ... ok</text>
+<text x="16" y="2415" fill="#7fd1a8">CommittedScenarios.test_mix_and_match_is_rejected ... ok</text>
+<text x="16" y="2433" fill="#7fd1a8">CommittedScenarios.test_partial_key_is_rejected ... ok</text>
+<text x="16" y="2451" fill="#7fd1a8">CommittedScenarios.test_rollback_is_rejected ... ok</text>
+<text x="16" y="2469" fill="#7fd1a8">CommittedScenarios.test_runner_passes_all_and_catches_a_wrong_verdict ... ok</text>
+<text x="16" y="2487" fill="#7fd1a8">CommittedScenarios.test_scenarios_rebuild_byte_for_byte ... ok</text>
+<text x="16" y="2505" fill="#7fd1a8">CommittedScenarios.test_six_attacks_fail_for_six_different_reasons ... ok</text>
+<text x="16" y="2523" fill="#7fd1a8">CommittedScenarios.test_update_ok_is_accepted ... ok</text>
+<text x="16" y="2541" fill="#7fd1a8">ParserCases.test_every_parser_case_passes ... ok</text>
+<text x="16" y="2559" fill="#e6e2d8"></text>
+<text x="16" y="2577" fill="#8fa39a">------------------------------------------------------------</text>
+<text x="16" y="2595" fill="#8fa39a">Ran 134 tests</text>
+<text x="16" y="2613" fill="#e6e2d8"></text>
+<text x="16" y="2631" fill="#7fd1a8">OK</text>
 </g></svg>

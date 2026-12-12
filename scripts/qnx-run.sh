@@ -24,7 +24,10 @@ if [ $# -eq 0 ]; then
     set -- "$@" eacces
 fi
 
-head=$(git rev-parse HEAD)
+if ! head=$(git rev-parse HEAD 2> /dev/null); then
+    echo "not a git checkout: qnx-run.sh compares the target with HEAD; run scripts/qnx-sync.sh from a clone" >&2
+    exit 2
+fi
 remote=$(tq 'cat src/REVISION' || true)
 if [ "$remote" != "$head" ]; then
     echo "the target has '${remote:-nothing}', not HEAD $head: run scripts/qnx-sync.sh and qnx-build.sh" >&2
