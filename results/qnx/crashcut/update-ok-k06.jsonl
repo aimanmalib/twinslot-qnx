@@ -1,37 +1,37 @@
-{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","repo":"a90fa0d24e071cbc8cde6e3f02c3c78b94577940","scenario":"update-ok-k06","script":"scripts/qnx-run.sh","cut":{"mode":"agent","k":6}}
+{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","repo":"6372ceb16986c14814fad7f265cf32f4d724fc94","scenario":"update-ok-k06","script":"scripts/qnx-run.sh","cut":{"mode":"agent","k":6}}
 {"event":"phase","phase":"cut"}
-{"event":"abilities","role":"ts-launch","pid":227901481,"uid":1000,"kept":"pathspace","locked":true}
-{"event":"spawn","role":"ts-slotd","pid":227930150}
-{"event":"ready","role":"ts-slotd","pid":227930150,"state":true}
+{"event":"abilities","role":"ts-launch","pid":267096106,"uid":1000,"kept":"pathspace","locked":true}
+{"event":"spawn","role":"ts-slotd","pid":267124774}
+{"event":"ready","role":"ts-slotd","pid":267124774,"state":true}
 {"event":"reconcile","role":"ts-launch","active":"a","version":1,"pending":"-"}
-{"event":"spawn","role":"ts-vehicle-app","pid":227995692}
-{"event":"app","role":"ts-vehicle-app","pid":227995692,"version":1,"behaviour":"healthy"}
-{"event":"spawn","role":"ts-agent","pid":228003883}
-{"event":"writer","role":"ts-slotd","pid":228003883}
-{"event":"start","role":"ts-agent","pid":228003883,"resume":false}
+{"event":"spawn","role":"ts-vehicle-app","pid":267202599}
+{"event":"app","role":"ts-vehicle-app","pid":267202599,"version":1,"behaviour":"healthy"}
+{"event":"spawn","role":"ts-agent","pid":267206696}
+{"event":"writer","role":"ts-slotd","pid":267206696}
+{"event":"start","role":"ts-agent","pid":267206696,"resume":false}
 {"event":"step","role":"ts-agent","step":"check","detail":"ACCEPTED vehicle-app version 2"}
 {"event":"step","role":"ts-agent","step":"journal","detail":"step 2 durable"}
 {"event":"step","role":"ts-agent","step":"journal","detail":"step 3 durable"}
 {"event":"step","role":"ts-agent","step":"copy","detail":"vehicle-app -> slot b"}
 {"event":"step","role":"ts-agent","step":"re-hash","detail":"copy matches signed length and SHA-256"}
-{"event":"hold","role":"ts-agent","pid":228003883,"k":6,"step":"place","what":"image renamed"}
+{"event":"hold","role":"ts-agent","pid":267206696,"k":6,"step":"place","what":"image renamed"}
 {"event":"exit","role":"ts-agent","code":6,"signal":9}
 {"event":"reconcile","role":"ts-launch","active":"a","version":1,"pending":"-"}
 {"event":"done","role":"ts-launch","agent_exit":6}
-{"event":"stop","role":"ts-vehicle-app","pid":227995692}
-{"event":"stop","role":"ts-slotd","pid":227930150}
+{"event":"stop","role":"ts-vehicle-app","pid":267202599}
+{"event":"stop","role":"ts-slotd","pid":267124774}
 {"event":"phase-end","phase":"cut","rc":6}
-{"event":"kill","signal":"KILL","role":"ts-agent","pid":228003883,"k":6,"sent":true}
+{"event":"kill","signal":"KILL","role":"ts-agent","pid":267206696,"k":6,"sent":true}
 {"event":"phase","phase":"resume"}
-{"event":"abilities","role":"ts-launch","pid":228216870,"uid":1000,"kept":"pathspace","locked":true}
-{"event":"spawn","role":"ts-slotd","pid":228220967}
-{"event":"ready","role":"ts-slotd","pid":228220967,"state":true}
+{"event":"abilities","role":"ts-launch","pid":267436070,"uid":1000,"kept":"pathspace","locked":true}
+{"event":"spawn","role":"ts-slotd","pid":267440167}
+{"event":"ready","role":"ts-slotd","pid":267440167,"state":true}
 {"event":"reconcile","role":"ts-launch","active":"a","version":1,"pending":"-"}
-{"event":"spawn","role":"ts-vehicle-app","pid":228220968}
-{"event":"app","role":"ts-vehicle-app","pid":228220968,"version":1,"behaviour":"healthy"}
-{"event":"spawn","role":"ts-agent","pid":228220969}
-{"event":"writer","role":"ts-slotd","pid":228220969}
-{"event":"start","role":"ts-agent","pid":228220969,"resume":true}
+{"event":"spawn","role":"ts-vehicle-app","pid":267440168}
+{"event":"app","role":"ts-vehicle-app","pid":267440168,"version":1,"behaviour":"healthy"}
+{"event":"spawn","role":"ts-agent","pid":267440169}
+{"event":"writer","role":"ts-slotd","pid":267440169}
+{"event":"start","role":"ts-agent","pid":267440169,"resume":true}
 {"event":"step","role":"ts-agent","step":"resume","detail":"journal at step 3, slot b"}
 {"event":"step","role":"ts-agent","step":"journal","detail":"step 3 durable"}
 {"event":"step","role":"ts-agent","step":"copy","detail":"vehicle-app -> slot b"}
@@ -44,10 +44,10 @@
 {"event":"step","role":"ts-agent","step":"trial","detail":"boot 1 of 2 from slot b"}
 {"event":"trial-request","role":"ts-agent","version":2}
 {"event":"trial-boot","role":"ts-launch","beats_needed":3,"max_ticks":20}
-{"event":"stop","role":"ts-vehicle-app","pid":228220968}
-{"event":"spawn","role":"ts-vehicle-app","pid":228225064}
-{"event":"app","role":"ts-vehicle-app","pid":228225064,"version":2,"behaviour":"healthy"}
-{"event":"trial","role":"ts-launch","verdict":"healthy","beats":3,"ticks":3}
+{"event":"stop","role":"ts-vehicle-app","pid":267440168}
+{"event":"spawn","role":"ts-vehicle-app","pid":267444264}
+{"event":"app","role":"ts-vehicle-app","pid":267444264,"version":2,"behaviour":"healthy"}
+{"event":"trial","role":"ts-launch","verdict":"healthy","beats":3,"ticks":2}
 {"event":"step","role":"ts-agent","step":"switch","detail":"slot b active"}
 {"event":"announce","role":"ts-slotd","file":"active","value":"b","matches_state":true}
 {"event":"announce","role":"ts-slotd","file":"pending","value":"none","matches_state":true}
@@ -56,27 +56,27 @@
 {"event":"exit","role":"ts-agent","code":0,"signal":0}
 {"event":"reconcile","role":"ts-launch","active":"b","version":2,"pending":"-"}
 {"event":"done","role":"ts-launch","agent_exit":0}
-{"event":"stop","role":"ts-vehicle-app","pid":228225064}
-{"event":"stop","role":"ts-slotd","pid":228220967}
+{"event":"stop","role":"ts-vehicle-app","pid":267444264}
+{"event":"stop","role":"ts-slotd","pid":267440167}
 {"event":"phase-end","phase":"resume","rc":0}
 {"event":"check","ok":true,"detail":"OK slot b runs vehicle-app version 2 (failed_version 0)"}
 {"event":"trusted","new_metadata":true}
 {"event":"phase","phase":"again"}
-{"event":"abilities","role":"ts-launch","pid":228360230,"uid":1000,"kept":"pathspace","locked":true}
-{"event":"spawn","role":"ts-slotd","pid":228364327}
-{"event":"ready","role":"ts-slotd","pid":228364327,"state":true}
+{"event":"abilities","role":"ts-launch","pid":267579430,"uid":1000,"kept":"pathspace","locked":true}
+{"event":"spawn","role":"ts-slotd","pid":267583527}
+{"event":"ready","role":"ts-slotd","pid":267583527,"state":true}
 {"event":"reconcile","role":"ts-launch","active":"b","version":2,"pending":"-"}
-{"event":"spawn","role":"ts-vehicle-app","pid":228364328}
-{"event":"app","role":"ts-vehicle-app","pid":228364328,"version":2,"behaviour":"healthy"}
-{"event":"spawn","role":"ts-agent","pid":228364329}
-{"event":"writer","role":"ts-slotd","pid":228364329}
-{"event":"start","role":"ts-agent","pid":228364329,"resume":true}
+{"event":"spawn","role":"ts-vehicle-app","pid":267583528}
+{"event":"spawn","role":"ts-agent","pid":267583529}
+{"event":"writer","role":"ts-slotd","pid":267583529}
+{"event":"app","role":"ts-vehicle-app","pid":267583528,"version":2,"behaviour":"healthy"}
+{"event":"start","role":"ts-agent","pid":267583529,"resume":true}
 {"event":"step","role":"ts-agent","step":"outcome","detail":"IDLE: nothing in progress"}
 {"event":"result","role":"ts-agent","outcome":"IDLE"}
 {"event":"exit","role":"ts-agent","code":5,"signal":0}
 {"event":"reconcile","role":"ts-launch","active":"b","version":2,"pending":"-"}
 {"event":"done","role":"ts-launch","agent_exit":5}
-{"event":"stop","role":"ts-vehicle-app","pid":228364328}
-{"event":"stop","role":"ts-slotd","pid":228364327}
+{"event":"stop","role":"ts-vehicle-app","pid":267583528}
+{"event":"stop","role":"ts-slotd","pid":267583527}
 {"event":"phase-end","phase":"again","rc":5}
 {"event":"end","rc":0,"timeout":false}

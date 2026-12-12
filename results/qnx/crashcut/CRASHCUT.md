@@ -12,7 +12,7 @@ Two more cuts: `kill -9` to `ts-slotd` (the `/dev/twinslot` resource manager)
 at the trial point, and to the new application during its trial boot.
 
 - System: `QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64`
-- Commit: `a90fa0d24e071cbc8cde6e3f02c3c78b94577940`
+- Commit: `6372ceb16986c14814fad7f265cf32f4d724fc94`
 - Crash points: update-ok 21, v2-bad 21
 - Cuts recovered: **44/44**
 - Uncut installs with the expected outcome: 2/2

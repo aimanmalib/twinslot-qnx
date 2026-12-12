@@ -10,9 +10,9 @@
 <text x="16" y="57" fill="#e8a23a">$ head -n 1 results/qnx/crashcut/update-ok-k04.jsonl | cut -c1-96</text>
 <text x="16" y="75" fill="#e6e2d8">{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64</text>
 <text x="16" y="93" fill="#e8a23a">$ grep -hE '"event":"(hold|kill|result|check)"|"exit","role":"ts-agent"' results/qnx/crashcut/update-ok-k04.jsonl | head -n 6 | cut -c1-96</text>
-<text x="16" y="111" fill="#e6e2d8">{"event":"hold","role":"ts-agent","pid":226521131,"k":4,"step":"copy","what":"half written"}</text>
+<text x="16" y="111" fill="#e6e2d8">{"event":"hold","role":"ts-agent","pid":265719848,"k":4,"step":"copy","what":"half written"}</text>
 <text x="16" y="129" fill="#e6e2d8">{"event":"exit","role":"ts-agent","code":6,"signal":9}</text>
-<text x="16" y="147" fill="#e6e2d8">{"event":"kill","signal":"KILL","role":"ts-agent","pid":226521131,"k":4,"sent":true}</text>
+<text x="16" y="147" fill="#e6e2d8">{"event":"kill","signal":"KILL","role":"ts-agent","pid":265719848,"k":4,"sent":true}</text>
 <text x="16" y="165" fill="#e6e2d8">{"event":"result","role":"ts-agent","outcome":"COMMITTED"}</text>
 <text x="16" y="183" fill="#e6e2d8">{"event":"exit","role":"ts-agent","code":0,"signal":0}</text>
 <text x="16" y="201" fill="#e6e2d8">{"event":"check","ok":true,"detail":"OK slot b runs vehicle-app version 2 (failed_version 0)"}</text>

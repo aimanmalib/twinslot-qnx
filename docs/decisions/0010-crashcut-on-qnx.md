@@ -32,7 +32,7 @@ the supervisor notice, keep the right slot running, and does the next start fini
 
 ## Result
 
-At commit `a90fa0d`: 21 crash points for the healthy new version and 21 for the faulty one, the same
+At commit `6372ceb` (the kit of `a90fa0d`, unchanged): 21 crash points for the healthy new version and 21 for the faulty one, the same
 points as the host. All 44 cuts recover: 42 at crash points, plus the `ts-slotd` cut (committed on
 version 2) and the application cut (rolled back to version 1). No `ts-*` process was left on the target.
 
