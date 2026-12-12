@@ -10,6 +10,7 @@
 import glob
 import io
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -36,8 +37,8 @@ def events(paths):
 
 
 def head():
-    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
-                          check=True, env=clean_env()).stdout.strip()
+    # The commit a stand-in git reports as HEAD, so these tests also run from an exported tree (no .git).
+    return "5" * 40
 
 
 class Show(unittest.TestCase):
@@ -104,7 +105,13 @@ class ShowScript(unittest.TestCase):
         fake = home / "fake-ssh"
         fake.write_text('#!/bin/sh\nshift\nexec sh -c "$1"\n')
         fake.chmod(0o755)
-        return clean_env(HOME=str(home), TS_SSH=str(fake), TS_QNX_PATH="/usr/bin:/bin")
+        bin_dir = home / "bin"
+        bin_dir.mkdir()
+        git = bin_dir / "git"
+        git.write_text(f'#!/bin/sh\n[ "$*" = "rev-parse HEAD" ] && echo {head()} && exit 0\nexit 1\n')
+        git.chmod(0o755)
+        path = f"{bin_dir}:{os.environ.get('PATH', '/usr/bin:/bin')}"
+        return clean_env(HOME=str(home), TS_SSH=str(fake), TS_QNX_PATH="/usr/bin:/bin", PATH=path)
 
     def show(self, rev, scenario_file, *args):
         with tempfile.TemporaryDirectory() as tmp:
