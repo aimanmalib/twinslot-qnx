@@ -3,6 +3,7 @@
  * ts-agent: the A/B installer process on QNX. Started by ts-launch.
  *
  *   ts-agent --dev DIR --client FILE --boot FILE --scenario DIR [--resume]
+ *            [--hold-at K]
  *
  * All install and roll-back decisions are src/core/install.c
  * (ts_install_update / ts_install_resume). This process adds two QNX hooks:
@@ -11,14 +12,20 @@
  *   log    : on "pending" and "switch" it announces the new slot to
  *            ts-slotd by writing /dev/twinslot/pending or /active, which only
  *            this pid may open for writing
+ * --hold-at K is for the crash-cut run (scripts/qnx-crashcut.sh): at crash
+ * point K (include/twinslot/crash.h) this process logs a "hold" event with its
+ * pid and stops itself (SIGSTOP); the run script then sends `kill -9` from
+ * outside, or kills another process and lets this one continue (SIGCONT).
  * Exit codes are ts-run's (src/core/runconf.c ts_outcome_exit).
  */
 #if defined(__QNX__)
 
 #include "tsq.h"
+#include "twinslot/crash.h"
 #include "twinslot/runconf.h"
 
 #include <errno.h>
+#include <signal.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/dispatch.h>
@@ -47,6 +54,18 @@ static int announce(const struct agent *ag, const char *path, const char *text)
     }
     tsq_event("announce-failed", "ts-agent", "\"file\":\"%s\",\"error\":\"%s\"", path, strerror(errno));
     return -1;
+}
+
+/* Crash point hook (--hold-at): stop here until killed or continued. */
+static void on_point(int k, const char *step, const char *what, void *ctx)
+{
+    if (k != *(const int *)ctx) {
+        return;
+    }
+    tsq_event("hold", "ts-agent", "\"pid\":%d,\"k\":%d,\"step\":\"%s\",\"what\":\"%s\"", (int)getpid(), k, step,
+              what);
+    raise(SIGSTOP);
+    tsq_event("continue", "ts-agent", "\"pid\":%d,\"k\":%d", (int)getpid(), k);
 }
 
 static void on_log(void *ctx, const char *step, const char *detail)
@@ -100,6 +119,7 @@ int main(int argc, char **argv)
     struct agent ag;
     char err[256];
     int resume = 0;
+    static int hold_at;
     memset(&opt, 0, sizeof opt);
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--resume") == 0) {
@@ -107,7 +127,7 @@ int main(int argc, char **argv)
         } else if (strncmp(argv[i], "--", 2) == 0 && i + 1 < argc && ts_conf_set(&opt, argv[i] + 2, argv[i + 1]) == 0) {
             i++;
         } else {
-            fprintf(stderr, "usage: ts-agent --dev DIR --client FILE --boot FILE --scenario DIR [--resume]\n");
+            fprintf(stderr, "usage: ts-agent --dev DIR --client FILE --boot FILE --scenario DIR [--resume] [--hold-at K]\n");
             return 2;
         }
     }
@@ -117,6 +137,15 @@ int main(int argc, char **argv)
                                           ts_conf_get(&opt, "scenario"), 1, err, sizeof err) != 0) {
         fprintf(stderr, "ts-agent: %s\n", ag.dev == NULL ? "--dev is required" : err);
         return 2;
+    }
+    if (ts_conf_get(&opt, "hold-at") != NULL) {
+        int64_t k;
+        if (ts_conf_int(&opt, "hold-at", 1, 1000000, &k) != 0) {
+            fprintf(stderr, "ts-agent: --hold-at is a crash point number from 1\n");
+            return 2;
+        }
+        hold_at = (int)k;
+        ts_crash_set(on_point, &hold_at);
     }
     if ((ag.launch = name_open(TSQ_LAUNCH_NAME, 0)) == -1) {
         fprintf(stderr, "ts-agent: name_open %s: %s\n", TSQ_LAUNCH_NAME, strerror(errno));

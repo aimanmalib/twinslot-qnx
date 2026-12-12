@@ -6,6 +6,8 @@
 - scripts/qnx-on-target.sh, driven with a stand-in ts-launch (tests/qnx_stub/):
   header without the host name, pids stopped at the end (leftover reported),
   the time limit, the EACCES probe;
+- scripts/qnx-cut-on-target.sh, with the same stand-in: `kill -9` goes only to
+  the held ts-agent this run started, then resume, check and an idle resume;
 - scripts/qnx-run.sh with a stand-in ssh refuses a target that is not at HEAD.
 """
 import filecmp
@@ -16,6 +18,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import time
 import unittest
 
 from tests.helpers import BUILD, ROOT, make_host
@@ -181,6 +184,14 @@ class OnTarget(unittest.TestCase):
             return False
         return True
 
+    def gone(self, pid):
+        """True once pid has stopped; kill -9 is delivered asynchronously, so allow a moment."""
+        for _ in range(50):
+            if not self.alive(pid):
+                return True
+            time.sleep(0.05)
+        return False
+
     def test_header_hides_the_host_name_and_names_the_commit(self):
         ev = self.run_target("ok")
         head = ev[0]
@@ -197,14 +208,14 @@ class OnTarget(unittest.TestCase):
         left = [e["pid"] for e in ev if e["event"] == "leftover"]
         spawned = [e["pid"] for e in ev if e["event"] == "spawn"]
         self.assertEqual(left, spawned)
-        self.assertFalse(self.alive(left[0]))
+        self.assertTrue(self.gone(left[0]))
 
     def test_a_run_that_never_ends_is_stopped_at_the_limit(self):
         ev = self.run_target("hang", limit="2")
         launch = [e["pid"] for e in ev if e["event"] == "abilities"]
         self.assertEqual(ev[-1]["timeout"], True)
         self.assertNotEqual(ev[-1]["rc"], 0)
-        self.assertFalse(self.alive(launch[0]))
+        self.assertTrue(self.gone(launch[0]))
 
     @unittest.skipIf(os.geteuid() == 0, "root can write a read-only file, so it cannot be refused here")
     def test_probe_from_another_process_reports_eacces(self):
@@ -215,6 +226,34 @@ class OnTarget(unittest.TestCase):
         probe = [e for e in ev if e["event"] == "probe"]
         self.assertEqual(probe[0]["result"], "EACCES")
         self.assertEqual(probe[0]["file"], str(self.dev) + "/active")
+
+    def run_cut(self, mode="agent", k="4", **env):
+        args = ["sh", str(ROOT / "scripts" / "qnx-cut-on-target.sh"), "update-ok-k04",
+                "scenarios/attacks/update-ok", mode, k]
+        r = subprocess.run(args, cwd=self.top, capture_output=True, text=True, check=False, timeout=60,
+                           env=clean_env(STUB_MODE="hold", TS_SUDO="", TS_TARGET_BIN=str(self.bin),
+                                         TS_DEV_DIR=str(self.dev), TS_RUN_LIMIT="2", **env))
+        self.assertEqual(r.stderr, "")
+        return [json.loads(x) for x in r.stdout.splitlines()]
+
+    def test_cut_kills_the_held_agent_then_resumes_and_checks(self):
+        ev = self.run_cut()
+        self.assertEqual(ev[0]["cut"], {"mode": "agent", "k": 4})
+        agent = next(e["pid"] for e in ev if e["event"] == "spawn")
+        kill = next(e for e in ev if e["event"] == "kill")
+        self.assertEqual((kill["role"], kill["pid"], kill["sent"]), ("ts-agent", agent, True))
+        self.assertTrue(self.gone(agent))
+        ends = [(e["phase"], e["rc"]) for e in ev if e["event"] == "phase-end"]
+        self.assertEqual(ends, [("cut", 6), ("resume", 0), ("again", 5)])
+        self.assertTrue(next(e for e in ev if e["event"] == "check")["ok"])
+        self.assertEqual(ev[-1], {"event": "end", "rc": 0, "timeout": False})
+        self.assertFalse(any(e["event"] == "leftover" for e in ev))
+
+    def test_cut_sends_nothing_when_the_held_pid_is_not_its_agent(self):
+        ev = self.run_cut(STUB_HOLD_PID="other")
+        kill = next(e for e in ev if e["event"] == "kill")
+        self.assertEqual((kill["pid"], kill["sent"]), (0, False))
+        self.assertIn("not the ts-agent", kill["role"])
 
     def test_device_init_failure_ends_the_run(self):
         (self.top / "src" / "scenarios" / "attacks" / "update-ok" / "installed" / "vehicle-app").unlink()

@@ -7,10 +7,40 @@
 #   leak   ends without stopping its child (the run script must kill it)
 #   hang   never ends (the run script must stop it at TS_RUN_LIMIT)
 #   slotd  like ok, but ts-slotd stays "up" a second longer, for the probe
+#   hold   for scripts/qnx-cut-on-target.sh: with --hold-at, a stand-in
+#          ts-agent (sleep) "holds" and the stub waits until it is killed
+#          (exit 6); without it, the first run in a device finishes the
+#          install (exit 0) and every later one finds nothing to do (exit 5).
+#          STUB_HOLD_PID=other names a pid that is not the ts-agent.
 printf '{"event":"abilities","role":"ts-launch","pid":%d,"uid":1000,"kept":"pathspace","locked":true}\n' $$
 case ${STUB_MODE:-ok} in
 hang)
     exec sleep 60 ;;
+hold)
+    dev= hold=
+    while [ $# -gt 0 ]; do
+        case $1 in --dev) dev=$2; shift ;; --hold-at) hold=$2; shift ;; esac
+        shift
+    done
+    sleep 60 > /dev/null 2>&1 &
+    agent=$!
+    printf '{"event":"spawn","role":"ts-agent","pid":%d}\n' "$agent"
+    if [ -n "$hold" ]; then
+        held=$agent
+        [ "${STUB_HOLD_PID:-}" = other ] && held=$$
+        printf '{"event":"hold","role":"ts-agent","pid":%d,"k":%s,"step":"copy","what":"half written"}\n' "$held" "$hold"
+        wait "$agent"
+        printf '{"event":"exit","role":"ts-agent","code":6,"signal":9}\n'
+        exit 6
+    fi
+    kill "$agent"
+    if [ -f "$dev/stub-done" ]; then
+        printf '{"event":"result","role":"ts-agent","outcome":"IDLE"}\n'
+        exit 5
+    fi
+    : > "$dev/stub-done"
+    printf '{"event":"result","role":"ts-agent","outcome":"COMMITTED"}\n'
+    exit 0 ;;
 esac
 sleep 60 > /dev/null 2>&1 &
 child=$!

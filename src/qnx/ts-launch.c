@@ -3,7 +3,7 @@
  * ts-launch: supervisor for one update run on QNX (docs/decisions/0005).
  *
  *   sudo -n ts-launch --bin DIR --dev DIR --client FILE --boot FILE
- *                     --scenario DIR [--resume]
+ *                     --scenario DIR [--resume] [--hold-at K]
  *
  * 1. procmgr_ability: keep PATHSPACE, deny the rest it does not need, lock,
  *    switch to the sudo caller's uid (tsq_lock_and_drop). Nothing runs as root.
@@ -18,6 +18,7 @@
  *    of whatever slot the state file names active is the one left running;
  *    then every pid this run started is stopped and ts-launch exits with
  *    ts-agent's exit code (6 when ts-agent was killed).
+ * --hold-at K is passed on to ts-agent (crash-cut run, see src/qnx/ts-agent.c).
  */
 #if defined(__QNX__)
 
@@ -237,10 +238,17 @@ static int start_daemons(void)
         fprintf(stderr, "ts-launch: ts-slotd or the device folder is not ready\n");
         return -1;
     }
-    const char *g = ts_conf_get(&L.opt, "resume");
-    char *agent_argv[] = {agent, "--dev", (char *)L.dev, "--client", (char *)ts_conf_get(&L.opt, "client"),
-                          "--boot", (char *)ts_conf_get(&L.opt, "boot"), "--scenario",
-                          (char *)ts_conf_get(&L.opt, "scenario"), g != NULL ? "--resume" : NULL, NULL};
+    char *agent_argv[14] = {agent, "--dev", (char *)L.dev, "--client", (char *)ts_conf_get(&L.opt, "client"),
+                            "--boot", (char *)ts_conf_get(&L.opt, "boot"), "--scenario",
+                            (char *)ts_conf_get(&L.opt, "scenario")};
+    int n = 9;
+    if (ts_conf_get(&L.opt, "resume") != NULL) {
+        agent_argv[n++] = "--resume";
+    }
+    if (ts_conf_get(&L.opt, "hold-at") != NULL) { /* crash-cut run: ts-agent stops at this point */
+        agent_argv[n++] = "--hold-at";
+        agent_argv[n++] = (char *)ts_conf_get(&L.opt, "hold-at");
+    }
     if (ts_path(agent, sizeof agent, "%s/ts-agent", L.bin) != 0 || (L.agent = tsq_spawn(agent, agent_argv)) < 0) {
         close(fd);
         return -1;
@@ -280,7 +288,7 @@ int main(int argc, char **argv)
         int ok = strcmp(argv[i], "--resume") == 0 ? ts_conf_set(&L.opt, "resume", "1") == 0
                  : strncmp(argv[i], "--", 2) == 0 && i + 1 < argc && ts_conf_set(&L.opt, argv[i] + 2, argv[i + 1]) == 0;
         if (!ok) {
-            fprintf(stderr, "usage: ts-launch --bin DIR --dev DIR --client FILE --boot FILE --scenario DIR [--resume]\n");
+            fprintf(stderr, "usage: ts-launch --bin DIR --dev DIR --client FILE --boot FILE --scenario DIR [--resume] [--hold-at K]\n");
             return 2;
         }
         i += strcmp(argv[i], "--resume") != 0;

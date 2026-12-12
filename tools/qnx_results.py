@@ -64,16 +64,19 @@ def expected(name, scenarios):
     return verdict, reason
 
 
-def check_run(path, scenarios):
-    """List of problems with one run file; empty = pass. Also returns the agent outcome."""
-    name = path.name[:-len(".jsonl")]
-    problems = []
+def load_events(path):
+    """(events, problems) of one JSON-lines run file."""
     try:
         events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     except json.JSONDecodeError as e:
-        return [f"not JSON lines: {e}"], None
-    if not events:
-        return ["empty"], None
+        return [], [f"not JSON lines: {e}"]
+    return events, ([] if events else ["empty"])
+
+
+def run_problems(events, name):
+    """What every target run file must get right: header, end line, no pid
+    left alive, no time field. Used here and by tools/qnx_crashcut.py."""
+    problems = []
     head, end = events[0], events[-1]
     system = str(head.get("system", "")).split()
     if head.get("event") != "run" or head.get("target") != "qnx":
@@ -94,6 +97,16 @@ def check_run(path, scenarios):
         bad = [k for k in e if k != "timeout" and TIME_KEY.match(k)]
         if bad:
             problems.append(f"time field {bad[0]!r} in a {e.get('event')} event")
+    return problems
+
+
+def check_run(path, scenarios):
+    """List of problems with one run file; empty = pass. Also returns the agent outcome."""
+    name = path.name[:-len(".jsonl")]
+    events, problems = load_events(path)
+    if problems:
+        return problems, None
+    problems = run_problems(events, name)
     want = expected(name, scenarios)
     results = [e for e in events if e.get("event") == "result" and e.get("role") == "ts-agent"]
     outcome = results[-1].get("outcome") if results else None
