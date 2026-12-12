@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Run real commands and draw their output as a terminal picture (SVG) for the README.
 
-Usage: python3 scripts/term-svg.py OUT.svg 'cmd one' 'cmd two' ...
+Usage: python3 scripts/term-svg.py [--title TEXT] OUT.svg 'cmd one' 'cmd two' ...
+
+TEXT is the window title after "twinslot-qnx · " (default: host build).
 
 Each command runs from the repo root; its prompt line and its output are drawn as text.
 Durations are removed (the README carries no timing numbers), unittest lines are
@@ -56,12 +58,12 @@ def colour(line):
     return FG
 
 
-def render(lines):
+def render(lines, title="host build"):
     width = int(PAD * 2 + CHAR_W * max(len(l) for l in lines))
     height = PAD * 2 + 28 + LINE * len(lines)
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="Terminal: twinslot host test run">',
+        f'viewBox="0 0 {width} {height}" role="img" aria-label="Terminal: twinslot {escape(title)}">',
         f'<rect width="{width}" height="{height}" rx="10" fill="{BG}"/>',
         f'<rect width="{width}" height="28" rx="10" fill="{BAR}"/>',
         f'<rect y="18" width="{width}" height="10" fill="{BAR}"/>',
@@ -69,7 +71,7 @@ def render(lines):
     for i, c in enumerate(("#e5655c", "#e8a23a", "#5fbf7f")):
         parts.append(f'<circle cx="{PAD + i * 18}" cy="14" r="5" fill="{c}"/>')
     parts.append(f'<text x="{width / 2}" y="18" fill="{DIM}" font-family="ui-monospace, Menlo, Consolas, monospace" '
-                 f'font-size="12" text-anchor="middle">twinslot-qnx · host build</text>')
+                 f'font-size="12" text-anchor="middle">twinslot-qnx · {escape(title)}</text>')
     parts.append(f'<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="{FONT}" xml:space="preserve">')
     for i, line in enumerate(lines):
         y = 28 + PAD + LINE * i + FONT
@@ -79,13 +81,16 @@ def render(lines):
 
 
 def main(argv):
+    title = "host build"
+    if len(argv) > 2 and argv[1] == "--title":
+        title, argv = argv[2], argv[:1] + argv[3:]
     if len(argv) < 3:
         sys.exit(__doc__)
     lines = []
     for cmd in argv[2:]:
         lines.append(f"$ {cmd}")
         lines.extend(run(cmd))
-    Path(argv[1]).write_text(render(lines), encoding="utf-8")
+    Path(argv[1]).write_text(render(lines, title), encoding="utf-8")
 
 
 if __name__ == "__main__":

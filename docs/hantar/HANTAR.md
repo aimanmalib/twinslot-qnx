@@ -7,9 +7,8 @@ Automotive & Mobility category. Copy each field as it is. The description is the
 comment markers in "About the project". Every count in it comes from the committed results under
 `results/`, and `tests/test_hantar.py` recomputes them, so a stale number fails the host tests.
 
-This is the short version, written before the first run on a QNX 8.0 target. When the target results
-land in `results/qnx/`, the sections "QNX connection", "Limitations" and the two form fields at the end
-are updated from them.
+This is the short version. The QNX 8.0 target runs are committed in `results/qnx/`. The crash-cut on the
+target comes next; when it runs, "QNX connection", "Limitations" and "What's next" are updated from it.
 
 ## Project name
 
@@ -54,7 +53,8 @@ SHA-256 hash and its length.
 Seven update scenarios are committed in `scenarios/attacks/`. Six are attacks: fake software, rollback to
 an old version, a frozen repository, mix-and-match of files from different releases, endless data, and a
 single stolen key. All 6 are refused, each for a different reason, and the one good update is accepted:
-7/7 verdicts as expected.
+7/7 verdicts as expected. On a QNX 8.0 target the same scenarios, two trial boots that must roll back
+and a probe from another process give 10 of 10 runs that match their scenario.
 
 Then it installs into the inactive slot, A or B, with a journal of numbered steps. A test kills the
 installer with `kill -9` at each of its 21 crash points, for a healthy and for a faulty new version,
@@ -73,7 +73,7 @@ A replay dashboard in `ui/` plays these runs back from the committed result file
 ## How I built it
 
 Portable C11 for the verifier and the installer (`src/core/`), built with gcc on a Linux host. The same
-files are written to be built on the QNX target with its native clang; those results are still pending. Ed25519 and SHA-256 come from the platform OpenSSL 3
+files are built on the QNX target with its native clang, and there they use the target's own OpenSSL. Ed25519 and SHA-256 come from the platform OpenSSL 3
 library behind one file, `src/core/crypto.c`; I wrote no crypto primitives. JSON parsing is jsmn 1.1.0,
 vendored unchanged. The clock for expiry checks is passed in as a parameter, so the core never reads the
 wall clock and every test is repeatable.
@@ -98,8 +98,11 @@ same `src/core/` code the host tests prove.
 - `ts-agent`: the installer. It asks the supervisor for each trial boot with `name_open` and `MsgSend`.
 - `ts-vehicle-app`: the demo application. It sends one `MsgSendPulse` heartbeat per tick.
 
-This layer is written and compile-checked on the host. Its native build and runs on a QNX 8.0 target
-come next, and their results will be committed under `results/qnx/`.
+This layer is built natively on a QNX 8.0 target and run there by `scripts/qnx-run.sh`. 10 of 10 runs
+match their scenario (`results/qnx/RUN.md`): the six attacks refused, the good update committed after a
+trial boot, two broken new versions rolled back by the supervisor, and a write to
+`/dev/twinslot/active` from another process refused with `EACCES`. Each run file starts with `uname -a`
+(host name replaced) and the commit it ran.
 
 ## Challenges I ran into
 
@@ -114,8 +117,9 @@ crash points, and the result files carry no clock times.
 
 ## Accomplishments that I'm proud of
 
-6 attacks refused for 6 different reasons, 42 of 42 crash points recovered, and 150 generated broken
-packages with 0 accepted, all from committed files that the tests recompute.
+6 attacks refused for 6 different reasons, 42 of 42 crash points recovered, 150 generated broken
+packages with 0 accepted, and 10 of 10 QNX target runs that match their scenario, all from committed
+files that the tests recompute.
 
 ## What I learned
 
@@ -124,14 +128,15 @@ pointer to it changes last, in one rename, and the old slot is kept until the ne
 
 ## What's next
 
-The native build and the same scenarios on a QNX 8.0 target, then the crash-cut there with `kill -9` on
-the real installer process, and the attacker corpus replayed on the target.
+The crash-cut on the QNX target with `kill -9` on the real installer process, and the attacker corpus
+replayed on the target.
 
 ## Limitations
 
 - A teaching prototype. It is not fit for any vehicle, and the keys in the repository are test keys.
 - Uptane-style, not a conformant implementation. No claim about R156, ISO 24089 or ISO 26262.
-- Today the host part runs. The QNX layer is written and compile-checked on the host; its target runs come next.
+- On the QNX target I have run the scenarios, two trial boots and the `EACCES` probe. The crash-cut and
+  the attacker corpus have run on the host only so far.
 - The cut is a `SIGKILL`, not a power loss: it proves the order of writes and the recovery rule.
 - The dashboard replays recorded files. It does not run the client and shows no timing.
 
@@ -159,18 +164,18 @@ qnx, qnx-sdp-8.0, qemu, c11, openssl, jsmn, python, html, javascript, github-act
 
 ```text
 Written for QNX SDP 8.0. Target: the QNX quick-start target image (QSTI) for x86_64, running in QEMU.
-Toolchain: to be built on the target with its native clang 22.1.8 (x86_64-pc-qnx); target results are
-pending in results/qnx/. Host: gcc, GNU make, OpenSSL 3
+Toolchain: built on the target with its native clang 22.1.8 (x86_64-pc-qnx); target runs are in
+results/qnx/. Host: gcc, GNU make, OpenSSL 3
 development files and Python 3. Steps: git clone https://github.com/aimanmalib/twinslot-qnx, then
 make check, bash scripts/run-attacks.sh, bash scripts/crashcut.sh and python3 tools/attacker.py replay.
-make qnx is the target build step. The README section "Quick start" and docs/tutorial.md list every command.
+On the target: scripts/qnx-sync.sh, scripts/qnx-build.sh (make qnx) and scripts/qnx-run.sh. The README section "Quick start" and docs/tutorial.md list every command.
 ```
 
 ## How it meets the main technology requirement (form field, with files)
 
 ```text
-It is written for QNX SDP 8.0 (QSTI x86_64 in QEMU), to be built on the target with its native clang;
-target results are pending in results/qnx/.
+Built and run on QNX SDP 8.0 (QSTI x86_64 in QEMU) with the target's native clang; 10 of 10 target
+runs match their scenario (results/qnx/RUN.md).
 QNX-specific files: src/qnx/ts-slotd.c (resource manager, io_open EACCES rule), src/qnx/ts-launch.c
 (name_attach, MsgReceive, timer pulses), src/qnx/tsq.c (posix_spawn, procmgr_ability, drop to a normal
 user), src/qnx/ts-agent.c (name_open, MsgSend), src/qnx/ts-vehicle-app.c (MsgSendPulse heartbeats).

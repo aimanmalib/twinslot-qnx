@@ -56,6 +56,14 @@ def section(name):
     return flat(body[start:end if end >= 0 else len(body)])
 
 
+def qnx_counts():
+    runs = sorted((ROOT / "results" / "qnx").glob("*.jsonl"))
+    report = (ROOT / "results" / "qnx" / "RUN.md").read_text(encoding="utf-8")
+    matched, total = re.search(r"\*\*(\d+)/(\d+)\*\*", report).groups()
+    assert int(total) == len(runs)
+    return {"qnx_runs": len(runs), "qnx_matched": int(matched)}
+
+
 def published_counts():
     ev = events(ROOT / "results" / "host" / "attacks.jsonl")
     scen = ev["scenario"]
@@ -66,7 +74,7 @@ def published_counts():
     return {"scenarios": len(scen), "attacks": len(attacks), "points": len(cuts) // len(trials),
             "cuts": len(cuts), "recovered": sum(1 for c in cuts if c["pass"]),
             "operations": len(rep["by_operation"]), "packages": rep["packages"],
-            "accepted": rep["mutated_accepted"]}
+            "accepted": rep["mutated_accepted"], **qnx_counts()}
 
 
 class HantarNumbersTest(unittest.TestCase):
@@ -75,8 +83,16 @@ class HantarNumbersTest(unittest.TestCase):
         self.assertEqual(
             section("Accomplishments that I'm proud of"),
             f"{n['attacks']} attacks refused for {n['attacks']} different reasons, {n['recovered']} of "
-            f"{n['cuts']} crash points recovered, and {n['packages']} generated broken packages with "
-            f"{n['accepted']} accepted, all from committed files that the tests recompute.")
+            f"{n['cuts']} crash points recovered, {n['packages']} generated broken packages with "
+            f"{n['accepted']} accepted, and {n['qnx_matched']} of {n['qnx_runs']} QNX target runs that "
+            f"match their scenario, all from committed files that the tests recompute.")
+
+    def test_qnx_counts_match_target_results(self):
+        n = qnx_counts()
+        phrase = f"{n['qnx_matched']} of {n['qnx_runs']} runs match their scenario"
+        self.assertIn(phrase, section("QNX connection"))
+        self.assertIn("EACCES", section("QNX connection"))
+        self.assertIn(f"{n['qnx_matched']} of {n['qnx_runs']} runs that match their scenario", description())
 
     def test_every_number_is_a_published_count_or_named_version(self):
         body = text()

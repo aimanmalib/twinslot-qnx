@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="366" viewBox="0 0 780 366" role="img" aria-label="Terminal: twinslot QNX 8.0 target runs">
+<rect width="780" height="366" rx="10" fill="#0f1c17"/>
+<rect width="780" height="28" rx="10" fill="#1b2e26"/>
+<rect y="18" width="780" height="10" fill="#1b2e26"/>
+<circle cx="16" cy="14" r="5" fill="#e5655c"/>
+<circle cx="34" cy="14" r="5" fill="#e8a23a"/>
+<circle cx="52" cy="14" r="5" fill="#5fbf7f"/>
+<text x="390.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · QNX 8.0 target runs</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<text x="16" y="57" fill="#e8a23a">$ head -n 1 results/qnx/update-ok.jsonl | cut -c1-96</text>
+<text x="16" y="75" fill="#e6e2d8">{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64</text>
+<text x="16" y="93" fill="#e8a23a">$ python3 tools/qnx_results.py --results results/qnx</text>
+<text x="16" y="111" fill="#e6e2d8">arbitrary-software   REJECTED     pass</text>
+<text x="16" y="129" fill="#e6e2d8">eacces               ROLLED-BACK  pass</text>
+<text x="16" y="147" fill="#e6e2d8">endless-data         REJECTED     pass</text>
+<text x="16" y="165" fill="#e6e2d8">freeze               REJECTED     pass</text>
+<text x="16" y="183" fill="#e6e2d8">mix-and-match        REJECTED     pass</text>
+<text x="16" y="201" fill="#e6e2d8">partial-key          REJECTED     pass</text>
+<text x="16" y="219" fill="#e6e2d8">rollback             REJECTED     pass</text>
+<text x="16" y="237" fill="#e6e2d8">update-ok            COMMITTED    pass</text>
+<text x="16" y="255" fill="#e6e2d8">v2-bad               ROLLED-BACK  pass</text>
+<text x="16" y="273" fill="#e6e2d8">v2-silent            ROLLED-BACK  pass</text>
+<text x="16" y="291" fill="#e6e2d8">10/10 runs matched their scenario</text>
+<text x="16" y="309" fill="#e8a23a">$ grep -h EACCES results/qnx/eacces.jsonl | cut -c1-96</text>
+<text x="16" y="327" fill="#e6e2d8">{"event":"refused","role":"ts-slotd","file":"active","pid":174485535,"errno":"EACCES"}</text>
+<text x="16" y="345" fill="#e6e2d8">{"event":"probe","role":"other-process","file":"/dev/twinslot/active","result":"EACCES"}</text>
+</g></svg>

@@ -161,4 +161,4 @@ The last line must still read `7/7 scenarios gave the expected verdict`. A new c
 
 ## Where this runs
 
-I run this codelab on the host. The verifier is the same portable C11 code on the QNX 8.0 target, built there with `make qnx`; the target's own results are committed under `results/qnx/` as they are recorded.
+I run this codelab on the host. The verifier is the same portable C11 code on the QNX 8.0 target, built there with `make qnx`; the seven scenarios pass there too, in the target runs committed under `results/qnx/` ([RUN.md](../results/qnx/RUN.md)).
