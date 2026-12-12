@@ -21,8 +21,8 @@ twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update 
 2. **The claim I will prove:** six classic update attacks are refused.
    The installer can be killed with `kill -9` at any step, and the car still has a whole version.
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
-3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected), and 53 host tests pass. This runs on a host so far. See [Status](#status).
-4. **Try it:** `make check && bash scripts/run-attacks.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
+3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. 66 host tests pass. This runs on a host so far. See [Status](#status).
+4. **Try it:** `make check && bash scripts/run-attacks.sh && bash scripts/crashcut.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
 5. **QNX part:** the process layer and runs on a real QNX 8.0 target are planned and marked as such below. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
 
 ## What it does
@@ -43,9 +43,15 @@ This is a real run of the host build and test suite, drawn by `scripts/term-svg.
 
 <p align="center"><img src="docs/media/attacks.svg" width="560" alt="Terminal: run-attacks.sh, six attacks rejected for six different reasons, update-ok accepted, 7/7"></p>
 
-Each line is one scenario folder: what the car already trusts, what the update server offers, and the verdict it must reach. The six attacks are refused for six different reasons. The full host suite:
+Each line is one scenario folder: what the car already trusts, what the update server offers, and the verdict it must reach. The six attacks are refused for six different reasons.
 
-<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 53 tests OK"></p>
+Then the installer. `scripts/crashcut.sh` kills it with `SIGKILL` at every crash point of one install, starts it again and checks the device. This is the healthy-trial half of the run; both halves are in [`results/host/crashcut.md`](results/host/crashcut.md):
+
+<p align="center"><img src="docs/media/crashcut.svg" width="560" alt="Terminal: crashcut.sh, the installer killed at each of 21 crash points and recovered every time, 42 of 42 points in the full run"></p>
+
+The full host suite:
+
+<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 66 tests OK"></p>
 
 ## Why QNX
 
@@ -65,6 +71,7 @@ Needs gcc, GNU make, OpenSSL 3 development files (`libssl-dev` on Ubuntu) and Py
 make host      # portable core + C test drivers, strict C11 with -Werror
 make check     # host build + the Python unittest suite
 bash scripts/run-attacks.sh   # the seven update scenarios through ts-verify
+bash scripts/crashcut.sh      # kill the installer at every crash point, resume, check
 ```
 
 One scenario by hand, then rebuild them all from `config/release.conf` (same bytes every time):
@@ -72,6 +79,15 @@ One scenario by hand, then rebuild them all from `config/release.conf` (same byt
 ```sh
 build/host/bin/ts-verify --client config/client.conf --scenario scenarios/attacks/rollback
 bash scripts/make-attacks.sh
+```
+
+One install by hand on a throwaway device folder, killed at crash point 5 and resumed:
+
+```sh
+S=scenarios/attacks/update-ok; RUN="build/host/bin/ts-run --client config/client.conf --boot config/boot.conf --scenario $S --dev /tmp/car"
+build/host/bin/ts-run --dev /tmp/car --init --image $S/installed/vehicle-app --name vehicle-app --version 1
+cp -R $S/trusted /tmp/car/trusted
+$RUN --kill-at 5; $RUN --resume; build/host/bin/ts-run --dev /tmp/car --check
 ```
 
 `make qnx` runs natively on a QNX 8.0 target with its own clang and stops with a message anywhere else. CI runs host tests only; no QNX software is used in CI.
@@ -94,28 +110,32 @@ Counts come from the committed test files.
 | Part | State |
 |---|---|
 | Build skeleton, crypto facade over OpenSSL 3, quality gate, CI | done |
-| Metadata verifier (`src/core/meta.c`, `src/core/verify.c`), `ts-repo`, `ts-verify` | done on host: 7/7 scenarios, 53 host tests pass |
-| A/B installer with the kill-at-every-step test | planned |
+| Metadata verifier (`src/core/meta.c`, `src/core/verify.c`), `ts-repo`, `ts-verify` | done on host: 7/7 scenarios |
+| A/B installer (`src/core/slots.c`, `src/core/install.c`), `ts-run`, crash-cut test | done on host: 42/42 crash points recovered ([report](results/host/crashcut.md)) |
 | QNX process layer and runs on a QNX 8.0 target | planned |
 | AI attacker | planned |
 
+The host suite has 66 tests in total.
+
 ## Tests
 
-The host suite has 53 tests in five groups, all run by `make check` and by CI:
+The host suite has 66 tests in six groups, all run by `make check` and by CI:
 
 - **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
 - **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
 - **SHA-256**: the FIPS 180-4 vectors and a comparison with Python's `hashlib` on seeded random input.
 - **Update check** (`tests/test_verify.py`, `tests/c/test_verify.c`): each committed scenario reaches its expected verdict, the six attacks fail for six different reasons, the scenarios rebuild byte for byte, and fresh cases built with `ts-repo` cover root rotation (with and without the old keys), Director and Image disagreeing, one key signing twice, oversized, misplaced, truncated or missing metadata, a short image, no update, an older target, and the trusted state after `--commit` (stored when accepted, untouched when refused). Twelve parser cases reject unknown, repeated or missing fields, escapes, loose numbers, trailing documents, bad key ids and unsafe target names.
-- **README pictures** (`tests/test_media.py`): the terminal picture is valid SVG, its text is escaped, and it carries no durations.
+- **A/B installer** (`tests/test_crashcut.py`): the crash-cut passes at every point for a healthy and a faulty trial, every kind of step is cut, the committed report is current, and a sabotage build that overwrites the state file in place instead of renaming it fails the crash-cut (the test catches what it claims to catch). Device cases: an update commits and leaves the old slot intact, each of the six attacks leaves the device untouched, a faulty trial rolls back and is not retried, an interrupted trial counts as one boot, the boot count comes from `config/boot.conf`, a second install waits while one is in progress, a damaged copy is copied again, and a torn state file is an error, never a guess.
+- **README pictures** (`tests/test_media.py`): the terminal pictures are valid SVG, its text is escaped, and it carries no durations.
 
-Counts from the installer and the QNX target will be added here as they land.
+Counts from the QNX target will be added here as they land.
 
 ## Honest limits
 
 - This is a teaching prototype for the QNX Global Hackathon. It is not fit for any vehicle, and the keys in this repository are test keys.
 - The metadata design follows the Uptane threat model as context. It is **Uptane-style, not a conformant implementation**. It makes no claim about R156, ISO 24089 or ISO 26262.
-- Today only the host part runs: the verifier and the attack scenarios. The QNX process layer and the A/B installer are not built yet. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
+- Today only the host part runs: the verifier, the attack scenarios and the A/B installer with its crash-cut test. The QNX process layer is not built yet, and the trial boot on the host is simulated by a flag. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
+- On the host the cut is a `SIGKILL`, not a power loss: it proves the order of writes and the recovery rule. The `fsync` calls are there for power loss, which no test here simulates.
 - I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
 
 ## Cryptography
@@ -128,7 +148,7 @@ JSON parsing comes from [jsmn](https://github.com/zserge/jsmn) 1.1.0 (MIT), vend
 
 ## Bahasa Melayu
 
-twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini hanya bahagian hos berjalan (27 ujian lulus); lapisan QNX sedang dibina. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
+twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini hanya bahagian hos berjalan: pengesah menolak enam serangan, dan pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali (66 ujian lulus). Lapisan QNX sedang dibina. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
 
 ## Work with Sasa Teguh
 

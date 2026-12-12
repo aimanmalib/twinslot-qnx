@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* Hex text, bounded reads, crash-safe writes; see include/twinslot/util.h. */
 #include "twinslot/util.h"
+#include "twinslot/crash.h"
 
 #include <errno.h>
 #include <fcntl.h>
@@ -95,6 +96,50 @@ static int fsync_dir_of(const char *path)
     return rc;
 }
 
+static int write_all(int fd, const char *p, size_t left)
+{
+    while (left > 0) {
+        ssize_t n = write(fd, p, left);
+        if (n < 0 && errno == EINTR) {
+            continue;
+        }
+        if (n <= 0) {
+            return -1;
+        }
+        p += n;
+        left -= (size_t)n;
+    }
+    return 0;
+}
+
+static const char *base_name(const char *path)
+{
+    const char *slash = strrchr(path, '/');
+    return slash != NULL ? slash + 1 : path;
+}
+
+#if defined(TS_TEST_SABOTAGE_DIRECT_WRITE)
+/* Test-only sabotage build (make host-sabotage): overwrite the file in place,
+ * the way a naive writer would. tests/test_crashcut.py uses it to prove the
+ * crash-cut check notices a torn file. Never built into the tools. */
+int ts_write_atomic(const char *path, const void *data, size_t len)
+{
+    int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd < 0) {
+        return -1;
+    }
+    size_t half = len / 2;
+    if (write_all(fd, data, half) != 0) {
+        close(fd);
+        return -1;
+    }
+    ts_crash_point("write", base_name(path));
+    if (write_all(fd, (const char *)data + half, len - half) != 0 || close(fd) != 0) {
+        return -1;
+    }
+    return fsync_dir_of(path);
+}
+#else
 int ts_write_atomic(const char *path, const void *data, size_t len)
 {
     char tmp[1024];
@@ -105,26 +150,35 @@ int ts_write_atomic(const char *path, const void *data, size_t len)
     if (fd < 0) {
         return -1;
     }
-    const char *p = data;
-    size_t left = len;
-    while (left > 0) {
-        ssize_t n = write(fd, p, left);
-        if (n < 0 && errno == EINTR) {
-            continue;
-        }
-        if (n <= 0) {
-            close(fd);
-            unlink(tmp);
-            return -1;
-        }
-        p += n;
-        left -= (size_t)n;
+    if (write_all(fd, data, len) != 0 || fsync(fd) != 0) {
+        close(fd);
+        unlink(tmp);
+        return -1;
     }
-    if (fsync(fd) != 0 || close(fd) != 0 || rename(tmp, path) != 0) {
+    if (close(fd) != 0) {
+        unlink(tmp);
+        return -1;
+    }
+    /* A kill here leaves path.tmp next to the old, whole file. */
+    ts_crash_point("write", base_name(path));
+    if (rename(tmp, path) != 0) {
         unlink(tmp);
         return -1;
     }
     return fsync_dir_of(path);
+}
+#endif
+
+void ts_json_puts(const char *s)
+{
+    for (; *s; s++) {
+        if (*s == '"' || *s == '\\') {
+            putchar('\\');
+        }
+        if ((unsigned char)*s >= 0x20) {
+            putchar(*s);
+        }
+    }
 }
 
 int ts_path(char *out, size_t cap, const char *fmt, ...)

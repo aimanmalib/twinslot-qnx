@@ -31,6 +31,10 @@ int ts_read_capped(const char *path, size_t cap, char **buf, size_t *len);
  * file, never a mix: write path.tmp, fsync, rename, fsync the folder. */
 int ts_write_atomic(const char *path, const void *data, size_t len);
 
+/* Print s to stdout as the inside of a JSON string: quote and backslash are
+ * escaped, control characters dropped. */
+void ts_json_puts(const char *s);
+
 /* snprintf into a fixed buffer; returns 0, or -1 when the text was cut. */
 int ts_path(char *out, size_t cap, const char *fmt, ...)
     __attribute__((format(printf, 3, 4)));

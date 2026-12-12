@@ -49,7 +49,7 @@ def run(cmd):
 def colour(line):
     if line.startswith("$ "):
         return PROMPT
-    if line.endswith("... ok") or line == "OK":
+    if line.endswith("... ok") or line == "OK" or line.startswith("pass "):
         return OK
     if line.startswith("Ran ") or set(line) == {"-"}:
         return DIM

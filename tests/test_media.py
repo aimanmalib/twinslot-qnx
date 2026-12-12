@@ -24,7 +24,7 @@ class TermSvg(unittest.TestCase):
         self.assertIn("&lt;a &amp; b&gt;", svg)
 
     def test_readme_pictures_are_valid_svg_without_durations(self):
-        for name in ("logo.svg", "architecture.svg", "host-tests.svg"):
+        for name in ("logo.svg", "architecture.svg", "host-tests.svg", "crashcut.svg"):
             text = (ROOT / "docs" / "media" / name).read_text(encoding="utf-8")
             xml.dom.minidom.parseString(text)
             self.assertIsNone(re.search(r"\d+(\.\d+)? ?(s|ms)\b", text.split(">", 1)[1]), name)

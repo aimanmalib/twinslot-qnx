@@ -3,6 +3,7 @@
 #   make host   portable core + C test drivers with the host compiler (gcc)
 #   make qnx    the same, built natively on a QNX 8.0 target with its clang
 #   make check  host build + the Python unittest suite
+#   make host-sabotage  test-only ts-run whose writes are NOT crash-safe
 #   make clean
 #
 # Crypto comes from the platform OpenSSL 3 libcrypto (Ed25519 + SHA-256 via EVP).
@@ -46,9 +47,10 @@ endif
 CORE_SRC := $(wildcard src/core/*.c)
 TEST_SRC := $(wildcard tests/c/*.c)
 TOOL_SRC := $(wildcard tools/*.c)
+RUN_SRC  := $(wildcard src/host/*.c)
 HEADERS  := $(wildcard include/twinslot/*.h)
 
-.PHONY: all host qnx check clean
+.PHONY: all host host-sabotage qnx check clean
 
 all: host
 
@@ -79,13 +81,24 @@ $(1)/tests/%: tests/c/%.c $(1)/libtwinslot.a $$(HEADERS)
 $(1)/bin/%: tools/%.c $(1)/libtwinslot.a $$(HEADERS)
 	@mkdir -p $$(dir $$@)
 	$(2) $$(OWN_CFLAGS) $$< $(1)/libtwinslot.a $$(SSL_LIBS) -o $$@
+
+$(1)/bin/%: src/host/%.c $(1)/libtwinslot.a $$(HEADERS)
+	@mkdir -p $$(dir $$@)
+	$(2) $$(OWN_CFLAGS) $$< $(1)/libtwinslot.a $$(SSL_LIBS) -o $$@
 endef
 
 $(eval $(call build_rules,build/host$(SUFFIX),$(HOST_CC)))
 $(eval $(call build_rules,build/qnx$(SUFFIX),$(QNX_CC)))
+# Test-only sabotage build: state and journal overwritten in place instead of
+# replaced whole (src/core/util.c). tests/test_crashcut.py proves the crash-cut
+# check catches it. Never shipped.
+$(eval $(call build_rules,build/host-sabotage$(SUFFIX),$(HOST_CC) -DTS_TEST_SABOTAGE_DIRECT_WRITE))
 
 host: build/host$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/host$(SUFFIX)/tests/%,$(TEST_SRC)) \
-	$(patsubst tools/%.c,build/host$(SUFFIX)/bin/%,$(TOOL_SRC))
+	$(patsubst tools/%.c,build/host$(SUFFIX)/bin/%,$(TOOL_SRC)) \
+	$(patsubst src/host/%.c,build/host$(SUFFIX)/bin/%,$(RUN_SRC))
+
+host-sabotage: build/host-sabotage$(SUFFIX)/bin/ts-run
 
 qnx:
 	@test "$$(uname -s)" = QNX || { echo "make qnx runs natively on a QNX 8.0 target; use 'make host' here" >&2; exit 2; }

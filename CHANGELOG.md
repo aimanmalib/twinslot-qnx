@@ -6,6 +6,8 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Added
 
+- A/B installer with a numbered step journal, whole-file state writes and a trial-boot policy in `config/boot.conf`; `ts-run` host harness.
+- Crash-cut test: the installer is killed at every crash point and must recover (42 of 42 on the host), with a sabotage build proving the test catches torn writes.
 - Uptane-style metadata verifier: strict parser, Director and Image checks, root rotation, named refusal reasons, trusted state stored only after an accepted check.
 - `ts-repo` (TEST repository publisher with rebuildable test keys), `ts-verify`, and seven scenarios: six attacks refused, one good update accepted.
 - README for judges: what the project proves, honest limits, architecture picture and a real host test run.

@@ -24,18 +24,6 @@ static int usage(const char *msg)
     return 2;
 }
 
-static void json_text(const char *s)
-{
-    for (; *s; s++) {
-        if (*s == '"' || *s == '\\') {
-            putchar('\\');
-        }
-        if ((unsigned char)*s >= 0x20) {
-            putchar(*s);
-        }
-    }
-}
-
 static void report(const struct ts_verify_result *r, int jsonl)
 {
     static const char *const verdicts[] = {"ACCEPTED", "NO-UPDATE", "REJECTED"};
@@ -44,7 +32,7 @@ static void report(const struct ts_verify_result *r, int jsonl)
     if (jsonl) {
         printf("{\"event\":\"verify\",\"verdict\":\"%s\",\"reason\":\"%s\",\"detail\":\"",
                verdicts[r->verdict], ts_reason_name(r->reason));
-        json_text(r->detail);
+        ts_json_puts(r->detail);
         if (r->verdict == TS_ACCEPTED) {
             printf("\",\"target\":\"%s\",\"version\":%lld,\"length\":%lld,\"sha256\":\"%s\"}\n",
                    r->update.name, (long long)r->update.version, (long long)r->update.length, hex);
