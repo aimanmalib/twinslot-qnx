@@ -7,8 +7,8 @@ Automotive & Mobility category. Copy each field as it is. The description is the
 comment markers in "About the project". Every count in it comes from the committed results under
 `results/`, and `tests/test_hantar.py` recomputes them, so a stale number fails the host tests.
 
-This is the short version. The QNX 8.0 target runs are committed in `results/qnx/`. The crash-cut on the
-target comes next; when it runs, "QNX connection", "Limitations" and "What's next" are updated from it.
+This is the short version. The QNX 8.0 target runs are committed in `results/qnx/`, the crash-cut on the
+target in `results/qnx/crashcut/`.
 
 ## Project name
 
@@ -59,7 +59,8 @@ and a probe from another process give 10 of 10 runs that match their scenario.
 Then it installs into the inactive slot, A or B, with a journal of numbered steps. A test kills the
 installer with `kill -9` at each of its 21 crash points, for a healthy and for a faulty new version,
 starts it again and checks the device. It recovers 42 of 42 times: the car has either the old version or
-the complete new one, never a half.
+the complete new one, never a half. On the QNX target the same test sends `kill -9` from another process
+to the real installer process at each point, and 44 of 44 cuts recover.
 
 The new version boots on trial. If it sends its heartbeats in time it is committed. If it crashes or goes
 silent, the supervisor rolls back to the old slot.
@@ -101,7 +102,14 @@ same `src/core/` code the host tests prove.
 This layer is built natively on a QNX 8.0 target and run there by `scripts/qnx-run.sh`. 10 of 10 runs
 match their scenario (`results/qnx/RUN.md`): the six attacks refused, the good update committed after a
 trial boot, two broken new versions rolled back by the supervisor, and a write to
-`/dev/twinslot/active` from another process refused with `EACCES`. Each run file starts with `uname -a`
+`/dev/twinslot/active` from another process refused with `EACCES`.
+
+`scripts/qnx-run.sh --crashcut` repeats the crash-cut test on the target with real processes. `ts-agent`
+stops itself at crash point k, the run script sends it `kill -9`, and `ts-launch` is started again to
+resume. 44 of 44 cuts recover (`results/qnx/crashcut/CRASHCUT.md`): 21 points for a healthy new version,
+21 for a faulty one, the same points as the host run, plus `kill -9` to the `ts-slotd` resource manager
+during a trial boot and to the new application while it is on trial (rolled back).
+Each run file starts with `uname -a`
 (host name replaced) and the commit it ran.
 
 ## Challenges I ran into
@@ -118,8 +126,8 @@ crash points, and the result files carry no clock times.
 ## Accomplishments that I'm proud of
 
 6 attacks refused for 6 different reasons, 42 of 42 crash points recovered, 150 generated broken
-packages with 0 accepted, and 10 of 10 QNX target runs that match their scenario, all from committed
-files that the tests recompute.
+packages with 0 accepted, 10 of 10 QNX target runs that match their scenario, and 44 of 44 crash cuts
+recovered on the QNX target, all from committed files that the tests recompute.
 
 ## What I learned
 
@@ -128,15 +136,15 @@ pointer to it changes last, in one rename, and the old slot is kept until the ne
 
 ## What's next
 
-The crash-cut on the QNX target with `kill -9` on the real installer process, and the attacker corpus
-replayed on the target.
+The attacker corpus replayed on the QNX target, and a power-cut test on a real board, which a `kill -9`
+cannot stand in for.
 
 ## Limitations
 
 - A teaching prototype. It is not fit for any vehicle, and the keys in the repository are test keys.
 - Uptane-style, not a conformant implementation. No claim about R156, ISO 24089 or ISO 26262.
-- On the QNX target I have run the scenarios, two trial boots and the `EACCES` probe. The crash-cut and
-  the attacker corpus have run on the host only so far.
+- On the QNX target I have run the scenarios, two trial boots, the `EACCES` probe and the crash-cut.
+  The attacker corpus has run on the host only so far.
 - The cut is a `SIGKILL`, not a power loss: it proves the order of writes and the recovery rule.
 - The dashboard replays recorded files. It does not run the client and shows no timing.
 

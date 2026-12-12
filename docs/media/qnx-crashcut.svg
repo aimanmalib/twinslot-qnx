@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="438" viewBox="0 0 1108 438" role="img" aria-label="Terminal: twinslot kill -9 on QNX 8.0">
+<rect width="1108" height="438" rx="10" fill="#0f1c17"/>
+<rect width="1108" height="28" rx="10" fill="#1b2e26"/>
+<rect y="18" width="1108" height="10" fill="#1b2e26"/>
+<circle cx="16" cy="14" r="5" fill="#e5655c"/>
+<circle cx="34" cy="14" r="5" fill="#e8a23a"/>
+<circle cx="52" cy="14" r="5" fill="#5fbf7f"/>
+<text x="554.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · kill -9 on QNX 8.0</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<text x="16" y="57" fill="#e8a23a">$ head -n 1 results/qnx/crashcut/update-ok-k04.jsonl | cut -c1-96</text>
+<text x="16" y="75" fill="#e6e2d8">{"event":"run","target":"qnx","system":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64</text>
+<text x="16" y="93" fill="#e8a23a">$ grep -hE '"event":"(hold|kill|result|check)"|"exit","role":"ts-agent"' results/qnx/crashcut/update-ok-k04.jsonl | head -n 6 | cut -c1-96</text>
+<text x="16" y="111" fill="#e6e2d8">{"event":"hold","role":"ts-agent","pid":226521131,"k":4,"step":"copy","what":"half written"}</text>
+<text x="16" y="129" fill="#e6e2d8">{"event":"exit","role":"ts-agent","code":6,"signal":9}</text>
+<text x="16" y="147" fill="#e6e2d8">{"event":"kill","signal":"KILL","role":"ts-agent","pid":226521131,"k":4,"sent":true}</text>
+<text x="16" y="165" fill="#e6e2d8">{"event":"result","role":"ts-agent","outcome":"COMMITTED"}</text>
+<text x="16" y="183" fill="#e6e2d8">{"event":"exit","role":"ts-agent","code":0,"signal":0}</text>
+<text x="16" y="201" fill="#e6e2d8">{"event":"check","ok":true,"detail":"OK slot b runs vehicle-app version 2 (failed_version 0)"}</text>
+<text x="16" y="219" fill="#e8a23a">$ python3 tools/qnx_crashcut.py --results results/qnx/crashcut | grep -E 'k0[1-4]|slotd|app|cuts recovered'</text>
+<text x="16" y="237" fill="#e6e2d8">update-ok-app      ROLLED-BACK, version 1 (same run)    pass</text>
+<text x="16" y="255" fill="#e6e2d8">update-ok-k01      COMMITTED, version 2 (next check)    pass</text>
+<text x="16" y="273" fill="#e6e2d8">update-ok-k02      COMMITTED, version 2 (resume)        pass</text>
+<text x="16" y="291" fill="#e6e2d8">update-ok-k03      COMMITTED, version 2 (resume)        pass</text>
+<text x="16" y="309" fill="#e6e2d8">update-ok-k04      COMMITTED, version 2 (resume)        pass</text>
+<text x="16" y="327" fill="#e6e2d8">update-ok-slotd    COMMITTED, version 2 (same run)      pass</text>
+<text x="16" y="345" fill="#e6e2d8">v2-bad-k01         ROLLED-BACK, version 1 (next check)  pass</text>
+<text x="16" y="363" fill="#e6e2d8">v2-bad-k02         ROLLED-BACK, version 1 (resume)      pass</text>
+<text x="16" y="381" fill="#e6e2d8">v2-bad-k03         ROLLED-BACK, version 1 (resume)      pass</text>
+<text x="16" y="399" fill="#e6e2d8">v2-bad-k04         ROLLED-BACK, version 1 (resume)      pass</text>
+<text x="16" y="417" fill="#e6e2d8">44/44 cuts recovered; 2 uncut runs; 0 files failed</text>
+</g></svg>

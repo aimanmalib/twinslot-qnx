@@ -61,7 +61,11 @@ def qnx_counts():
     report = (ROOT / "results" / "qnx" / "RUN.md").read_text(encoding="utf-8")
     matched, total = re.search(r"\*\*(\d+)/(\d+)\*\*", report).groups()
     assert int(total) == len(runs)
-    return {"qnx_runs": len(runs), "qnx_matched": int(matched)}
+    cut = (ROOT / "results" / "qnx" / "crashcut" / "CRASHCUT.md").read_text(encoding="utf-8")
+    recovered, cuts = re.search(r"Cuts recovered: \*\*(\d+)/(\d+)\*\*", cut).groups()
+    points = re.search(r"Crash points: update-ok (\d+), v2-bad (\d+)", cut).groups()
+    return {"qnx_runs": len(runs), "qnx_matched": int(matched), "qnx_cuts": int(cuts),
+            "qnx_recovered": int(recovered), "qnx_points": int(points[0]), "qnx_points_bad": int(points[1])}
 
 
 def published_counts():
@@ -84,8 +88,9 @@ class HantarNumbersTest(unittest.TestCase):
             section("Accomplishments that I'm proud of"),
             f"{n['attacks']} attacks refused for {n['attacks']} different reasons, {n['recovered']} of "
             f"{n['cuts']} crash points recovered, {n['packages']} generated broken packages with "
-            f"{n['accepted']} accepted, and {n['qnx_matched']} of {n['qnx_runs']} QNX target runs that "
-            f"match their scenario, all from committed files that the tests recompute.")
+            f"{n['accepted']} accepted, {n['qnx_matched']} of {n['qnx_runs']} QNX target runs that "
+            f"match their scenario, and {n['qnx_recovered']} of {n['qnx_cuts']} crash cuts recovered on the "
+            f"QNX target, all from committed files that the tests recompute.")
 
     def test_qnx_counts_match_target_results(self):
         n = qnx_counts()
@@ -93,6 +98,7 @@ class HantarNumbersTest(unittest.TestCase):
         self.assertIn(phrase, section("QNX connection"))
         self.assertIn("EACCES", section("QNX connection"))
         self.assertIn(f"{n['qnx_matched']} of {n['qnx_runs']} runs that match their scenario", description())
+        self.assertIn(f"{n['qnx_recovered']} of {n['qnx_cuts']} cuts recover", section("QNX connection"))
 
     def test_every_number_is_a_published_count_or_named_version(self):
         body = text()
