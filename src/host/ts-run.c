@@ -20,6 +20,7 @@
 
 #include "twinslot/crash.h"
 #include "twinslot/install.h"
+#include "twinslot/runconf.h"
 #include "twinslot/util.h"
 
 struct run {
@@ -85,20 +86,11 @@ static int check(const char *dev)
     return 0;
 }
 
-static int load(struct ts_conf *c, const char *path)
-{
-    char err[256];
-    if (path == NULL || ts_conf_load(c, path, err, sizeof err) != 0) {
-        fprintf(stderr, "ts-run: %s\n", path == NULL ? "config path missing" : err);
-        return -1;
-    }
-    return 0;
-}
-
 int main(int argc, char **argv)
 {
     struct run run = {.kill_at = -1, .healthy = 1};
-    struct ts_conf opt, client, boot, sc;
+    struct ts_conf opt;
+    static struct ts_runconf rc;
     int init = 0, resume = 0, do_check = 0;
     memset(&opt, 0, sizeof opt);
     for (int i = 1; i < argc; i++) {
@@ -154,21 +146,13 @@ int main(int argc, char **argv)
     run.kill_at = (long)kill_at;
 
     struct ts_install_args a;
-    char path[1024], repo[1024];
+    char err[256];
     memset(&a, 0, sizeof a);
-    if (scenario == NULL || load(&client, ts_conf_get(&opt, "client")) != 0 ||
-        load(&boot, ts_conf_get(&opt, "boot")) != 0 ||
-        ts_path(path, sizeof path, "%s/scenario.conf", scenario) != 0 || load(&sc, path) != 0 ||
-        ts_path(repo, sizeof repo, "%s/repo", scenario) != 0) {
-        return usage("need --client, --boot and --scenario");
-    }
-    if (ts_limits_load(&client, &a.limits) != 0 || ts_boot_load(&boot, &a.trial_boots) != 0 ||
-        ts_conf_int(&sc, "now", 0, INT64_C(999999999999999), &a.now) != 0 ||
-        (a.ecu = ts_conf_get(&sc, "ecu")) == NULL) {
-        return usage("config or scenario lacks a valid value");
+    if (ts_runconf_load(&rc, &a, ts_conf_get(&opt, "client"), ts_conf_get(&opt, "boot"), scenario, 0,
+                        err, sizeof err) != 0) {
+        return usage(err);
     }
     a.dev = dev;
-    a.repo_dir = repo;
     a.trial = on_trial;
     a.log = on_log;
     a.ctx = &run;
@@ -178,6 +162,5 @@ int main(int argc, char **argv)
     enum ts_outcome o = resume ? ts_install_resume(&a, &r) : ts_install_update(&a, &r);
     printf(run.jsonl ? "{\"event\":\"result\",\"outcome\":\"%s\",\"points\":%d}\n" : "%s after %d crash points\n",
            ts_outcome_name(o), ts_crash_count());
-    static const int codes[] = {0, 4, 3, 1, 5, 2};
-    return codes[o];
+    return ts_outcome_exit(o);
 }

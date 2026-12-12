@@ -21,9 +21,9 @@ twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update 
 2. **The claim I will prove:** six classic update attacks are refused.
    The installer can be killed with `kill -9` at any step, and the car still has a whole version.
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
-3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. 66 host tests pass. This runs on a host so far. See [Status](#status).
+3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. 83 host tests pass. This runs on a host so far. See [Status](#status).
 4. **Try it:** `make check && bash scripts/run-attacks.sh && bash scripts/crashcut.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
-5. **QNX part:** the process layer and runs on a real QNX 8.0 target are planned and marked as such below. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
+5. **QNX part:** the four QNX processes are written ([QNX connection](#qnx-connection)) and compile-checked on the host. Their native build and runs on a real QNX 8.0 target come next. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
 
 ## What it does
 
@@ -94,14 +94,19 @@ $RUN --kill-at 5; $RUN --resume; build/host/bin/ts-run --dev /tmp/car --check
 
 ## QNX connection
 
-All planned until the QNX layer lands. The file names below are the plan of record, not code that exists today.
+The QNX layer is four small processes in `src/qnx/`. They make no decisions of their own: the update check, the installer and the trial verdict are the same `src/core/` code the host tests prove. Design: [ADR 0005](docs/decisions/0005-qnx-process-map.md).
 
-| QNX feature | Where it will be used | State |
+| QNX feature | Where it is used | State |
 |---|---|---|
-| Resource manager, `resmgr_attach`, `io_open` | `src/qnx/ts-slotd`: `/dev/twinslot/{status,active,pending}`, `EACCES` for any writer except the agent | planned |
-| `name_attach`, `MsgSendPulse` | trial boot heartbeat from the vehicle app to the launcher | planned |
-| `posix_spawn`, `procmgr_ability` | `src/qnx/ts-launch`: start the processes, lock abilities, drop the uid | planned |
-| Native clang build | `make qnx` on the target | planned |
+| `procmgr_ability`, then a switch to the sudo caller's uid | `src/qnx/tsq.c` `tsq_lock_and_drop`: keep only the pathspace ability, deny and lock the rest for every child | written, not yet run on QNX |
+| Resource manager: `resmgr_attach`, `io_open`, `io_read`, `io_write`, `devctl` | `src/qnx/ts-slotd.c`: `/dev/twinslot/{status,active,pending}`; a write open from any pid except the named installer gets `EACCES` | written, not yet run on QNX |
+| `name_attach`, `MsgReceive`, `MsgReply`, timer pulses | `src/qnx/ts-launch.c`: the supervisor that boots a new slot on trial and replies with the verdict of `src/core/trial.c` | written, not yet run on QNX |
+| `MsgSendPulse` heartbeats | `src/qnx/ts-vehicle-app.c`: the demo application sends one per tick; a crash or silence fails the trial | written, not yet run on QNX |
+| `name_open`, `MsgSend` | `src/qnx/ts-agent.c`: the installer asks the supervisor for each trial boot | written, not yet run on QNX |
+| `posix_spawn` | `ts-launch` starts `ts-slotd`, the installer and the application of the active slot | written, not yet run on QNX |
+| Native clang build | `make qnx` on the target | next |
+
+On the host, `make qnx-syntax` compiles these files against a small stand-in for the QNX headers (`tests/qnx_shim/`). That catches my own C mistakes. It proves nothing about the real QNX API; the native build does.
 
 ## Status
 
@@ -112,20 +117,22 @@ Counts come from the committed test files.
 | Build skeleton, crypto facade over OpenSSL 3, quality gate, CI | done |
 | Metadata verifier (`src/core/meta.c`, `src/core/verify.c`), `ts-repo`, `ts-verify` | done on host: 7/7 scenarios |
 | A/B installer (`src/core/slots.c`, `src/core/install.c`), `ts-run`, crash-cut test | done on host: 42/42 crash points recovered ([report](results/host/crashcut.md)) |
-| QNX process layer and runs on a QNX 8.0 target | planned |
+| QNX process layer (`src/qnx/`): supervisor, resource manager, installer, demo app | written and compile-checked on the host ([ADR 0005](docs/decisions/0005-qnx-process-map.md)) |
+| Runs on a QNX 8.0 target | next |
 | AI attacker | planned |
 
-The host suite has 66 tests in total.
+The host suite has 83 tests in total.
 
 ## Tests
 
-The host suite has 66 tests in six groups, all run by `make check` and by CI:
+The host suite has 83 tests in seven groups, all run by `make check` and by CI:
 
 - **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
 - **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
 - **SHA-256**: the FIPS 180-4 vectors and a comparison with Python's `hashlib` on seeded random input.
 - **Update check** (`tests/test_verify.py`, `tests/c/test_verify.c`): each committed scenario reaches its expected verdict, the six attacks fail for six different reasons, the scenarios rebuild byte for byte, and fresh cases built with `ts-repo` cover root rotation (with and without the old keys), Director and Image disagreeing, one key signing twice, oversized, misplaced, truncated or missing metadata, a short image, no update, an older target, and the trusted state after `--commit` (stored when accepted, untouched when refused). Twelve parser cases reject unknown, repeated or missing fields, escapes, loose numbers, trailing documents, bad key ids and unsafe target names.
 - **A/B installer** (`tests/test_crashcut.py`): the crash-cut passes at every point for a healthy and a faulty trial, every kind of step is cut, the committed report is current, and a sabotage build that overwrites the state file in place instead of renaming it fails the crash-cut (the test catches what it claims to catch). Device cases: an update commits and leaves the old slot intact, each of the six attacks leaves the device untouched, a faulty trial rolls back and is not retried, an interrupted trial counts as one boot, the boot count comes from `config/boot.conf`, a second install waits while one is in progress, a damaged copy is copied again, and a torn state file is an error, never a guess.
+- **QNX layer** (`tests/test_qnx_layer.py`): the trial verdict of `src/core/trial.c` (enough heartbeats in time, silence, a fault, a verdict that never changes), the trial policy in `config/boot.conf`, the demo image behaviour line, the host compile check of `src/qnx/` (and that it catches a planted mistake), the `EACCES` rule in `ts-slotd`, and that the QNX files call the core instead of copying it.
 - **README pictures** (`tests/test_media.py`): the terminal pictures are valid SVG, its text is escaped, and it carries no durations.
 
 Counts from the QNX target will be added here as they land.
@@ -134,7 +141,7 @@ Counts from the QNX target will be added here as they land.
 
 - This is a teaching prototype for the QNX Global Hackathon. It is not fit for any vehicle, and the keys in this repository are test keys.
 - The metadata design follows the Uptane threat model as context. It is **Uptane-style, not a conformant implementation**. It makes no claim about R156, ISO 24089 or ISO 26262.
-- Today only the host part runs: the verifier, the attack scenarios and the A/B installer with its crash-cut test. The QNX process layer is not built yet, and the trial boot on the host is simulated by a flag. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
+- Today only the host part runs: the verifier, the attack scenarios and the A/B installer with its crash-cut test. The QNX process layer is written but has not been built or run on a QNX target yet, and the trial boot on the host is simulated by a flag. Until it runs there, the [Status](#status) table says so.
 - On the host the cut is a `SIGKILL`, not a power loss: it proves the order of writes and the recovery rule. The `fsync` calls are there for power loss, which no test here simulates.
 - I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
 

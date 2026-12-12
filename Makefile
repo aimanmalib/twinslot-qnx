@@ -3,6 +3,8 @@
 #   make host   portable core + C test drivers with the host compiler (gcc)
 #   make qnx    the same, built natively on a QNX 8.0 target with its clang
 #   make check  host build + the Python unittest suite
+#   make qnx-syntax  compile-check src/qnx/ on the host against tests/qnx_shim
+#               (our own C mistakes only; the real API is checked by make qnx)
 #   make host-sabotage  test-only ts-run whose writes are NOT crash-safe
 #   make clean
 #
@@ -48,9 +50,11 @@ CORE_SRC := $(wildcard src/core/*.c)
 TEST_SRC := $(wildcard tests/c/*.c)
 TOOL_SRC := $(wildcard tools/*.c)
 RUN_SRC  := $(wildcard src/host/*.c)
+QNX_SRC  := $(wildcard src/qnx/*.c)
+QNX_BIN  := $(patsubst src/qnx/%.c,build/qnx$(SUFFIX)/bin/%,$(filter src/qnx/ts-%.c,$(QNX_SRC)))
 HEADERS  := $(wildcard include/twinslot/*.h)
 
-.PHONY: all host host-sabotage qnx check clean
+.PHONY: all host host-sabotage qnx qnx-syntax check clean
 
 all: host
 
@@ -100,10 +104,28 @@ host: build/host$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/host$(SUFFI
 
 host-sabotage: build/host-sabotage$(SUFFIX)/bin/ts-run
 
+# QNX process layer (src/qnx/, docs/decisions/0005): every ts-*.c is one
+# process linked with the shared helpers in tsq.c and the portable core.
+# _QNX_SOURCE makes the QNX calls visible next to the strict POSIX level.
+QNX_CFLAGS := $(OWN_CFLAGS) -D_QNX_SOURCE -Isrc/qnx
+build/qnx$(SUFFIX)/qnx/tsq.o: src/qnx/tsq.c src/qnx/tsq.h $(HEADERS)
+	@mkdir -p $(dir $@)
+	$(QNX_CC) $(QNX_CFLAGS) -c $< -o $@
+
+build/qnx$(SUFFIX)/bin/ts-%: src/qnx/ts-%.c src/qnx/tsq.h build/qnx$(SUFFIX)/qnx/tsq.o build/qnx$(SUFFIX)/libtwinslot.a
+	@mkdir -p $(dir $@)
+	$(QNX_CC) $(QNX_CFLAGS) $< build/qnx$(SUFFIX)/qnx/tsq.o build/qnx$(SUFFIX)/libtwinslot.a $(SSL_LIBS) -o $@
+
+qnx-syntax:
+	@for f in $(QNX_SRC); do \
+	  $(HOST_CC) $(QNX_CFLAGS) -D__QNX__ -fsyntax-only -Itests/qnx_shim $$f || exit 1; \
+	done; echo "qnx-syntax: $(words $(QNX_SRC)) files ok (host shim, not the QNX API)"
+
 qnx:
 	@test "$$(uname -s)" = QNX || { echo "make qnx runs natively on a QNX 8.0 target; use 'make host' here" >&2; exit 2; }
 	$(MAKE) build/qnx$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/qnx$(SUFFIX)/tests/%,$(TEST_SRC)) \
-	$(patsubst tools/%.c,build/qnx$(SUFFIX)/bin/%,$(TOOL_SRC))
+	$(patsubst tools/%.c,build/qnx$(SUFFIX)/bin/%,$(TOOL_SRC)) \
+	$(patsubst src/host/%.c,build/qnx$(SUFFIX)/bin/%,$(RUN_SRC)) $(QNX_BIN)
 
 check: host
 	python3 -m unittest discover -s tests -t .
