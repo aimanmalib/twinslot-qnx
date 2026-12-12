@@ -7,8 +7,9 @@ Automotive & Mobility category. Copy each field as it is. The description is the
 comment markers in "About the project". Every count in it comes from the committed results under
 `results/`, and `tests/test_hantar.py` recomputes them, so a stale number fails the host tests.
 
-This is the short version. The QNX 8.0 target runs are committed in `results/qnx/`, the crash-cut on the
-target in `results/qnx/crashcut/`.
+This is the full version, written after the QNX 8.0 target runs and the demo video. The target runs are
+committed in `results/qnx/` (`RUN.md`, `crashcut.md`, `attacker.md`), and the video shows the same runs
+live in a terminal.
 
 ## Project name
 
@@ -28,7 +29,10 @@ QNX-specific Technologies.
 - Repository: https://github.com/aimanmalib/twinslot-qnx
 - Tutorial (codelab): https://github.com/aimanmalib/twinslot-qnx/blob/main/docs/tutorial.md
 - Results: https://github.com/aimanmalib/twinslot-qnx/tree/main/results
-- Video (YouTube): the link is added here when the video is uploaded.
+- Video (YouTube): the link is added here when the video is uploaded. Most of it is one live terminal
+  take on the QNX 8.0 target: the six attacks refused, the good update committed, a `kill -9` to the
+  installer mid-install and the resume, a broken new version rolled back, the `EACCES` probe and the
+  attacker corpus. Each command in it is listed in `video/steps.txt` and can be run again.
 
 ## About the project
 
@@ -82,6 +86,11 @@ wall clock and every test is repeatable.
 The installer writes its state file with write, `fsync` and `rename`, and every step is numbered in a
 journal. The crash-cut test kills it at each step, resumes, and checks the slots. A sabotage build that
 overwrites the state file in place is caught by the same test, so the test catches what it claims to.
+
+To watch a run on the target as it happens, `scripts/qnx-show.sh` plays one scenario there and prints
+each event as a readable line (`tools/ts_show.py`), with the same pid rules as `scripts/qnx-run.sh`; it
+writes nothing to `results/`. The demo video is a recording of these commands on the target, not an
+animation, and `video/record.sh` records it again from `video/steps.txt`.
 
 The host tests use Python `unittest` and C test drivers. CI runs them on Ubuntu; no QNX software runs in
 CI. The attacker and the dashboard use the Python standard library and plain HTML and JavaScript.

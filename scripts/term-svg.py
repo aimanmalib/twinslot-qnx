@@ -10,6 +10,7 @@ Each command runs from the repo root; its prompt line and its output are drawn a
 Durations are removed (the README carries no timing numbers), unittest lines are
 shortened to "Class.test ... ok", and the picture is regenerated, never hand-edited.
 """
+import os
 import re
 import subprocess
 import sys
@@ -41,7 +42,9 @@ def shorten(line):
 
 
 def run(cmd):
-    p = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True)
+    # TS_TERM_SVG tells the suite it is being drawn: the picture it would check is the one being written.
+    env = dict(os.environ, TS_TERM_SVG="1")
+    p = subprocess.run(cmd, shell=True, cwd=ROOT, capture_output=True, text=True, env=env)
     out = (p.stdout + p.stderr).splitlines()
     if p.returncode != 0:
         sys.exit(f"term-svg: '{cmd}' exited {p.returncode}; picture not written")

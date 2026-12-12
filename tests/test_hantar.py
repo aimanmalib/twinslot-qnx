@@ -168,11 +168,23 @@ class HantarShapeTest(unittest.TestCase):
                       YOUTUBE.read_text(encoding="utf-8"))
 
     def test_named_files_exist(self):
-        for name in set(re.findall(r"\b((?:src|tools|scripts|config|ui|docs|scenarios|results)/[\w./{},-]+\w)", text())):
+        for name in set(re.findall(r"\b((?:src|tools|scripts|config|ui|docs|scenarios|results|video)/[\w./{},-]+\w)", text())):
             if "{" in name or name in PLANNED:
                 continue
             with self.subTest(name=name):
                 self.assertTrue((ROOT / name).exists(), name)
+
+    def test_video_link_names_each_part_of_the_recorded_take(self):
+        # The parts the Links field promises are the marks of the committed take (video/assets/marks.json).
+        line = flat(section("Links"))
+        marks = json.loads((ROOT / "video" / "assets" / "marks.json").read_text(encoding="utf-8"))
+        words = {"attacks": "six attacks refused", "update": "good update committed", "cut": "kill -9",
+                 "rollback": "rolled back", "eacces": "EACCES", "attacker": "attacker corpus"}
+        for mark, phrase in words.items():
+            with self.subTest(mark=mark):
+                self.assertIn(mark, marks)
+                self.assertIn(phrase, line)
+        self.assertIn("video/steps.txt", line)
 
     def test_named_qnx_calls_are_in_those_files(self):
         field = flat(text().split("main technology requirement")[1])
