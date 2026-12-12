@@ -1,0 +1,1630 @@
+{
+ "by_operation": {
+  "cross-repo": {
+   "malformed": 2,
+   "missing-file": 1,
+   "signature-quorum": 4,
+   "snapshot-mismatch": 6,
+   "wrong-type": 1
+  },
+  "field-set": {
+   "malformed": 7,
+   "signature-quorum": 4,
+   "snapshot-mismatch": 8
+  },
+  "file-bloat": {
+   "malformed": 1,
+   "metadata-too-large": 10,
+   "missing-file": 1,
+   "signature-quorum": 1
+  },
+  "file-delete": {
+   "malformed": 3,
+   "missing-file": 9,
+   "signature-quorum": 4,
+   "snapshot-mismatch": 2
+  },
+  "file-swap": {
+   "malformed": 1,
+   "missing-file": 1,
+   "signature-quorum": 2,
+   "snapshot-mismatch": 13,
+   "wrong-type": 3
+  },
+  "image-append": {
+   "length-exceeded": 6,
+   "malformed": 3,
+   "metadata-too-large": 1,
+   "missing-file": 1,
+   "signature-quorum": 1,
+   "snapshot-mismatch": 3
+  },
+  "image-flip": {
+   "malformed": 3,
+   "signature-quorum": 1,
+   "snapshot-mismatch": 3,
+   "target-hash-mismatch": 2
+  },
+  "image-replace": {
+   "length-short": 1,
+   "malformed": 2,
+   "metadata-too-large": 2,
+   "missing-file": 2,
+   "rollback": 1,
+   "signature-quorum": 3,
+   "snapshot-mismatch": 7,
+   "target-hash-mismatch": 3
+  },
+  "image-truncate": {
+   "length-short": 5,
+   "malformed": 2,
+   "metadata-too-large": 1,
+   "snapshot-mismatch": 4
+  },
+  "json-dup-key": {
+   "malformed": 10,
+   "metadata-too-large": 1,
+   "missing-file": 1,
+   "rollback": 1,
+   "snapshot-mismatch": 4,
+   "wrong-type": 1
+  },
+  "json-garbage": {
+   "malformed": 8
+  },
+  "json-truncate": {
+   "malformed": 10,
+   "snapshot-mismatch": 1
+  },
+  "old-replay": {
+   "malformed": 1,
+   "metadata-too-large": 2,
+   "rollback": 1,
+   "snapshot-mismatch": 10,
+   "wrong-type": 1
+  },
+  "root-forge": {
+   "malformed": 1,
+   "signature-quorum": 11,
+   "snapshot-mismatch": 1
+  },
+  "root-replay": {
+   "metadata-too-large": 1,
+   "rollback": 4,
+   "snapshot-mismatch": 1
+  },
+  "sig-corrupt": {
+   "malformed": 2,
+   "missing-file": 1,
+   "signature-quorum": 6,
+   "snapshot-mismatch": 7,
+   "wrong-type": 1
+  },
+  "sig-drop": {
+   "malformed": 2,
+   "missing-file": 1,
+   "signature-quorum": 5,
+   "snapshot-mismatch": 9,
+   "wrong-type": 1
+  },
+  "sig-duplicate": {
+   "length-short": 1,
+   "malformed": 2,
+   "rollback": 1,
+   "signature-quorum": 2,
+   "snapshot-mismatch": 5
+  },
+  "signer-swap": {
+   "malformed": 2,
+   "missing-file": 2,
+   "signature-quorum": 6,
+   "snapshot-mismatch": 7
+  }
+ },
+ "by_reason": {
+  "length-exceeded": 6,
+  "length-short": 5,
+  "malformed": 31,
+  "metadata-too-large": 10,
+  "missing-file": 9,
+  "rollback": 4,
+  "signature-quorum": 24,
+  "snapshot-mismatch": 53,
+  "target-hash-mismatch": 5,
+  "wrong-type": 3
+ },
+ "control": "ACCEPTED",
+ "corpus": "scenarios/generated/corpus.jsonl",
+ "corpus_sha256": "0dfa6df9a14abd50e0a26710c414b7733b5d0cc06b4cd9119fa1c8280d370494",
+ "errors": 0,
+ "generator": "mutate",
+ "mutated_accepted": 0,
+ "no_update": 0,
+ "packages": 150,
+ "rejected": 150,
+ "results": [
+  {
+   "id": "control",
+   "ops": [],
+   "origin": "control",
+   "reason": "none",
+   "verdict": "ACCEPTED"
+  },
+  {
+   "id": "m0001",
+   "ops": [
+    "image-flip"
+   ],
+   "origin": "mutate",
+   "reason": "target-hash-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0002",
+   "ops": [
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "length-exceeded",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0003",
+   "ops": [
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "length-short",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0004",
+   "ops": [
+    "image-replace"
+   ],
+   "origin": "mutate",
+   "reason": "target-hash-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0005",
+   "ops": [
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0006",
+   "ops": [
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0007",
+   "ops": [
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0008",
+   "ops": [
+    "sig-duplicate"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0009",
+   "ops": [
+    "signer-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0010",
+   "ops": [
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0011",
+   "ops": [
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0012",
+   "ops": [
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0013",
+   "ops": [
+    "json-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0014",
+   "ops": [
+    "json-garbage"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0015",
+   "ops": [
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0016",
+   "ops": [
+    "file-bloat"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0017",
+   "ops": [
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0018",
+   "ops": [
+    "root-replay"
+   ],
+   "origin": "mutate",
+   "reason": "rollback",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0019",
+   "ops": [
+    "root-forge"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0020",
+   "ops": [
+    "json-truncate",
+    "json-garbage"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0021",
+   "ops": [
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "length-exceeded",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0022",
+   "ops": [
+    "json-garbage",
+    "file-bloat"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0023",
+   "ops": [
+    "sig-duplicate",
+    "field-set",
+    "json-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0024",
+   "ops": [
+    "file-swap",
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0025",
+   "ops": [
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0026",
+   "ops": [
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0027",
+   "ops": [
+    "image-append",
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0028",
+   "ops": [
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0029",
+   "ops": [
+    "image-replace",
+    "cross-repo",
+    "root-forge"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0030",
+   "ops": [
+    "root-forge"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0031",
+   "ops": [
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0032",
+   "ops": [
+    "json-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0033",
+   "ops": [
+    "file-swap",
+    "image-flip",
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0034",
+   "ops": [
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0035",
+   "ops": [
+    "file-delete",
+    "cross-repo",
+    "sig-duplicate"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0036",
+   "ops": [
+    "file-bloat"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0037",
+   "ops": [
+    "signer-swap"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0038",
+   "ops": [
+    "image-replace",
+    "root-forge",
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0039",
+   "ops": [
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0040",
+   "ops": [
+    "image-replace",
+    "json-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0041",
+   "ops": [
+    "sig-corrupt",
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0042",
+   "ops": [
+    "image-replace",
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0043",
+   "ops": [
+    "file-bloat",
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0044",
+   "ops": [
+    "field-set",
+    "root-forge",
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0045",
+   "ops": [
+    "json-dup-key",
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "wrong-type",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0046",
+   "ops": [
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0047",
+   "ops": [
+    "signer-swap",
+    "image-replace"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0048",
+   "ops": [
+    "file-bloat",
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0049",
+   "ops": [
+    "image-replace",
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0050",
+   "ops": [
+    "file-delete",
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0051",
+   "ops": [
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0052",
+   "ops": [
+    "signer-swap",
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0053",
+   "ops": [
+    "file-delete",
+    "signer-swap",
+    "file-bloat"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0054",
+   "ops": [
+    "image-replace",
+    "sig-drop",
+    "file-bloat"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0055",
+   "ops": [
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0056",
+   "ops": [
+    "sig-corrupt",
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0057",
+   "ops": [
+    "signer-swap",
+    "sig-drop",
+    "image-replace"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0058",
+   "ops": [
+    "signer-swap",
+    "image-truncate",
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0059",
+   "ops": [
+    "json-dup-key",
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0060",
+   "ops": [
+    "file-delete",
+    "file-swap",
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0061",
+   "ops": [
+    "image-replace",
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "length-short",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0062",
+   "ops": [
+    "image-flip",
+    "json-garbage"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0063",
+   "ops": [
+    "image-flip"
+   ],
+   "origin": "mutate",
+   "reason": "target-hash-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0064",
+   "ops": [
+    "signer-swap",
+    "sig-corrupt",
+    "sig-duplicate"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0065",
+   "ops": [
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "length-exceeded",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0066",
+   "ops": [
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "length-exceeded",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0067",
+   "ops": [
+    "root-replay"
+   ],
+   "origin": "mutate",
+   "reason": "rollback",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0068",
+   "ops": [
+    "sig-drop",
+    "file-swap",
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0069",
+   "ops": [
+    "json-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0070",
+   "ops": [
+    "json-dup-key",
+    "sig-drop",
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0071",
+   "ops": [
+    "signer-swap",
+    "image-replace",
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0072",
+   "ops": [
+    "old-replay",
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0073",
+   "ops": [
+    "field-set",
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0074",
+   "ops": [
+    "image-flip",
+    "json-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0075",
+   "ops": [
+    "signer-swap",
+    "root-forge",
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0076",
+   "ops": [
+    "root-forge"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0077",
+   "ops": [
+    "root-forge"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0078",
+   "ops": [
+    "file-bloat",
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0079",
+   "ops": [
+    "sig-duplicate",
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0080",
+   "ops": [
+    "sig-drop",
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0081",
+   "ops": [
+    "sig-drop",
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0082",
+   "ops": [
+    "file-swap",
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0083",
+   "ops": [
+    "sig-corrupt",
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0084",
+   "ops": [
+    "sig-corrupt",
+    "sig-drop",
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0085",
+   "ops": [
+    "image-replace"
+   ],
+   "origin": "mutate",
+   "reason": "target-hash-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0086",
+   "ops": [
+    "json-truncate",
+    "json-dup-key",
+    "json-garbage"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0087",
+   "ops": [
+    "old-replay",
+    "root-replay",
+    "image-replace"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0088",
+   "ops": [
+    "cross-repo",
+    "old-replay",
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "wrong-type",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0089",
+   "ops": [
+    "cross-repo",
+    "json-truncate",
+    "image-flip"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0090",
+   "ops": [
+    "image-replace"
+   ],
+   "origin": "mutate",
+   "reason": "target-hash-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0091",
+   "ops": [
+    "file-bloat",
+    "image-replace",
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0092",
+   "ops": [
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0093",
+   "ops": [
+    "signer-swap",
+    "image-replace",
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0094",
+   "ops": [
+    "file-delete",
+    "image-append",
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0095",
+   "ops": [
+    "image-replace",
+    "signer-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0096",
+   "ops": [
+    "signer-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0097",
+   "ops": [
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0098",
+   "ops": [
+    "sig-corrupt",
+    "field-set",
+    "json-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0099",
+   "ops": [
+    "root-replay",
+    "file-bloat",
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0100",
+   "ops": [
+    "image-append",
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0101",
+   "ops": [
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0102",
+   "ops": [
+    "root-forge",
+    "sig-corrupt",
+    "signer-swap"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0103",
+   "ops": [
+    "root-replay",
+    "image-replace",
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "rollback",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0104",
+   "ops": [
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "length-exceeded",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0105",
+   "ops": [
+    "sig-duplicate",
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "length-short",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0106",
+   "ops": [
+    "field-set",
+    "image-append",
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0107",
+   "ops": [
+    "image-replace",
+    "root-forge",
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0108",
+   "ops": [
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0109",
+   "ops": [
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0110",
+   "ops": [
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "length-short",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0111",
+   "ops": [
+    "file-bloat"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0112",
+   "ops": [
+    "cross-repo",
+    "image-flip",
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0113",
+   "ops": [
+    "sig-corrupt",
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0114",
+   "ops": [
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0115",
+   "ops": [
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0116",
+   "ops": [
+    "sig-corrupt",
+    "sig-drop",
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "wrong-type",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0117",
+   "ops": [
+    "sig-duplicate",
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0118",
+   "ops": [
+    "json-truncate",
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0119",
+   "ops": [
+    "file-bloat",
+    "image-replace"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0120",
+   "ops": [
+    "json-garbage"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0121",
+   "ops": [
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0122",
+   "ops": [
+    "signer-swap",
+    "image-flip"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0123",
+   "ops": [
+    "image-append"
+   ],
+   "origin": "mutate",
+   "reason": "length-exceeded",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0124",
+   "ops": [
+    "image-truncate"
+   ],
+   "origin": "mutate",
+   "reason": "length-short",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0125",
+   "ops": [
+    "root-forge"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0126",
+   "ops": [
+    "root-replay",
+    "json-dup-key",
+    "sig-duplicate"
+   ],
+   "origin": "mutate",
+   "reason": "rollback",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0127",
+   "ops": [
+    "signer-swap",
+    "json-garbage"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0128",
+   "ops": [
+    "signer-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0129",
+   "ops": [
+    "file-swap",
+    "sig-drop",
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0130",
+   "ops": [
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0131",
+   "ops": [
+    "image-truncate",
+    "image-flip",
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0132",
+   "ops": [
+    "json-dup-key"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0133",
+   "ops": [
+    "file-delete",
+    "json-garbage",
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0134",
+   "ops": [
+    "cross-repo",
+    "image-append",
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0135",
+   "ops": [
+    "field-set"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0136",
+   "ops": [
+    "sig-duplicate",
+    "image-truncate",
+    "file-swap"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0137",
+   "ops": [
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0138",
+   "ops": [
+    "json-dup-key",
+    "file-swap",
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0139",
+   "ops": [
+    "root-forge",
+    "file-delete",
+    "cross-repo"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0140",
+   "ops": [
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0141",
+   "ops": [
+    "sig-duplicate",
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0142",
+   "ops": [
+    "file-delete",
+    "image-replace",
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "missing-file",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0143",
+   "ops": [
+    "root-forge"
+   ],
+   "origin": "mutate",
+   "reason": "signature-quorum",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0144",
+   "ops": [
+    "file-bloat"
+   ],
+   "origin": "mutate",
+   "reason": "metadata-too-large",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0145",
+   "ops": [
+    "image-truncate",
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0146",
+   "ops": [
+    "old-replay"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0147",
+   "ops": [
+    "field-set",
+    "file-swap",
+    "file-delete"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0148",
+   "ops": [
+    "field-set",
+    "sig-duplicate"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0149",
+   "ops": [
+    "image-append",
+    "json-dup-key",
+    "sig-drop"
+   ],
+   "origin": "mutate",
+   "reason": "malformed",
+   "verdict": "REJECTED"
+  },
+  {
+   "id": "m0150",
+   "ops": [
+    "sig-corrupt"
+   ],
+   "origin": "mutate",
+   "reason": "snapshot-mismatch",
+   "verdict": "REJECTED"
+  }
+ ],
+ "seed": 7304
+}

@@ -6,6 +6,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Added
 
+- AI attacker `tools/attacker.py`: 19 server-side operations behind one schema, a seeded corpus of 150 broken packages (`scenarios/generated/`), optional proposals from an OpenAI-compatible model, a replay report in `results/attacker/` (0 accepted) and a sabotage build without the image length check that the corpus catches.
 - QNX process layer in `src/qnx/`: `ts-launch` (abilities locked, uid dropped, trial boot supervisor on pulses and a timer), `ts-slotd` (resource manager for `/dev/twinslot`, `EACCES` for any writer but the installer), `ts-agent` (the core installer with QNX hooks) and `ts-vehicle-app`. Trial verdict and demo image behaviour in the portable `src/core/trial.c`; trial policy in `config/boot.conf`; host compile check `make qnx-syntax`.
 - A/B installer with a numbered step journal, whole-file state writes and a trial-boot policy in `config/boot.conf`; `ts-run` host harness.
 - Crash-cut test: the installer is killed at every crash point and must recover (42 of 42 on the host), with a sabotage build proving the test catches torn writes.

@@ -6,6 +6,7 @@
 #   make qnx-syntax  compile-check src/qnx/ on the host against tests/qnx_shim
 #               (our own C mistakes only; the real API is checked by make qnx)
 #   make host-sabotage  test-only ts-run whose writes are NOT crash-safe
+#   make host-sabotage-length  test-only ts-verify that ignores bytes past the signed length
 #   make clean
 #
 # Crypto comes from the platform OpenSSL 3 libcrypto (Ed25519 + SHA-256 via EVP).
@@ -54,7 +55,7 @@ QNX_SRC  := $(wildcard src/qnx/*.c)
 QNX_BIN  := $(patsubst src/qnx/%.c,build/qnx$(SUFFIX)/bin/%,$(filter src/qnx/ts-%.c,$(QNX_SRC)))
 HEADERS  := $(wildcard include/twinslot/*.h)
 
-.PHONY: all host host-sabotage qnx qnx-syntax check clean
+.PHONY: all host host-sabotage host-sabotage-length qnx qnx-syntax check clean
 
 all: host
 
@@ -103,6 +104,12 @@ host: build/host$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/host$(SUFFI
 	$(patsubst src/host/%.c,build/host$(SUFFIX)/bin/%,$(RUN_SRC))
 
 host-sabotage: build/host-sabotage$(SUFFIX)/bin/ts-run
+
+# Test-only sabotage build: the image length check is skipped (src/core/verify.c).
+# tests/test_attacker.py proves the attacker corpus catches it. Never shipped.
+$(eval $(call build_rules,build/host-sabotage-length$(SUFFIX),$(HOST_CC) -DTS_TEST_SABOTAGE_SKIP_LENGTH))
+
+host-sabotage-length: build/host-sabotage-length$(SUFFIX)/bin/ts-verify
 
 # QNX process layer (src/qnx/, docs/decisions/0005): every ts-*.c is one
 # process linked with the shared helpers in tsq.c and the portable core.

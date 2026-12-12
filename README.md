@@ -21,7 +21,7 @@ twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update 
 2. **The claim I will prove:** six classic update attacks are refused.
    The installer can be killed with `kill -9` at any step, and the car still has a whole version.
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
-3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. 83 host tests pass. This runs on a host so far. See [Status](#status).
+3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. The attacker replays 150 generated broken packages and 0 are accepted. 94 host tests pass. This runs on a host so far. See [Status](#status).
 4. **Try it:** `make check && bash scripts/run-attacks.sh && bash scripts/crashcut.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
 5. **QNX part:** the four QNX processes are written ([QNX connection](#qnx-connection)) and compile-checked on the host. Their native build and runs on a real QNX 8.0 target come next. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
 
@@ -35,7 +35,7 @@ A car is updated like a phone now. If an update is fake, old, half-written or br
 
 **It brings the old version back.** The new version boots on trial. If it sends its heartbeat in time, it is committed. If it crashes or goes silent, the supervisor rolls back and starts the old slot.
 
-An **AI attacker** generates new broken update packages and replays them through the verifier. Every one must be refused.
+An **AI attacker** generates new broken update packages and replays them through the verifier. Every one must be refused. It has two generators behind one schema of 19 operations: a seeded mutator, which made the committed corpus, and an optional language model that proposes packages. A model can only pick operations from that list.
 
 ## See it run
 
@@ -72,6 +72,7 @@ make host      # portable core + C test drivers, strict C11 with -Werror
 make check     # host build + the Python unittest suite
 bash scripts/run-attacks.sh   # the seven update scenarios through ts-verify
 bash scripts/crashcut.sh      # kill the installer at every crash point, resume, check
+python3 tools/attacker.py replay   # 150 broken packages through ts-verify
 ```
 
 One scenario by hand, then rebuild them all from `config/release.conf` (same bytes every time):
@@ -119,13 +120,13 @@ Counts come from the committed test files.
 | A/B installer (`src/core/slots.c`, `src/core/install.c`), `ts-run`, crash-cut test | done on host: 42/42 crash points recovered ([report](results/host/crashcut.md)) |
 | QNX process layer (`src/qnx/`): supervisor, resource manager, installer, demo app | written and compile-checked on the host ([ADR 0005](docs/decisions/0005-qnx-process-map.md)) |
 | Runs on a QNX 8.0 target | next |
-| AI attacker | planned |
+| AI attacker (`tools/attacker.py`) | done on host: 150 broken packages, 0 accepted ([report](results/attacker/REPORT.md), [ADR 0006](docs/decisions/0006-seeded-attacker.md)) |
 
-The host suite has 83 tests in total.
+The host suite has 94 tests in total.
 
 ## Tests
 
-The host suite has 83 tests in seven groups, all run by `make check` and by CI:
+The host suite has 94 tests in eight groups, all run by `make check` and by CI:
 
 - **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
 - **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
@@ -133,6 +134,7 @@ The host suite has 83 tests in seven groups, all run by `make check` and by CI:
 - **Update check** (`tests/test_verify.py`, `tests/c/test_verify.c`): each committed scenario reaches its expected verdict, the six attacks fail for six different reasons, the scenarios rebuild byte for byte, and fresh cases built with `ts-repo` cover root rotation (with and without the old keys), Director and Image disagreeing, one key signing twice, oversized, misplaced, truncated or missing metadata, a short image, no update, an older target, and the trusted state after `--commit` (stored when accepted, untouched when refused). Twelve parser cases reject unknown, repeated or missing fields, escapes, loose numbers, trailing documents, bad key ids and unsafe target names.
 - **A/B installer** (`tests/test_crashcut.py`): the crash-cut passes at every point for a healthy and a faulty trial, every kind of step is cut, the committed report is current, and a sabotage build that overwrites the state file in place instead of renaming it fails the crash-cut (the test catches what it claims to catch). Device cases: an update commits and leaves the old slot intact, each of the six attacks leaves the device untouched, a faulty trial rolls back and is not retried, an interrupted trial counts as one boot, the boot count comes from `config/boot.conf`, a second install waits while one is in progress, a damaged copy is copied again, and a torn state file is an error, never a guess.
 - **QNX layer** (`tests/test_qnx_layer.py`): the trial verdict of `src/core/trial.c` (enough heartbeats in time, silence, a fault, a verdict that never changes), the trial policy in `config/boot.conf`, the demo image behaviour line, the host compile check of `src/qnx/` (and that it catches a planted mistake), the `EACCES` rule in `ts-slotd`, and that the QNX files call the core instead of copying it.
+- **Attacker** (`tests/test_attacker.py`): the same seed gives the same corpus, the committed corpus rebuilds from its seed, every operation is tried on its own, the vehicle side is never changed, the schema drops bad model proposals, a fake chat endpoint is called correctly, no broken package is accepted, the committed report is current, and a sabotage build without the image length check is caught.
 - **README pictures** (`tests/test_media.py`): the terminal pictures are valid SVG, its text is escaped, and it carries no durations.
 
 Counts from the QNX target will be added here as they land.
@@ -143,6 +145,7 @@ Counts from the QNX target will be added here as they land.
 - The metadata design follows the Uptane threat model as context. It is **Uptane-style, not a conformant implementation**. It makes no claim about R156, ISO 24089 or ISO 26262.
 - Today only the host part runs: the verifier, the attack scenarios and the A/B installer with its crash-cut test. The QNX process layer is written but has not been built or run on a QNX target yet, and the trial boot on the host is simulated by a flag. Until it runs there, the [Status](#status) table says so.
 - On the host the cut is a `SIGKILL`, not a power loss: it proves the order of writes and the recovery rule. The `fsync` calls are there for power loss, which no test here simulates.
+- The attacker holds no signing keys, so it tests what an attacker on the network can do. The committed corpus comes from the seeded generator; the language model path is optional and its output is not committed.
 - I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
 
 ## Cryptography

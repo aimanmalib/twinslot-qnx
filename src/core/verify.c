@@ -235,8 +235,18 @@ static int check_image(struct ctx *c, const struct ts_target *t)
     while (rc == 0 && (n = fread(buf, 1, sizeof buf, f)) > 0) {
         total += (int64_t)n;
         if (total > t->length) {
+#if defined(TS_TEST_SABOTAGE_SKIP_LENGTH)
+            /* Test-only sabotage (make host-sabotage-length): hash the signed
+             * prefix and silently drop the extra bytes. Never shipped. */
+            if (ts_sha256_feed(s, buf, n - (size_t)(total - t->length)) != 0) {
+                rc = fail(c, TS_R_INTERNAL, "hashing image %s", t->name);
+            }
+            total = t->length;
+            break;
+#else
             rc = fail(c, TS_R_LENGTH_EXCEEDED, "image %s is longer than %lld bytes", t->name,
                       (long long)t->length);
+#endif
         } else if (ts_sha256_feed(s, buf, n) != 0) {
             rc = fail(c, TS_R_INTERNAL, "hashing image %s", t->name);
         }
