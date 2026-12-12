@@ -23,14 +23,7 @@ The goal on QNX 8.0: 6 attacks refused, a `kill -9` survived at every installer 
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
 3. **What runs today:** the portable core builds with strict C11 on a host, and 27 host tests pass, including the RFC 8032 Ed25519 vectors and the FIPS 180-4 SHA-256 vectors. See [Status](#status).
 4. **Try it:** `make host && make check` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
-5. **QNX part:** the process layer and runs on a real QNX 8.0 target are planned and marked as such below. Results from the target will be committed under `results/qnx/`.
-
-## Honest limits
-
-- This is a teaching prototype for the QNX Global Hackathon. It is not fit for any vehicle, and the keys in this repository are test keys.
-- The metadata design follows the Uptane threat model as context. It is **Uptane-style, not a conformant implementation**. It makes no claim about R156, ISO 24089 or ISO 26262.
-- Today only the host part runs. The QNX process layer, the A/B installer and the attack scenarios are not built yet. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
-- I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
+5. **QNX part:** the process layer and runs on a real QNX 8.0 target are planned and marked as such below. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
 
 ## What it does
 
@@ -104,6 +97,13 @@ The host suite has 27 tests in four groups, all run by `make check` and by CI:
 - **README pictures** (`tests/test_media.py`): the terminal picture is valid SVG, its text is escaped, and it carries no durations.
 
 Scenario counts from the verifier, the installer and the QNX target will be added here as they land.
+
+## Honest limits
+
+- This is a teaching prototype for the QNX Global Hackathon. It is not fit for any vehicle, and the keys in this repository are test keys.
+- The metadata design follows the Uptane threat model as context. It is **Uptane-style, not a conformant implementation**. It makes no claim about R156, ISO 24089 or ISO 26262.
+- Today only the host part runs. The QNX process layer, the A/B installer and the attack scenarios are not built yet. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
+- I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
 
 ## Cryptography
 
