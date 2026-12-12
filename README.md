@@ -10,7 +10,7 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href
 
 **Educational prototype, not production automotive software.** Test keys only. Uptane-style, not a conformant implementation. Nothing here claims compliance with any standard.
 
-The goal on QNX 8.0: 6 attacks refused, a `kill -9` survived at every installer step, and 1 supervisor that brings the old version back.
+twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update attacks, survive a `kill -9` at every install step, and roll back a broken version.
 
 <p align="center"><img src="docs/media/architecture.svg" width="860" alt="How twinslot works: download, a chain of metadata checks, then install into the inactive slot and boot it on trial under a QNX supervisor"></p>
 
