@@ -1,0 +1,10 @@
+twinslot is an over-the-air update client for a car computer on QNX 8.0. It checks every update before it touches the car, writes the new version into the inactive slot, A or B, and boots it on trial under a QNX supervisor. Six classic update attacks are refused, the installer survives a kill -9 at every one of its crash points, and a new version that fails its trial boot is rolled back.
+
+Educational prototype, not production automotive software. Test keys only. Uptane-style, not a conformant implementation.
+
+Code (Apache-2.0, C11, Python standard library for the tools): https://github.com/aimanmalib/twinslot-qnx
+Tutorial: https://github.com/aimanmalib/twinslot-qnx/blob/main/docs/tutorial.md
+Results: https://github.com/aimanmalib/twinslot-qnx/tree/main/results
+
+Entry in the QNX Global Hackathon 2026, Automotive & Mobility.
+QNX is a trademark of BlackBerry Limited. OpenSSL and jsmn are the work of their own authors.

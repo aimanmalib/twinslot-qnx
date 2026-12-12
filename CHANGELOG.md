@@ -6,6 +6,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Added
 
+- Devpost submission text `docs/hantar/HANTAR.md` (Automotive & Mobility, codelab field) and `docs/hantar/youtube-description.txt`; `tests/test_hantar.py` recomputes every count in it from `results/`.
 - Replay dashboard `ui/` (static, English and Malay, no network loads): crash points with both slots before and after the restart, the seven scenarios, and the attacker's refusal reasons, read from `results/host/attacks.jsonl`, `results/host/crashcut.jsonl` and `results/attacker/report.json`. `scripts/ui-serve.sh` serves it; `scripts/ui-shots.py` clicks through it in Chromium and WebKit and takes the screenshots.
 - `--jsonl` output for `scripts/run-attacks.sh` and `scripts/crashcut.sh`; the committed files are checked against a fresh run.
 - Codelab `docs/tutorial.md`: add a `lifetime-too-long` refusal and prove it with an attack; `tests/test_tutorial.py` runs it end to end.
