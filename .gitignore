@@ -7,3 +7,4 @@ __pycache__/
 /video/out/
 /video/*.mp4
 /video/assets/*.mp4
+/video/.hyperframes/

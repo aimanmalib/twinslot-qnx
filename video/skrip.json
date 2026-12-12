@@ -1,0 +1,50 @@
+{
+ "_nota": "Spoken lines of the demo video. sari = caption on screen, baca = text read aloud. Every claim traces to a committed file: results/qnx/RUN.md, results/qnx/crashcut.md, results/qnx/attacker.md, video/assets/take.cast, README.md (Why QNX). No timing figure from the target is spoken or shown.",
+ "baris": [
+  {
+   "id": "kait",
+   "sari": "Six attacks on a car software update. All six refused, on QNX 8.0. And an install killed halfway still leaves a car that starts.",
+   "baca": "Six attacks on a car software update. All six refused, on Q N X eight point oh. And an install killed halfway still leaves a car that starts."
+  },
+  {
+   "id": "apa",
+   "sari": "twinslot is an update client I built for QNX. It checks signed metadata, Uptane-style. It writes the new version into the spare slot with a journal, trial-boots it, and keeps the old slot if the new one fails. It is an educational prototype, not production automotive software.",
+   "baca": "Twin slot is an update client I built for Q N X. It checks signed metadata, up-tane style. It writes the new version into the spare slot with a journal, trial-boots it, and keeps the old slot if the new one fails. It is an educational prototype, not production automotive software."
+  },
+  {
+   "id": "serang",
+   "sari": "This is a real run on the QNX target. Freeze, rollback, mix-and-match, arbitrary software, endless data and a partial key. Each one is refused, with its own reason.",
+   "baca": "This is a real run on the Q N X target. Freeze, rollback, mix and match, arbitrary software, endless data, and a partial key. Each one is refused, with its own reason."
+  },
+  {
+   "id": "potong",
+   "sari": "A good update commits to slot B. Now the same update, but I send kill -9 to the installer at crash point 4. It starts again, reads its journal and finishes.",
+   "baca": "A good update commits to slot B. Now the same update, but I send kill nine to the installer at crash point four. It starts again, reads its journal, and finishes."
+  },
+  {
+   "id": "balik",
+   "sari": "Version 2 crashes on its trial boot, so slot A comes back. When another process writes to /dev/twinslot, the resource manager answers EACCES.",
+   "baca": "Version two crashes on its trial boot, so slot A comes back. When another process writes to dev twin slot, the resource manager answers E ACCES."
+  },
+  {
+   "id": "penyerang",
+   "sari": "The attacker makes 150 broken packages. On QNX, every one of them is rejected.",
+   "baca": "The attacker makes a hundred and fifty broken packages. On Q N X, every one of them is rejected."
+  },
+  {
+   "id": "angka",
+   "sari": "It is all in the repo. 10 of 10 scenarios match on QNX. 44 of 44 crash cuts recover. 0 of 150 broken packages get through.",
+   "baca": "It is all in the repo. Ten of ten scenarios match on Q N X. Forty-four of forty-four crash cuts recover. Zero of a hundred and fifty broken packages get through."
+  },
+  {
+   "id": "qnx",
+   "sari": "Why QNX? Each part runs in its own process with the least power it needs. A resource manager decides who may write the slots. Pulses carry the heartbeat during the trial boot. The launcher locks its abilities before it starts anything.",
+   "baca": "Why Q N X? Each part runs in its own process, with the least power it needs. A resource manager decides who may write the slots. Pulses carry the heartbeat during the trial boot. The launcher locks its abilities before it starts anything."
+  },
+  {
+   "id": "tutup",
+   "sari": "twinslot. Portable C11 with OpenSSL, Apache 2.0, built natively on the target. The codelab walks you through one attack and its fix.",
+   "baca": "Twin slot. Portable C eleven with Open S S L, Apache two point oh, built natively on the target. The codelab walks you through one attack, and its fix."
+  }
+ ]
+}

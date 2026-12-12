@@ -21,7 +21,7 @@ twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update 
 2. **The claim I will prove:** six classic update attacks are refused.
    The installer can be killed with `kill -9` at any step, and the car still has a whole version.
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
-3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. The attacker replays 150 generated broken packages and 0 are accepted. On a real QNX 8.0 target, built there with its own clang, 10 of 10 runs match their scenario: the six attacks refused, the good update committed after a trial boot, two broken version 2 images rolled back, and a write from another process refused with `EACCES` ([RUN.md](results/qnx/RUN.md)). On the target the installer process also gets `kill -9` from another process at each of its 21 crash points, for both new versions, and 44 of 44 cuts recover, including `kill -9` to the resource manager and to the new application on trial ([`crashcut.md`](results/qnx/crashcut.md)). The same 150 attacker packages replayed through the verifier built on the target get the same refusals, 0 accepted, and the codelab's patch builds and refuses its attack there too ([`attacker.md`](results/qnx/attacker.md)). 155 host tests pass. A [replay dashboard](#replay-dashboard) plays the host runs back from the committed result files. See [Status](#status).
+3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. The attacker replays 150 generated broken packages and 0 are accepted. On a real QNX 8.0 target, built there with its own clang, 10 of 10 runs match their scenario: the six attacks refused, the good update committed after a trial boot, two broken version 2 images rolled back, and a write from another process refused with `EACCES` ([RUN.md](results/qnx/RUN.md)). On the target the installer process also gets `kill -9` from another process at each of its 21 crash points, for both new versions, and 44 of 44 cuts recover, including `kill -9` to the resource manager and to the new application on trial ([`crashcut.md`](results/qnx/crashcut.md)). The same 150 attacker packages replayed through the verifier built on the target get the same refusals, 0 accepted, and the codelab's patch builds and refuses its attack there too ([`attacker.md`](results/qnx/attacker.md)). 171 host tests pass. A [replay dashboard](#replay-dashboard) plays the host runs back from the committed result files. See [Status](#status).
 4. **Try it:** `make check && bash scripts/run-attacks.sh && bash scripts/crashcut.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
 5. **QNX part:** four QNX processes ([QNX connection](#qnx-connection)) run on the target: a supervisor, a resource manager at `/dev/twinslot`, the installer and a demo app. What I do not claim is in [Honest limits](#honest-limits).
 
@@ -59,7 +59,7 @@ The crash-cut on the QNX target, checked from the committed run files (`results/
 
 The full host suite:
 
-<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 155 tests OK"></p>
+<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 171 tests OK"></p>
 
 ## Replay dashboard
 
@@ -145,6 +145,8 @@ The QNX layer is four small processes in `src/qnx/`. They make no decisions of t
 
 On the host, `make qnx-syntax` compiles these files against a small stand-in for the QNX headers (`tests/qnx_shim/`). That catches my own C mistakes. It proves nothing about the real QNX API; the native build does.
 
+To watch a run on the target as it happens, in one readable line per event: `bash scripts/qnx-show.sh update-ok` (also `--cut update-ok 4` for a `kill -9` at crash point 4, `--brief` for one line per scenario, `--attacker` for the attacker corpus). Nothing is written to `results/`. The terminal part of the demo video is this, recorded from `video/steps.txt` ([ADR 0012](docs/decisions/0012-demo-video.md)).
+
 ## Status
 
 Counts come from the committed test files.
@@ -161,11 +163,11 @@ Counts come from the committed test files.
 | AI attacker (`tools/attacker.py`) | done: 150 broken packages, 0 accepted on the host ([report](results/attacker/REPORT.md), [ADR 0006](docs/decisions/0006-seeded-attacker.md)) and on QNX 8.0 ([`attacker.md`](results/qnx/attacker.md), [ADR 0011](docs/decisions/0011-attacker-and-codelab-on-qnx.md)) |
 | Replay dashboard (`ui/`) and codelab (`docs/tutorial.md`) | dashboard done for the host runs ([ADR 0007](docs/decisions/0007-replay-dashboard.md)); codelab run on the host and on QNX 8.0 |
 
-The host suite has 155 tests in total.
+The host suite has 171 tests in total.
 
 ## Tests
 
-The host suite has 155 tests in fifteen groups, all run by `make check` and by CI:
+The host suite has 171 tests in seventeen groups, all run by `make check` and by CI:
 
 - **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
 - **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
@@ -181,6 +183,8 @@ The host suite has 155 tests in fifteen groups, all run by `make check` and by C
 - **Target runs** (`tests/test_target_results.py`): `results/qnx/` holds one run for each scenario and the `EACCES` probe, all from one commit on QNX 8.0, every run passes `tools/qnx_results.py`, and `RUN.md` is exactly the report it writes.
 - **Target crash-cut** (`tests/test_target_crashcut.py`): `results/qnx/crashcut/` comes from one commit on QNX 8.0, has as many cuts per trial as the host run, passes `tools/qnx_crashcut.py` with `results/qnx/crashcut.md` as its exact report, and fifteen broken copies of the committed runs (no kill, another pid, a missing point, a wrong outcome, a busy second resume and more) each fail the checker.
 - **Target attacker and codelab** (`tests/test_qnx_attacker.py`): the on-target script, run here against the host `ts-verify`, prints the committed host verdict for every package; `tools/qnx_attacker.py` passes a good pair of runs and fails twelve kinds of bad one (an accepted package, another reason than the host, a wrong codelab line and more); `results/qnx/attacker/` comes from QNX 8.0 and `results/qnx/attacker.md` is its exact report.
+- **Live view** (`tests/test_show.py`): `tools/ts_show.py` has a reading for every event in the committed QNX runs, prints no pid and no colour unless asked, its one-line summary is each run's last outcome, and `scripts/qnx-show.sh`, with a stand-in ssh, streams a run, passes a crash point to the crash-cut script and refuses a target that is not at HEAD.
+- **Demo video kit** (`tests/test_video.py`): `video/cast_cut.py` caps every pause and moves the marks with it, `video/play.sh` types, runs and marks each step, `video/steps.txt` only calls modes of `qnx-show.sh` that exist, the counts and refusal reasons on screen equal `results/qnx/`, the terminal cuts sit on the take's marks, the spoken lines carry no timing figure, and `video/srt.py` writes the captions as SubRip.
 - **README pictures** (`tests/test_media.py`): the terminal pictures are valid SVG, its text is escaped, and it carries no durations.
 
 On the QNX 8.0 target: 10 of 10 runs match their scenario ([RUN.md](results/qnx/RUN.md)), 44 of 44 crash cuts recover ([`crashcut.md`](results/qnx/crashcut.md)), and 0 of 150 attacker packages are accepted ([`attacker.md`](results/qnx/attacker.md)). Each run file starts with `uname -a` (host name replaced) and the commit it ran.
@@ -208,7 +212,7 @@ JSON parsing comes from [jsmn](https://github.com/zserge/jsmn) 1.1.0 (MIT), vend
 
 ## Bahasa Melayu
 
-twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini bahagian hos berjalan: pengesah menolak enam serangan, pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali, dan penyerang AI menghasilkan 150 pakej rosak yang semuanya ditolak (155 ujian lulus). Papan pemuka `ui/` memainkan semula larian itu dalam bahasa Inggeris dan Melayu, dan codelab `docs/tutorial.md` menunjukkan cara menambah semakan baharu. Pada sasaran QNX 8.0 sebenar, 10 daripada 10 larian sepadan dengan senarionya, termasuk tulisan proses lain yang ditolak dengan `EACCES`, pemasang yang menerima `kill -9` daripada proses lain pada setiap titik pulih 44 daripada 44 kali, dan 150 pakej penyerang yang sama tetap ditolak semuanya. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
+twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini bahagian hos berjalan: pengesah menolak enam serangan, pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali, dan penyerang AI menghasilkan 150 pakej rosak yang semuanya ditolak (171 ujian lulus). Papan pemuka `ui/` memainkan semula larian itu dalam bahasa Inggeris dan Melayu, dan codelab `docs/tutorial.md` menunjukkan cara menambah semakan baharu. Pada sasaran QNX 8.0 sebenar, 10 daripada 10 larian sepadan dengan senarionya, termasuk tulisan proses lain yang ditolak dengan `EACCES`, pemasang yang menerima `kill -9` daripada proses lain pada setiap titik pulih 44 daripada 44 kali, dan 150 pakej penyerang yang sama tetap ditolak semuanya. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
 
 ## Work with Sasa Teguh
 

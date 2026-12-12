@@ -1,0 +1,122 @@
+{
+ "_nota": "Demo video values that change without touching code: length, start of each spoken line (s), caption size, words on screen ({{key}} in index.tmpl), scene starts (t_*), lengths (d_*) and where each terminal cut starts in the take (m_*, seconds in video/assets/take.cast; marks in video/assets/marks.json). Counts come from results/qnx/ (tests/test_video.py keeps them equal). After a change, rebuild the video with the private video tool (not part of this repo).",
+ "tempoh": 132,
+ "sari": {
+  "maks_perkataan": 8,
+  "tanpa": []
+ },
+ "suara": [
+  {
+   "id": "kait",
+   "mula": 0.6
+  },
+  {
+   "id": "apa",
+   "mula": 10.5
+  },
+  {
+   "id": "serang",
+   "mula": 28.5
+  },
+  {
+   "id": "potong",
+   "mula": 48.0
+  },
+  {
+   "id": "balik",
+   "mula": 61.2
+  },
+  {
+   "id": "penyerang",
+   "mula": 73.0
+  },
+  {
+   "id": "angka",
+   "mula": 84.6
+  },
+  {
+   "id": "qnx",
+   "mula": 100.6
+  },
+  {
+   "id": "tutup",
+   "mula": 117.8
+  }
+ ],
+ "teks": {
+  "penafian": "Educational prototype, not production automotive software",
+  "kait_a": "Six attacks on a car software update.",
+  "kait_b": "All six refused on QNX 8.0. Slot A keeps running.",
+  "h1": "expired",
+  "h2": "rollback",
+  "h3": "snapshot-mismatch",
+  "h4": "target-hash-mismatch",
+  "h5": "length-exceeded",
+  "h6": "signature-quorum",
+  "t_apa": 10,
+  "d_apa": 17,
+  "apa_h": "An update client for QNX 8.0 with two slots.",
+  "apa_1": "Check the signed metadata.",
+  "apa_1b": "Uptane-style, not a conformant implementation.",
+  "apa_2": "Write the new version into the spare slot.",
+  "apa_2b": "Every step goes to a journal first.",
+  "apa_3": "Trial-boot it.",
+  "apa_3b": "If it fails, the old slot comes back.",
+  "w_1": 3.0,
+  "w_step": 4.0,
+  "proses": "ts-launch  ts-slotd (/dev/twinslot)  ts-agent  ts-vehicle-app",
+  "rakam": "Recorded live on a QNX 8.0 target",
+  "t_t1": 27,
+  "d_t1": 19.5,
+  "m_t1": 0,
+  "t_t2": 46.5,
+  "d_t2": 13.8,
+  "m_t2": 19.5,
+  "t_t3": 60.3,
+  "d_t3": 11.6,
+  "m_t3": 33.3,
+  "t_t4": 71.9,
+  "d_t4": 3.6,
+  "m_t4": 44.9,
+  "t_t5": 75.5,
+  "d_t5": 8.3,
+  "m_t5": 71.0,
+  "d_term": 56.8,
+  "t_angka": 83.8,
+  "d_angka": 16.2,
+  "r_1": 1.5,
+  "r_step": 3.3,
+  "angka_h": "On the QNX target, from results/qnx/",
+  "n1": "10/10",
+  "n1_h": "scenarios end the way they should",
+  "n1_f": "results/qnx/RUN.md",
+  "n2": "44/44",
+  "n2_h": "kill -9 cuts recover",
+  "n2_f": "results/qnx/crashcut.md",
+  "n3": "0/150",
+  "n3_h": "broken packages accepted",
+  "n3_f": "results/qnx/attacker.md",
+  "t_qnx": 100,
+  "d_qnx": 17,
+  "q_1": 2.2,
+  "q_step": 2.6,
+  "qnx_h": "Why QNX",
+  "q1_t": "one process per job",
+  "q1_d": "Each part has only the power it needs.",
+  "q2_t": "resource manager",
+  "q2_d": "io_open decides who may write /dev/twinslot.",
+  "q3_t": "pulses + name_attach",
+  "q3_d": "The new version's heartbeat during its trial boot.",
+  "q4_t": "procmgr_ability",
+  "q4_d": "The launcher locks abilities, then drops to a normal user.",
+  "t_tutup": 117,
+  "d_tutup": 15,
+  "tajuk": "twinslot",
+  "slogan": "A car software update that survives attacks and crashes, on QNX 8.0.",
+  "url": "github.com/aimanmalib/twinslot-qnx",
+  "lesen": "Apache-2.0. Portable C11 with OpenSSL 3.",
+  "tutorial": "Codelab: docs/tutorial.md",
+  "kredit": "Recorded on a QNX 8.0 quick-start target. QNX is a trademark of BlackBerry Limited.",
+  "label_ai": ""
+ }
+}
