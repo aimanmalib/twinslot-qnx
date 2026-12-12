@@ -23,6 +23,48 @@ int ts_sha256(uint8_t out[TS_SHA256_LEN], const uint8_t *msg, size_t len)
     return TS_CRYPTO_OK;
 }
 
+struct ts_sha256_stream {
+    EVP_MD_CTX *ctx;
+};
+
+ts_sha256_stream *ts_sha256_open(void)
+{
+    ts_sha256_stream *s = OPENSSL_zalloc(sizeof *s);
+    if (s == NULL) {
+        return NULL;
+    }
+    s->ctx = EVP_MD_CTX_new();
+    if (s->ctx == NULL || EVP_DigestInit_ex(s->ctx, EVP_sha256(), NULL) != 1) {
+        EVP_MD_CTX_free(s->ctx);
+        OPENSSL_free(s);
+        return NULL;
+    }
+    return s;
+}
+
+int ts_sha256_feed(ts_sha256_stream *s, const uint8_t *data, size_t len)
+{
+    if (len == 0) {
+        return TS_CRYPTO_OK;
+    }
+    return EVP_DigestUpdate(s->ctx, data, len) == 1 ? TS_CRYPTO_OK : TS_CRYPTO_ERR;
+}
+
+int ts_sha256_close(ts_sha256_stream *s, uint8_t out[TS_SHA256_LEN])
+{
+    int rc = TS_CRYPTO_OK;
+    if (out != NULL) {
+        unsigned int out_len = 0;
+        if (EVP_DigestFinal_ex(s->ctx, out, &out_len) != 1 || out_len != TS_SHA256_LEN) {
+            ts_wipe(out, TS_SHA256_LEN);
+            rc = TS_CRYPTO_ERR;
+        }
+    }
+    EVP_MD_CTX_free(s->ctx);
+    OPENSSL_free(s);
+    return rc;
+}
+
 #if !defined(TS_CRYPTO_MONOCYPHER)
 
 const char *ts_crypto_backend(void)

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="554" height="672" viewBox="0 0 554 672" role="img" aria-label="Terminal: twinslot host test run">
-<rect width="554" height="672" rx="10" fill="#0f1c17"/>
-<rect width="554" height="28" rx="10" fill="#1b2e26"/>
-<rect y="18" width="554" height="10" fill="#1b2e26"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="1140" viewBox="0 0 624 1140" role="img" aria-label="Terminal: twinslot host test run">
+<rect width="624" height="1140" rx="10" fill="#0f1c17"/>
+<rect width="624" height="28" rx="10" fill="#1b2e26"/>
+<rect y="18" width="624" height="10" fill="#1b2e26"/>
 <circle cx="16" cy="14" r="5" fill="#e5655c"/>
 <circle cx="34" cy="14" r="5" fill="#e8a23a"/>
 <circle cx="52" cy="14" r="5" fill="#5fbf7f"/>
-<text x="277.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · host build</text>
+<text x="312.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · host build</text>
 <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
 <text x="16" y="57" fill="#e8a23a">$ make -s host</text>
 <text x="16" y="75" fill="#e8a23a">$ python3 -m unittest discover -s tests -t . -v</text>
@@ -36,9 +36,35 @@
 <text x="16" y="525" fill="#7fd1a8">TermSvg.test_durations_are_removed_and_test_lines_shortened ... ok</text>
 <text x="16" y="543" fill="#7fd1a8">TermSvg.test_readme_pictures_are_valid_svg_without_durations ... ok</text>
 <text x="16" y="561" fill="#7fd1a8">TermSvg.test_text_is_escaped ... ok</text>
-<text x="16" y="579" fill="#e6e2d8"></text>
-<text x="16" y="597" fill="#8fa39a">------------------------------------------------------------</text>
-<text x="16" y="615" fill="#8fa39a">Ran 27 tests</text>
-<text x="16" y="633" fill="#e6e2d8"></text>
-<text x="16" y="651" fill="#7fd1a8">OK</text>
+<text x="16" y="579" fill="#7fd1a8">BuiltCases.test_commit_stores_new_metadata_and_blocks_replay ... ok</text>
+<text x="16" y="597" fill="#7fd1a8">BuiltCases.test_director_and_image_must_agree ... ok</text>
+<text x="16" y="615" fill="#7fd1a8">BuiltCases.test_installed_version_means_no_update ... ok</text>
+<text x="16" y="633" fill="#7fd1a8">BuiltCases.test_missing_snapshot_is_rejected ... ok</text>
+<text x="16" y="651" fill="#7fd1a8">BuiltCases.test_one_key_signing_twice_counts_once ... ok</text>
+<text x="16" y="669" fill="#7fd1a8">BuiltCases.test_other_ecu_gets_no_update ... ok</text>
+<text x="16" y="687" fill="#7fd1a8">BuiltCases.test_oversized_metadata_is_not_parsed ... ok</text>
+<text x="16" y="705" fill="#7fd1a8">BuiltCases.test_rejected_update_leaves_trusted_state_alone ... ok</text>
+<text x="16" y="723" fill="#7fd1a8">BuiltCases.test_role_file_in_the_wrong_place_is_rejected ... ok</text>
+<text x="16" y="741" fill="#7fd1a8">BuiltCases.test_root_rotation_signed_by_old_and_new_keys_is_followed ... ok</text>
+<text x="16" y="759" fill="#7fd1a8">BuiltCases.test_root_rotation_without_the_old_keys_is_rejected ... ok</text>
+<text x="16" y="777" fill="#7fd1a8">BuiltCases.test_short_image_is_rejected ... ok</text>
+<text x="16" y="795" fill="#7fd1a8">BuiltCases.test_target_older_than_installed_is_rollback ... ok</text>
+<text x="16" y="813" fill="#7fd1a8">BuiltCases.test_truncated_metadata_is_malformed ... ok</text>
+<text x="16" y="831" fill="#7fd1a8">CommittedScenarios.test_arbitrary_software_is_rejected ... ok</text>
+<text x="16" y="849" fill="#7fd1a8">CommittedScenarios.test_endless_data_is_rejected ... ok</text>
+<text x="16" y="867" fill="#7fd1a8">CommittedScenarios.test_freeze_is_rejected ... ok</text>
+<text x="16" y="885" fill="#7fd1a8">CommittedScenarios.test_jsonl_output_is_one_json_line ... ok</text>
+<text x="16" y="903" fill="#7fd1a8">CommittedScenarios.test_mix_and_match_is_rejected ... ok</text>
+<text x="16" y="921" fill="#7fd1a8">CommittedScenarios.test_partial_key_is_rejected ... ok</text>
+<text x="16" y="939" fill="#7fd1a8">CommittedScenarios.test_rollback_is_rejected ... ok</text>
+<text x="16" y="957" fill="#7fd1a8">CommittedScenarios.test_runner_passes_all_and_catches_a_wrong_verdict ... ok</text>
+<text x="16" y="975" fill="#7fd1a8">CommittedScenarios.test_scenarios_rebuild_byte_for_byte ... ok</text>
+<text x="16" y="993" fill="#7fd1a8">CommittedScenarios.test_six_attacks_fail_for_six_different_reasons ... ok</text>
+<text x="16" y="1011" fill="#7fd1a8">CommittedScenarios.test_update_ok_is_accepted ... ok</text>
+<text x="16" y="1029" fill="#7fd1a8">ParserCases.test_every_parser_case_passes ... ok</text>
+<text x="16" y="1047" fill="#e6e2d8"></text>
+<text x="16" y="1065" fill="#8fa39a">------------------------------------------------------------</text>
+<text x="16" y="1083" fill="#8fa39a">Ran 53 tests</text>
+<text x="16" y="1101" fill="#e6e2d8"></text>
+<text x="16" y="1119" fill="#7fd1a8">OK</text>
 </g></svg>

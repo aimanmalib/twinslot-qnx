@@ -21,8 +21,8 @@ twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update 
 2. **The claim I will prove:** six classic update attacks are refused.
    The installer can be killed with `kill -9` at any step, and the car still has a whole version.
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
-3. **What runs today:** the portable core builds with strict C11 on a host, and 27 host tests pass, including the RFC 8032 Ed25519 vectors and the FIPS 180-4 SHA-256 vectors. See [Status](#status).
-4. **Try it:** `make host && make check` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
+3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected), and 53 host tests pass. This runs on a host so far. See [Status](#status).
+4. **Try it:** `make check && bash scripts/run-attacks.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
 5. **QNX part:** the process layer and runs on a real QNX 8.0 target are planned and marked as such below. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
 
 ## What it does
@@ -41,7 +41,11 @@ An **AI attacker** generates new broken update packages and replays them through
 
 This is a real run of the host build and test suite, drawn by `scripts/term-svg.py` from the commands' own output (durations removed):
 
-<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 27 tests OK"></p>
+<p align="center"><img src="docs/media/attacks.svg" width="560" alt="Terminal: run-attacks.sh, six attacks rejected for six different reasons, update-ok accepted, 7/7"></p>
+
+Each line is one scenario folder: what the car already trusts, what the update server offers, and the verdict it must reach. The six attacks are refused for six different reasons. The full host suite:
+
+<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 53 tests OK"></p>
 
 ## Why QNX
 
@@ -60,6 +64,14 @@ Needs gcc, GNU make, OpenSSL 3 development files (`libssl-dev` on Ubuntu) and Py
 ```sh
 make host      # portable core + C test drivers, strict C11 with -Werror
 make check     # host build + the Python unittest suite
+bash scripts/run-attacks.sh   # the seven update scenarios through ts-verify
+```
+
+One scenario by hand, then rebuild them all from `config/release.conf` (same bytes every time):
+
+```sh
+build/host/bin/ts-verify --client config/client.conf --scenario scenarios/attacks/rollback
+bash scripts/make-attacks.sh
 ```
 
 `make qnx` runs natively on a QNX 8.0 target with its own clang and stops with a message anywhere else. CI runs host tests only; no QNX software is used in CI.
@@ -81,28 +93,29 @@ Counts come from the committed test files.
 
 | Part | State |
 |---|---|
-| Build skeleton, crypto facade over OpenSSL 3, quality gate, CI | done, 27 host tests pass |
-| Metadata verifier and the six attack scenarios | next |
+| Build skeleton, crypto facade over OpenSSL 3, quality gate, CI | done |
+| Metadata verifier (`src/core/meta.c`, `src/core/verify.c`), `ts-repo`, `ts-verify` | done on host: 7/7 scenarios, 53 host tests pass |
 | A/B installer with the kill-at-every-step test | planned |
 | QNX process layer and runs on a QNX 8.0 target | planned |
 | AI attacker | planned |
 
 ## Tests
 
-The host suite has 27 tests in four groups, all run by `make check` and by CI:
+The host suite has 53 tests in five groups, all run by `make check` and by CI:
 
 - **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
 - **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
 - **SHA-256**: the FIPS 180-4 vectors and a comparison with Python's `hashlib` on seeded random input.
+- **Update check** (`tests/test_verify.py`, `tests/c/test_verify.c`): each committed scenario reaches its expected verdict, the six attacks fail for six different reasons, the scenarios rebuild byte for byte, and fresh cases built with `ts-repo` cover root rotation (with and without the old keys), Director and Image disagreeing, one key signing twice, oversized, misplaced, truncated or missing metadata, a short image, no update, an older target, and the trusted state after `--commit` (stored when accepted, untouched when refused). Twelve parser cases reject unknown, repeated or missing fields, escapes, loose numbers, trailing documents, bad key ids and unsafe target names.
 - **README pictures** (`tests/test_media.py`): the terminal picture is valid SVG, its text is escaped, and it carries no durations.
 
-Scenario counts from the verifier, the installer and the QNX target will be added here as they land.
+Counts from the installer and the QNX target will be added here as they land.
 
 ## Honest limits
 
 - This is a teaching prototype for the QNX Global Hackathon. It is not fit for any vehicle, and the keys in this repository are test keys.
 - The metadata design follows the Uptane threat model as context. It is **Uptane-style, not a conformant implementation**. It makes no claim about R156, ISO 24089 or ISO 26262.
-- Today only the host part runs. The QNX process layer, the A/B installer and the attack scenarios are not built yet. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
+- Today only the host part runs: the verifier and the attack scenarios. The QNX process layer and the A/B installer are not built yet. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
 - I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
 
 ## Cryptography

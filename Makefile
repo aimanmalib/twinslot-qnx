@@ -45,6 +45,7 @@ endif
 
 CORE_SRC := $(wildcard src/core/*.c)
 TEST_SRC := $(wildcard tests/c/*.c)
+TOOL_SRC := $(wildcard tools/*.c)
 HEADERS  := $(wildcard include/twinslot/*.h)
 
 .PHONY: all host qnx check clean
@@ -74,16 +75,22 @@ $(1)/libtwinslot.a: $$(patsubst src/core/%.c,$(1)/obj/%.o,$$(CORE_SRC)) \
 $(1)/tests/%: tests/c/%.c $(1)/libtwinslot.a $$(HEADERS)
 	@mkdir -p $$(dir $$@)
 	$(2) $$(OWN_CFLAGS) $$< $(1)/libtwinslot.a $$(SSL_LIBS) -o $$@
+
+$(1)/bin/%: tools/%.c $(1)/libtwinslot.a $$(HEADERS)
+	@mkdir -p $$(dir $$@)
+	$(2) $$(OWN_CFLAGS) $$< $(1)/libtwinslot.a $$(SSL_LIBS) -o $$@
 endef
 
 $(eval $(call build_rules,build/host$(SUFFIX),$(HOST_CC)))
 $(eval $(call build_rules,build/qnx$(SUFFIX),$(QNX_CC)))
 
-host: build/host$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/host$(SUFFIX)/tests/%,$(TEST_SRC))
+host: build/host$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/host$(SUFFIX)/tests/%,$(TEST_SRC)) \
+	$(patsubst tools/%.c,build/host$(SUFFIX)/bin/%,$(TOOL_SRC))
 
 qnx:
 	@test "$$(uname -s)" = QNX || { echo "make qnx runs natively on a QNX 8.0 target; use 'make host' here" >&2; exit 2; }
-	$(MAKE) build/qnx$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/qnx$(SUFFIX)/tests/%,$(TEST_SRC))
+	$(MAKE) build/qnx$(SUFFIX)/libtwinslot.a $(patsubst tests/c/%.c,build/qnx$(SUFFIX)/tests/%,$(TEST_SRC)) \
+	$(patsubst tools/%.c,build/qnx$(SUFFIX)/bin/%,$(TOOL_SRC))
 
 check: host
 	python3 -m unittest discover -s tests -t .

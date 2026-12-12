@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="222" viewBox="0 0 500 222" role="img" aria-label="Terminal: twinslot host test run">
+<rect width="500" height="222" rx="10" fill="#0f1c17"/>
+<rect width="500" height="28" rx="10" fill="#1b2e26"/>
+<rect y="18" width="500" height="10" fill="#1b2e26"/>
+<circle cx="16" cy="14" r="5" fill="#e5655c"/>
+<circle cx="34" cy="14" r="5" fill="#e8a23a"/>
+<circle cx="52" cy="14" r="5" fill="#5fbf7f"/>
+<text x="250.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · host build</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<text x="16" y="57" fill="#e8a23a">$ bash scripts/run-attacks.sh</text>
+<text x="16" y="75" fill="#e6e2d8">arbitrary-software   REJECTED target-hash-mismatch      pass</text>
+<text x="16" y="93" fill="#e6e2d8">endless-data         REJECTED length-exceeded           pass</text>
+<text x="16" y="111" fill="#e6e2d8">freeze               REJECTED expired                   pass</text>
+<text x="16" y="129" fill="#e6e2d8">mix-and-match        REJECTED snapshot-mismatch         pass</text>
+<text x="16" y="147" fill="#e6e2d8">partial-key          REJECTED signature-quorum          pass</text>
+<text x="16" y="165" fill="#e6e2d8">rollback             REJECTED rollback                  pass</text>
+<text x="16" y="183" fill="#e6e2d8">update-ok            ACCEPTED                           pass</text>
+<text x="16" y="201" fill="#e6e2d8">7/7 scenarios gave the expected verdict</text>
+</g></svg>

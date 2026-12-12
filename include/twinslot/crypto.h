@@ -30,6 +30,14 @@ enum ts_crypto_status {
 /* SHA-256 of msg[0..len). Returns TS_CRYPTO_OK or TS_CRYPTO_ERR. */
 int ts_sha256(uint8_t out[TS_SHA256_LEN], const uint8_t *msg, size_t len);
 
+/* Streaming SHA-256 for files too large to hold in memory (update images).
+ * open -> feed* -> close. close writes the digest when out is not NULL and
+ * always frees the stream; feed/close return TS_CRYPTO_ERR on library error. */
+typedef struct ts_sha256_stream ts_sha256_stream;
+ts_sha256_stream *ts_sha256_open(void);
+int ts_sha256_feed(ts_sha256_stream *s, const uint8_t *data, size_t len);
+int ts_sha256_close(ts_sha256_stream *s, uint8_t out[TS_SHA256_LEN]);
+
 /* Public key for a 32-byte Ed25519 seed (the RFC 8032 private key). */
 int ts_ed25519_public(uint8_t public_key[TS_ED25519_PUBLIC_LEN],
                       const uint8_t seed[TS_ED25519_SEED_LEN]);
