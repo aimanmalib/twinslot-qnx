@@ -21,7 +21,8 @@ A car update client for QNX 8.0 that refuses fake updates, survives a kill at ev
 
 ## Category
 
-Automotive & Mobility. Bonus prize this entry fits: Best Codelab / Tutorial.
+Automotive & Mobility. Bonus prizes this entry fits: Best Codelab / Tutorial, and Best use of
+QNX-specific Technologies.
 
 ## Links
 
@@ -71,8 +72,8 @@ A replay dashboard in `ui/` plays these runs back from the committed result file
 
 ## How I built it
 
-Portable C11 for the verifier and the installer (`src/core/`), built with gcc on a Linux host and, from
-the same files, with the QNX target's native clang. Ed25519 and SHA-256 come from the platform OpenSSL 3
+Portable C11 for the verifier and the installer (`src/core/`), built with gcc on a Linux host. The same
+files are written to be built on the QNX target with its native clang; those results are still pending. Ed25519 and SHA-256 come from the platform OpenSSL 3
 library behind one file, `src/core/crypto.c`; I wrote no crypto primitives. JSON parsing is jsmn 1.1.0,
 vendored unchanged. The clock for expiry checks is passed in as a parameter, so the core never reads the
 wall clock and every test is repeatable.
@@ -113,8 +114,8 @@ crash points, and the result files carry no clock times.
 
 ## Accomplishments that I'm proud of
 
-Six attacks refused for six different reasons, 42 of 42 crash points recovered, and 150 generated broken
-packages with none accepted, all from committed files that the tests recompute.
+6 attacks refused for 6 different reasons, 42 of 42 crash points recovered, and 150 generated broken
+packages with 0 accepted, all from committed files that the tests recompute.
 
 ## What I learned
 
@@ -157,17 +158,19 @@ qnx, qnx-sdp-8.0, qemu, c11, openssl, jsmn, python, html, javascript, github-act
 ## Build and run (form field: QNX version, target, toolchain)
 
 ```text
-QNX SDP 8.0. Target: the QNX quick-start target image (QSTI) for x86_64, running in QEMU. Toolchain: the
-target's native clang 22.1.8 (x86_64-pc-qnx); nothing is cross-compiled. Host: gcc, GNU make, OpenSSL 3
+Written for QNX SDP 8.0. Target: the QNX quick-start target image (QSTI) for x86_64, running in QEMU.
+Toolchain: to be built on the target with its native clang 22.1.8 (x86_64-pc-qnx); target results are
+pending in results/qnx/. Host: gcc, GNU make, OpenSSL 3
 development files and Python 3. Steps: git clone https://github.com/aimanmalib/twinslot-qnx, then
 make check, bash scripts/run-attacks.sh, bash scripts/crashcut.sh and python3 tools/attacker.py replay.
-make qnx runs natively on the target. The README section "Quick start" and docs/tutorial.md list every command.
+make qnx is the target build step. The README section "Quick start" and docs/tutorial.md list every command.
 ```
 
 ## How it meets the main technology requirement (form field, with files)
 
 ```text
-It is written for QNX SDP 8.0 (QSTI x86_64 in QEMU) and built on the target with its native clang.
+It is written for QNX SDP 8.0 (QSTI x86_64 in QEMU), to be built on the target with its native clang;
+target results are pending in results/qnx/.
 QNX-specific files: src/qnx/ts-slotd.c (resource manager, io_open EACCES rule), src/qnx/ts-launch.c
 (name_attach, MsgReceive, timer pulses), src/qnx/tsq.c (posix_spawn, procmgr_ability, drop to a normal
 user), src/qnx/ts-agent.c (name_open, MsgSend), src/qnx/ts-vehicle-app.c (MsgSendPulse heartbeats).

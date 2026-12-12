@@ -18,6 +18,12 @@ SECTIONS = ("Project name", "Tagline", "Category", "Links", "About the project",
             "Accomplishments that I'm proud of", "What I learned", "What's next", "Limitations",
             "How it meets the judging criteria", "Built with")
 PLANNED = {"results/qnx"}  # named as where target results will land (T4); exists once they do
+# Version strings and identifiers whose digits are not counts. Every other number in HANTAR.md must be
+# one of the counts recomputed from results/ (published_counts below).
+NAMED_NUMBERS = ("QNX SDP 8.0", "QNX 8.0", "qnx-sdp-8.0", "SHA-256", "Ed25519", "C11", "R156", "ISO 24089",
+                 "ISO 26262", "OpenSSL 3", "jsmn 1.1.0", "clang 22.1.8", "x86_64", "Python 3", "kill -9")
+NOT_ON_TARGET_YET = re.compile(r"(?<!to be )built on the target with|built with the QNX target|runs natively|"
+                               r"nothing is cross-compiled|from the same files, with", re.I)
 QNX_CALLS = ("io_open", "EACCES", "MsgReceive", "MsgSendPulse", "MsgSend", "name_attach", "name_open",
              "posix_spawn", "procmgr_ability")
 
@@ -43,7 +49,44 @@ def events(path):
     return out
 
 
+def section(name):
+    body = text()
+    start = body.index(f"\n## {name}\n") + len(name) + 5
+    end = body.find("\n## ", start)
+    return flat(body[start:end if end >= 0 else len(body)])
+
+
+def published_counts():
+    ev = events(ROOT / "results" / "host" / "attacks.jsonl")
+    scen = ev["scenario"]
+    attacks = [s for s in scen if s["expect"].startswith("REJECTED")]
+    cuts = events(ROOT / "results" / "host" / "crashcut.jsonl")["cut"]
+    trials = {c["trial"] for c in cuts}
+    rep = json.loads((ROOT / "results" / "attacker" / "report.json").read_text(encoding="utf-8"))
+    return {"scenarios": len(scen), "attacks": len(attacks), "points": len(cuts) // len(trials),
+            "cuts": len(cuts), "recovered": sum(1 for c in cuts if c["pass"]),
+            "operations": len(rep["by_operation"]), "packages": rep["packages"],
+            "accepted": rep["mutated_accepted"]}
+
+
 class HantarNumbersTest(unittest.TestCase):
+    def test_accomplishments_match_results(self):
+        n = published_counts()
+        self.assertEqual(
+            section("Accomplishments that I'm proud of"),
+            f"{n['attacks']} attacks refused for {n['attacks']} different reasons, {n['recovered']} of "
+            f"{n['cuts']} crash points recovered, and {n['packages']} generated broken packages with "
+            f"{n['accepted']} accepted, all from committed files that the tests recompute.")
+
+    def test_every_number_is_a_published_count_or_named_version(self):
+        body = text()
+        for name in NAMED_NUMBERS:
+            body = body.replace(name, " ")
+        body = re.sub(r"https?://\S+", " ", body)
+        allowed = {str(v) for v in published_counts().values()}
+        found = set(re.findall(r"(?<![\w.])\d+(?:\.\d+)*(?![\w.]\w)", body))
+        self.assertEqual(sorted(found - allowed), [])
+
     def test_scenario_counts_match_results(self):
         ev = events(ROOT / "results" / "host" / "attacks.jsonl")
         scen = ev["scenario"]
@@ -84,6 +127,8 @@ class HantarShapeTest(unittest.TestCase):
     def test_category_and_codelab(self):
         body = text()
         self.assertIn("\n## Category\n\nAutomotive & Mobility.", body)
+        self.assertIn("Best Codelab / Tutorial", section("Category"))
+        self.assertIn("Best use of QNX-specific Technologies", section("Category"))
         self.assertIn("blob/main/docs/tutorial.md", body)
         self.assertTrue((ROOT / "docs" / "tutorial.md").is_file())
 
@@ -110,6 +155,12 @@ class HantarShapeTest(unittest.TestCase):
                 if call in calls:
                     with self.subTest(path=path, call=call):
                         self.assertIn(call, src)
+
+    def test_no_target_claims_before_target_results(self):
+        if (ROOT / "results" / "qnx").is_dir():
+            return  # target results exist; the plain claims are then backed by them
+        self.assertIsNone(NOT_ON_TARGET_YET.search(flat(text())))
+        self.assertIn("pending in results/qnx/", flat(text()))
 
     def test_no_timing_private_names_or_tool_disclosure(self):
         for path in (HANTAR, YOUTUBE):
