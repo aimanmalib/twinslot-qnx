@@ -25,3 +25,11 @@ fetch-source  monocypher  4.0.2  https://raw.githubusercontent.com/LoupVaillant/
   fetch-file  src/optional/monocypher-ed25519.c  monocypher-ed25519.c  97d581639dfa72be08a6d57deb7d79b736be001cb416819cab196d22559d242b
   fetch-file  src/optional/monocypher-ed25519.h  monocypher-ed25519.h  3a3035181f991a158d0e1c7567258f0bae8ba0f1f23c5512b4a1db1b3c9730ce
   fetch-file  LICENCE.md                         LICENSE               a5781770269d2516e52ba4863f790c10a16da4089a1e81823aee19ff1e9026b0
+
+# 4. Fonts for the dashboard (ui/): copied unchanged into ui/fonts/, latin subset, woff2.
+#    SIL Open Font License 1.1, text in ui/fonts/OFL.txt.
+#    font  name  version-source  licence / then: font-file  path  sha256
+
+font        Geist and Geist Mono   https://github.com/vercel/geist-font (Google Fonts latin subset)   OFL-1.1
+  font-file  ui/fonts/geist-latin.woff2       9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608
+  font-file  ui/fonts/geist-mono-latin.woff2  5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b

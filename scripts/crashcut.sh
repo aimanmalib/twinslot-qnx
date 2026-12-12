@@ -4,7 +4,7 @@
 # one install, kill the installer there (SIGKILL, like `kill -9` or a power
 # cut), restart it with --resume, and check the device is whole again.
 #
-#   bash scripts/crashcut.sh [--bin DIR] [--report FILE]
+#   bash scripts/crashcut.sh [--bin DIR] [--report FILE] [--jsonl FILE]
 #
 # Both trial outcomes are cut: a healthy new version must end COMMITTED on
 # version 2, a faulty one ROLLED-BACK on version 1. After recovery the device
@@ -14,17 +14,22 @@
 # A kill before the journal exists leaves nothing to resume: the client's next
 # update check then installs again, and that run must reach the same end.
 # (The update keeps root version 1, so the trusted root.json is not replaced.)
-# --report writes a Markdown table (results/host/crashcut.md).
+# --report writes a Markdown table (results/host/crashcut.md). --jsonl writes the
+# same run as JSON lines for the dashboard (results/host/crashcut.jsonl): one "run"
+# line; per trial a "trace" line and the uncut install's own events from
+# `ts-run --points --jsonl`; then one "cut" line per crash point.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 BIN=build/host/bin
 REPORT=
+JSONL=
 while [ $# -gt 0 ]; do
     case $1 in
         --bin) BIN=$2; shift 2 ;;
         --report) REPORT=$2; shift 2 ;;
-        *) echo "usage: crashcut.sh [--bin DIR] [--report FILE]" >&2; exit 2 ;;
+        --jsonl) JSONL=$2; shift 2 ;;
+        *) echo "usage: crashcut.sh [--bin DIR] [--report FILE] [--jsonl FILE]" >&2; exit 2 ;;
     esac
 done
 [ -x "$BIN/ts-run" ] || make host >/dev/null
@@ -91,7 +96,22 @@ count_points() { # count_points <trial>: crash points of one uncut install
     local dev=$WORK/count
     fresh "$dev"
     { "${RUN[@]}" --dev "$dev" --trial "$1" || true; } | sed -n 's/^[A-Z-]* after \([0-9]*\) crash points$/\1/p'
+    if [ -n "$JSONL" ]; then
+        fresh "$dev"
+        printf '{"event":"trace","trial":"%s"}\n' "$1" >> "$JSONL"
+        { "${RUN[@]}" --dev "$dev" --trial "$1" --points --jsonl || true; } >> "$JSONL"
+    fi
 }
+
+json_str() { # json_str <text>: the text with \ and " escaped for a JSON string
+    printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+}
+
+if [ -n "$JSONL" ]; then
+    mkdir -p "$(dirname "$JSONL")"
+    printf '{"event":"run","target":"host","system":"%s %s","script":"scripts/crashcut.sh","scenario":"%s"}\n' \
+        "$(uname -s)" "$(uname -m)" "$SCENARIO" > "$JSONL"
+fi
 
 N_OK=$(count_points ok)
 N_FAIL=$(count_points fail)
@@ -109,6 +129,11 @@ for trial in ok fail; do
         TOTAL=$((TOTAL + 1))
         case $verdict in recovered*) PASSED=$((PASSED + 1)); mark=pass ;; *) mark=FAIL ;; esac
         echo "$mark trial=$trial k=$k $point -> $verdict"
+        if [ -n "$JSONL" ]; then
+            printf '{"event":"cut","trial":"%s","k":%d,"step":"%s","what":"%s","pass":%s,"after":"%s"}\n' \
+                "$trial" "$k" "$(json_str "${point%%: *}")" "$(json_str "${point#*: }")" \
+                "$([ "$mark" = pass ] && echo true || echo false)" "$(json_str "$verdict")" >> "$JSONL"
+        fi
         ROWS="$ROWS| $trial | $k | $point | $verdict |
 "
         k=$((k + 1))

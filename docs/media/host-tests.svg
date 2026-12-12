@@ -1,84 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="734" height="1392" viewBox="0 0 734 1392" role="img" aria-label="Terminal: twinslot host test run">
-<rect width="734" height="1392" rx="10" fill="#0f1c17"/>
-<rect width="734" height="28" rx="10" fill="#1b2e26"/>
-<rect y="18" width="734" height="10" fill="#1b2e26"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="2184" viewBox="0 0 780 2184" role="img" aria-label="Terminal: twinslot host test run">
+<rect width="780" height="2184" rx="10" fill="#0f1c17"/>
+<rect width="780" height="28" rx="10" fill="#1b2e26"/>
+<rect y="18" width="780" height="10" fill="#1b2e26"/>
 <circle cx="16" cy="14" r="5" fill="#e5655c"/>
 <circle cx="34" cy="14" r="5" fill="#e8a23a"/>
 <circle cx="52" cy="14" r="5" fill="#5fbf7f"/>
-<text x="367.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · host build</text>
+<text x="390.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · host build</text>
 <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
 <text x="16" y="57" fill="#e8a23a">$ make -s host</text>
 <text x="16" y="75" fill="#e8a23a">$ python3 -m unittest discover -s tests -t . -v</text>
-<text x="16" y="93" fill="#7fd1a8">HostBuild.test_make_host_succeeds ... ok</text>
-<text x="16" y="111" fill="#7fd1a8">HostBuild.test_own_code_is_strict_c11 ... ok</text>
-<text x="16" y="129" fill="#7fd1a8">SourceRules.test_core_never_reads_the_wall_clock ... ok</text>
-<text x="16" y="147" fill="#7fd1a8">SourceRules.test_own_sources_have_spdx_header ... ok</text>
-<text x="16" y="165" fill="#7fd1a8">SourceRules.test_own_sources_stay_small ... ok</text>
-<text x="16" y="183" fill="#7fd1a8">SourceRules.test_qnx_layer_is_guarded ... ok</text>
-<text x="16" y="201" fill="#7fd1a8">VendoredCode.test_every_vendored_folder_has_its_licence ... ok</text>
-<text x="16" y="219" fill="#7fd1a8">VendoredCode.test_fetched_monocypher_files_are_pinned ... ok</text>
-<text x="16" y="237" fill="#7fd1a8">VendoredCode.test_no_monocypher_source_is_committed ... ok</text>
-<text x="16" y="255" fill="#7fd1a8">VendoredCode.test_only_the_facade_includes_openssl ... ok</text>
-<text x="16" y="273" fill="#7fd1a8">VendoredCode.test_versions_file_matches_vendored_files ... ok</text>
-<text x="16" y="291" fill="#7fd1a8">CrashCut.test_committed_report_is_current ... ok</text>
-<text x="16" y="309" fill="#7fd1a8">CrashCut.test_every_crash_point_recovers ... ok</text>
-<text x="16" y="327" fill="#7fd1a8">CrashCut.test_every_step_kind_is_cut ... ok</text>
-<text x="16" y="345" fill="#e6e2d8">test_sabotage_build_is_caught (tests.test_crashcut.CrashCut.test_sabotage_build_is_caught)</text>
-<text x="16" y="363" fill="#7fd1a8">Control: state and journal overwritten in place (no rename) must fail some point. ... ok</text>
-<text x="16" y="381" fill="#7fd1a8">Device.test_attacks_change_nothing ... ok</text>
-<text x="16" y="399" fill="#7fd1a8">Device.test_damaged_copy_is_copied_again ... ok</text>
-<text x="16" y="417" fill="#7fd1a8">Device.test_faulty_trial_rolls_back_and_is_not_retried ... ok</text>
-<text x="16" y="435" fill="#7fd1a8">Device.test_install_refuses_while_busy ... ok</text>
-<text x="16" y="453" fill="#7fd1a8">Device.test_interrupted_trial_counts_as_one_boot ... ok</text>
-<text x="16" y="471" fill="#7fd1a8">Device.test_jsonl_lines_parse ... ok</text>
-<text x="16" y="489" fill="#7fd1a8">Device.test_torn_state_is_an_error_not_a_guess ... ok</text>
-<text x="16" y="507" fill="#7fd1a8">Device.test_trial_boots_comes_from_boot_conf ... ok</text>
-<text x="16" y="525" fill="#7fd1a8">Device.test_update_commits_and_keeps_old_slot ... ok</text>
-<text x="16" y="543" fill="#7fd1a8">Backend.test_backend_is_the_one_requested ... ok</text>
-<text x="16" y="561" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test1_empty_message ... ok</text>
-<text x="16" y="579" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test2_one_byte ... ok</text>
-<text x="16" y="597" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test3_two_bytes ... ok</text>
-<text x="16" y="615" fill="#7fd1a8">Ed25519Rfc8032.test_wrong_signature_is_reported ... ok</text>
-<text x="16" y="633" fill="#7fd1a8">Ed25519Verify.test_all_zero_public_key_is_refused ... ok</text>
-<text x="16" y="651" fill="#7fd1a8">Ed25519Verify.test_changed_message_is_refused ... ok</text>
-<text x="16" y="669" fill="#7fd1a8">Ed25519Verify.test_one_changed_signature_byte_is_refused ... ok</text>
-<text x="16" y="687" fill="#7fd1a8">Ed25519Verify.test_other_public_key_is_refused ... ok</text>
-<text x="16" y="705" fill="#7fd1a8">Ed25519Verify.test_published_signatures_are_valid ... ok</text>
-<text x="16" y="723" fill="#7fd1a8">Sha256.test_fips_180_4_vectors ... ok</text>
-<text x="16" y="741" fill="#7fd1a8">Sha256.test_matches_hashlib_on_seeded_random_input ... ok</text>
-<text x="16" y="759" fill="#7fd1a8">Sha256.test_wrong_digest_is_reported ... ok</text>
-<text x="16" y="777" fill="#7fd1a8">TermSvg.test_durations_are_removed_and_test_lines_shortened ... ok</text>
-<text x="16" y="795" fill="#7fd1a8">TermSvg.test_readme_pictures_are_valid_svg_without_durations ... ok</text>
-<text x="16" y="813" fill="#7fd1a8">TermSvg.test_text_is_escaped ... ok</text>
-<text x="16" y="831" fill="#7fd1a8">BuiltCases.test_commit_stores_new_metadata_and_blocks_replay ... ok</text>
-<text x="16" y="849" fill="#7fd1a8">BuiltCases.test_director_and_image_must_agree ... ok</text>
-<text x="16" y="867" fill="#7fd1a8">BuiltCases.test_installed_version_means_no_update ... ok</text>
-<text x="16" y="885" fill="#7fd1a8">BuiltCases.test_missing_snapshot_is_rejected ... ok</text>
-<text x="16" y="903" fill="#7fd1a8">BuiltCases.test_one_key_signing_twice_counts_once ... ok</text>
-<text x="16" y="921" fill="#7fd1a8">BuiltCases.test_other_ecu_gets_no_update ... ok</text>
-<text x="16" y="939" fill="#7fd1a8">BuiltCases.test_oversized_metadata_is_not_parsed ... ok</text>
-<text x="16" y="957" fill="#7fd1a8">BuiltCases.test_rejected_update_leaves_trusted_state_alone ... ok</text>
-<text x="16" y="975" fill="#7fd1a8">BuiltCases.test_role_file_in_the_wrong_place_is_rejected ... ok</text>
-<text x="16" y="993" fill="#7fd1a8">BuiltCases.test_root_rotation_signed_by_old_and_new_keys_is_followed ... ok</text>
-<text x="16" y="1011" fill="#7fd1a8">BuiltCases.test_root_rotation_without_the_old_keys_is_rejected ... ok</text>
-<text x="16" y="1029" fill="#7fd1a8">BuiltCases.test_short_image_is_rejected ... ok</text>
-<text x="16" y="1047" fill="#7fd1a8">BuiltCases.test_target_older_than_installed_is_rollback ... ok</text>
-<text x="16" y="1065" fill="#7fd1a8">BuiltCases.test_truncated_metadata_is_malformed ... ok</text>
-<text x="16" y="1083" fill="#7fd1a8">CommittedScenarios.test_arbitrary_software_is_rejected ... ok</text>
-<text x="16" y="1101" fill="#7fd1a8">CommittedScenarios.test_endless_data_is_rejected ... ok</text>
-<text x="16" y="1119" fill="#7fd1a8">CommittedScenarios.test_freeze_is_rejected ... ok</text>
-<text x="16" y="1137" fill="#7fd1a8">CommittedScenarios.test_jsonl_output_is_one_json_line ... ok</text>
-<text x="16" y="1155" fill="#7fd1a8">CommittedScenarios.test_mix_and_match_is_rejected ... ok</text>
-<text x="16" y="1173" fill="#7fd1a8">CommittedScenarios.test_partial_key_is_rejected ... ok</text>
-<text x="16" y="1191" fill="#7fd1a8">CommittedScenarios.test_rollback_is_rejected ... ok</text>
-<text x="16" y="1209" fill="#7fd1a8">CommittedScenarios.test_runner_passes_all_and_catches_a_wrong_verdict ... ok</text>
-<text x="16" y="1227" fill="#7fd1a8">CommittedScenarios.test_scenarios_rebuild_byte_for_byte ... ok</text>
-<text x="16" y="1245" fill="#7fd1a8">CommittedScenarios.test_six_attacks_fail_for_six_different_reasons ... ok</text>
-<text x="16" y="1263" fill="#7fd1a8">CommittedScenarios.test_update_ok_is_accepted ... ok</text>
-<text x="16" y="1281" fill="#7fd1a8">ParserCases.test_every_parser_case_passes ... ok</text>
-<text x="16" y="1299" fill="#e6e2d8"></text>
-<text x="16" y="1317" fill="#8fa39a">------------------------------------------------------------</text>
-<text x="16" y="1335" fill="#8fa39a">Ran 66 tests</text>
-<text x="16" y="1353" fill="#e6e2d8"></text>
-<text x="16" y="1371" fill="#7fd1a8">OK</text>
+<text x="16" y="93" fill="#7fd1a8">Corpus.test_attacker_never_touches_the_vehicle_side ... ok</text>
+<text x="16" y="111" fill="#7fd1a8">Corpus.test_committed_corpus_rebuilds_from_its_seed ... ok</text>
+<text x="16" y="129" fill="#7fd1a8">Corpus.test_every_operation_is_tried_alone_and_changes_the_package ... ok</text>
+<text x="16" y="147" fill="#7fd1a8">Corpus.test_same_seed_same_corpus ... ok</text>
+<text x="16" y="165" fill="#7fd1a8">Llm.test_chat_endpoint_round_trip ... ok</text>
+<text x="16" y="183" fill="#7fd1a8">Llm.test_without_settings_it_explains_and_exits_zero ... ok</text>
+<text x="16" y="201" fill="#7fd1a8">Replay.test_nothing_broken_is_accepted_and_the_report_is_committed ... ok</text>
+<text x="16" y="219" fill="#7fd1a8">Replay.test_sabotage_without_length_check_is_caught ... ok</text>
+<text x="16" y="237" fill="#7fd1a8">Schema.test_accepts_a_good_proposal ... ok</text>
+<text x="16" y="255" fill="#7fd1a8">Schema.test_llm_answer_is_filtered_by_the_schema ... ok</text>
+<text x="16" y="273" fill="#7fd1a8">Schema.test_rejects_broken_proposals ... ok</text>
+<text x="16" y="291" fill="#7fd1a8">HostBuild.test_make_host_succeeds ... ok</text>
+<text x="16" y="309" fill="#7fd1a8">HostBuild.test_own_code_is_strict_c11 ... ok</text>
+<text x="16" y="327" fill="#7fd1a8">SourceRules.test_core_never_reads_the_wall_clock ... ok</text>
+<text x="16" y="345" fill="#7fd1a8">SourceRules.test_own_sources_have_spdx_header ... ok</text>
+<text x="16" y="363" fill="#7fd1a8">SourceRules.test_own_sources_stay_small ... ok</text>
+<text x="16" y="381" fill="#7fd1a8">SourceRules.test_qnx_layer_is_guarded ... ok</text>
+<text x="16" y="399" fill="#7fd1a8">VendoredCode.test_every_vendored_folder_has_its_licence ... ok</text>
+<text x="16" y="417" fill="#7fd1a8">VendoredCode.test_fetched_monocypher_files_are_pinned ... ok</text>
+<text x="16" y="435" fill="#7fd1a8">VendoredCode.test_no_monocypher_source_is_committed ... ok</text>
+<text x="16" y="453" fill="#7fd1a8">VendoredCode.test_only_the_facade_includes_openssl ... ok</text>
+<text x="16" y="471" fill="#7fd1a8">VendoredCode.test_versions_file_matches_vendored_files ... ok</text>
+<text x="16" y="489" fill="#e6e2d8">test_committed_jsonl_is_current (tests.test_crashcut.CrashCut.test_committed_jsonl_is_current)</text>
+<text x="16" y="507" fill="#e6e2d8">The dashboard replays results/host/crashcut.jsonl; it must be this run (system line aside). ... </text>
+<text x="16" y="525" fill="#7fd1a8">CrashCut.test_committed_report_is_current ... ok</text>
+<text x="16" y="543" fill="#7fd1a8">CrashCut.test_every_crash_point_recovers ... ok</text>
+<text x="16" y="561" fill="#7fd1a8">CrashCut.test_every_step_kind_is_cut ... ok</text>
+<text x="16" y="579" fill="#7fd1a8">CrashCut.test_jsonl_has_one_cut_per_point_and_both_traces ... ok</text>
+<text x="16" y="597" fill="#e6e2d8">test_sabotage_build_is_caught (tests.test_crashcut.CrashCut.test_sabotage_build_is_caught)</text>
+<text x="16" y="615" fill="#7fd1a8">Control: state and journal overwritten in place (no rename) must fail some point. ... ok</text>
+<text x="16" y="633" fill="#7fd1a8">Device.test_attacks_change_nothing ... ok</text>
+<text x="16" y="651" fill="#7fd1a8">Device.test_damaged_copy_is_copied_again ... ok</text>
+<text x="16" y="669" fill="#7fd1a8">Device.test_faulty_trial_rolls_back_and_is_not_retried ... ok</text>
+<text x="16" y="687" fill="#7fd1a8">Device.test_install_refuses_while_busy ... ok</text>
+<text x="16" y="705" fill="#7fd1a8">Device.test_interrupted_trial_counts_as_one_boot ... ok</text>
+<text x="16" y="723" fill="#7fd1a8">Device.test_jsonl_lines_parse ... ok</text>
+<text x="16" y="741" fill="#7fd1a8">Device.test_torn_state_is_an_error_not_a_guess ... ok</text>
+<text x="16" y="759" fill="#7fd1a8">Device.test_trial_boots_comes_from_boot_conf ... ok</text>
+<text x="16" y="777" fill="#7fd1a8">Device.test_update_commits_and_keeps_old_slot ... ok</text>
+<text x="16" y="795" fill="#7fd1a8">Backend.test_backend_is_the_one_requested ... ok</text>
+<text x="16" y="813" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test1_empty_message ... ok</text>
+<text x="16" y="831" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test2_one_byte ... ok</text>
+<text x="16" y="849" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test3_two_bytes ... ok</text>
+<text x="16" y="867" fill="#7fd1a8">Ed25519Rfc8032.test_wrong_signature_is_reported ... ok</text>
+<text x="16" y="885" fill="#7fd1a8">Ed25519Verify.test_all_zero_public_key_is_refused ... ok</text>
+<text x="16" y="903" fill="#7fd1a8">Ed25519Verify.test_changed_message_is_refused ... ok</text>
+<text x="16" y="921" fill="#7fd1a8">Ed25519Verify.test_one_changed_signature_byte_is_refused ... ok</text>
+<text x="16" y="939" fill="#7fd1a8">Ed25519Verify.test_other_public_key_is_refused ... ok</text>
+<text x="16" y="957" fill="#7fd1a8">Ed25519Verify.test_published_signatures_are_valid ... ok</text>
+<text x="16" y="975" fill="#7fd1a8">Sha256.test_fips_180_4_vectors ... ok</text>
+<text x="16" y="993" fill="#7fd1a8">Sha256.test_matches_hashlib_on_seeded_random_input ... ok</text>
+<text x="16" y="1011" fill="#7fd1a8">Sha256.test_wrong_digest_is_reported ... ok</text>
+<text x="16" y="1029" fill="#7fd1a8">TermSvg.test_durations_are_removed_and_test_lines_shortened ... ok</text>
+<text x="16" y="1047" fill="#7fd1a8">TermSvg.test_readme_pictures_are_valid_svg_without_durations ... ok</text>
+<text x="16" y="1065" fill="#7fd1a8">TermSvg.test_text_is_escaped ... ok</text>
+<text x="16" y="1083" fill="#7fd1a8">DemoImage.test_behaviour_line ... ok</text>
+<text x="16" y="1101" fill="#7fd1a8">DemoImage.test_scenario_images_are_healthy_demo_images ... ok</text>
+<text x="16" y="1119" fill="#7fd1a8">DemoImage.test_unknown_behaviour_or_no_version_is_invalid ... ok</text>
+<text x="16" y="1137" fill="#7fd1a8">QnxLayerShape.test_every_file_is_qnx_only_licensed_and_short ... ok</text>
+<text x="16" y="1155" fill="#7fd1a8">QnxLayerShape.test_host_build_gives_stubs_not_qnx_programs ... ok</text>
+<text x="16" y="1173" fill="#7fd1a8">QnxLayerShape.test_no_installer_or_verifier_logic_is_copied ... ok</text>
+<text x="16" y="1191" fill="#7fd1a8">QnxLayerShape.test_one_source_per_process_plus_shared_helpers ... ok</text>
+<text x="16" y="1209" fill="#7fd1a8">QnxLayerShape.test_qnx_syntax_check_catches_a_mistake ... ok</text>
+<text x="16" y="1227" fill="#7fd1a8">QnxLayerShape.test_qnx_syntax_check_passes ... ok</text>
+<text x="16" y="1245" fill="#7fd1a8">QnxLayerShape.test_refused_writer_gets_eacces ... ok</text>
+<text x="16" y="1263" fill="#7fd1a8">QnxLayerShape.test_the_qnx_calls_the_design_rests_on_are_used ... ok</text>
+<text x="16" y="1281" fill="#7fd1a8">TrialJudge.test_boot_conf_has_a_usable_trial_policy ... ok</text>
+<text x="16" y="1299" fill="#7fd1a8">TrialJudge.test_enough_heartbeats_in_time_is_healthy ... ok</text>
+<text x="16" y="1317" fill="#7fd1a8">TrialJudge.test_fault_fails_at_once ... ok</text>
+<text x="16" y="1335" fill="#7fd1a8">TrialJudge.test_policy_with_fewer_ticks_than_heartbeats_is_refused ... ok</text>
+<text x="16" y="1353" fill="#7fd1a8">TrialJudge.test_silence_until_the_last_tick_fails ... ok</text>
+<text x="16" y="1371" fill="#7fd1a8">TrialJudge.test_verdict_never_changes ... ok</text>
+<text x="16" y="1389" fill="#7fd1a8">Codelab.test_codelab_end_to_end ... ok</text>
+<text x="16" y="1407" fill="#7fd1a8">Codelab.test_new_reason_has_a_dashboard_label_hint ... ok</text>
+<text x="16" y="1425" fill="#7fd1a8">Files.test_every_run_names_all_three_files_inside_results ... ok</text>
+<text x="16" y="1443" fill="#7fd1a8">Files.test_fonts_match_their_pins_and_carry_the_licence ... ok</text>
+<text x="16" y="1461" fill="#7fd1a8">Files.test_host_run_files_exist_and_parse ... ok</text>
+<text x="16" y="1479" fill="#7fd1a8">Files.test_no_regex_lookbehind_for_older_safari ... ok</text>
+<text x="16" y="1497" fill="#7fd1a8">Files.test_page_loads_nothing_from_the_network ... ok</text>
+<text x="16" y="1515" fill="#7fd1a8">Texts.test_disclaimer_is_on_the_page_in_both_languages ... ok</text>
+<text x="16" y="1533" fill="#7fd1a8">Texts.test_english_and_malay_have_the_same_keys ... ok</text>
+<text x="16" y="1551" fill="#7fd1a8">Texts.test_every_key_the_page_uses_exists ... ok</text>
+<text x="16" y="1569" fill="#7fd1a8">Texts.test_every_scenario_and_reason_in_the_results_has_a_label ... ok</text>
+<text x="16" y="1587" fill="#7fd1a8">BuiltCases.test_commit_stores_new_metadata_and_blocks_replay ... ok</text>
+<text x="16" y="1605" fill="#7fd1a8">BuiltCases.test_director_and_image_must_agree ... ok</text>
+<text x="16" y="1623" fill="#7fd1a8">BuiltCases.test_installed_version_means_no_update ... ok</text>
+<text x="16" y="1641" fill="#7fd1a8">BuiltCases.test_missing_snapshot_is_rejected ... ok</text>
+<text x="16" y="1659" fill="#7fd1a8">BuiltCases.test_one_key_signing_twice_counts_once ... ok</text>
+<text x="16" y="1677" fill="#7fd1a8">BuiltCases.test_other_ecu_gets_no_update ... ok</text>
+<text x="16" y="1695" fill="#7fd1a8">BuiltCases.test_oversized_metadata_is_not_parsed ... ok</text>
+<text x="16" y="1713" fill="#7fd1a8">BuiltCases.test_rejected_update_leaves_trusted_state_alone ... ok</text>
+<text x="16" y="1731" fill="#7fd1a8">BuiltCases.test_role_file_in_the_wrong_place_is_rejected ... ok</text>
+<text x="16" y="1749" fill="#7fd1a8">BuiltCases.test_root_rotation_signed_by_old_and_new_keys_is_followed ... ok</text>
+<text x="16" y="1767" fill="#7fd1a8">BuiltCases.test_root_rotation_without_the_old_keys_is_rejected ... ok</text>
+<text x="16" y="1785" fill="#7fd1a8">BuiltCases.test_short_image_is_rejected ... ok</text>
+<text x="16" y="1803" fill="#7fd1a8">BuiltCases.test_target_older_than_installed_is_rollback ... ok</text>
+<text x="16" y="1821" fill="#7fd1a8">BuiltCases.test_truncated_metadata_is_malformed ... ok</text>
+<text x="16" y="1839" fill="#7fd1a8">CommittedScenarios.test_arbitrary_software_is_rejected ... ok</text>
+<text x="16" y="1857" fill="#e6e2d8">test_committed_attacks_jsonl_is_current (tests.test_verify.CommittedScenarios.test_committed_att</text>
+<text x="16" y="1875" fill="#7fd1a8">The dashboard replays results/host/attacks.jsonl; it must match a fresh run. ... ok</text>
+<text x="16" y="1893" fill="#7fd1a8">CommittedScenarios.test_endless_data_is_rejected ... ok</text>
+<text x="16" y="1911" fill="#7fd1a8">CommittedScenarios.test_freeze_is_rejected ... ok</text>
+<text x="16" y="1929" fill="#7fd1a8">CommittedScenarios.test_jsonl_output_is_one_json_line ... ok</text>
+<text x="16" y="1947" fill="#7fd1a8">CommittedScenarios.test_mix_and_match_is_rejected ... ok</text>
+<text x="16" y="1965" fill="#7fd1a8">CommittedScenarios.test_partial_key_is_rejected ... ok</text>
+<text x="16" y="1983" fill="#7fd1a8">CommittedScenarios.test_rollback_is_rejected ... ok</text>
+<text x="16" y="2001" fill="#7fd1a8">CommittedScenarios.test_runner_passes_all_and_catches_a_wrong_verdict ... ok</text>
+<text x="16" y="2019" fill="#7fd1a8">CommittedScenarios.test_scenarios_rebuild_byte_for_byte ... ok</text>
+<text x="16" y="2037" fill="#7fd1a8">CommittedScenarios.test_six_attacks_fail_for_six_different_reasons ... ok</text>
+<text x="16" y="2055" fill="#7fd1a8">CommittedScenarios.test_update_ok_is_accepted ... ok</text>
+<text x="16" y="2073" fill="#7fd1a8">ParserCases.test_every_parser_case_passes ... ok</text>
+<text x="16" y="2091" fill="#e6e2d8"></text>
+<text x="16" y="2109" fill="#8fa39a">------------------------------------------------------------</text>
+<text x="16" y="2127" fill="#8fa39a">Ran 108 tests</text>
+<text x="16" y="2145" fill="#e6e2d8"></text>
+<text x="16" y="2163" fill="#7fd1a8">OK</text>
 </g></svg>

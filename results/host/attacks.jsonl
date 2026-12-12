@@ -1,0 +1,15 @@
+{"event":"run","target":"host","system":"Linux x86_64","script":"scripts/run-attacks.sh"}
+{"event":"scenario","name":"arbitrary-software","expect":"REJECTED target-hash-mismatch","pass":true}
+{"event":"verify","verdict":"REJECTED","reason":"target-hash-mismatch","detail":"image vehicle-app"}
+{"event":"scenario","name":"endless-data","expect":"REJECTED length-exceeded","pass":true}
+{"event":"verify","verdict":"REJECTED","reason":"length-exceeded","detail":"image vehicle-app is longer than 37 bytes"}
+{"event":"scenario","name":"freeze","expect":"REJECTED expired","pass":true}
+{"event":"verify","verdict":"REJECTED","reason":"expired","detail":"director timestamp.json"}
+{"event":"scenario","name":"mix-and-match","expect":"REJECTED snapshot-mismatch","pass":true}
+{"event":"verify","verdict":"REJECTED","reason":"snapshot-mismatch","detail":"image targets.json differs from the file its parent names"}
+{"event":"scenario","name":"partial-key","expect":"REJECTED signature-quorum","pass":true}
+{"event":"verify","verdict":"REJECTED","reason":"signature-quorum","detail":"image targets.json"}
+{"event":"scenario","name":"rollback","expect":"REJECTED rollback","pass":true}
+{"event":"verify","verdict":"REJECTED","reason":"rollback","detail":"director timestamp.json version 1, trusted 2"}
+{"event":"scenario","name":"update-ok","expect":"ACCEPTED","pass":true}
+{"event":"verify","verdict":"ACCEPTED","reason":"none","detail":"","target":"vehicle-app","version":2,"length":37,"sha256":"8c88e826820300a07ec8665a3ff927102e3c327e6ff91c545827e644c778c9d0"}

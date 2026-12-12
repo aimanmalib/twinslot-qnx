@@ -1,0 +1,20 @@
+{
+  "_note": "Result files the dashboard replays, per run. Paths are relative to ui/. Add a run here; the page code carries no file names.",
+  "sources": [
+    {
+      "id": "host",
+      "label": "source_host",
+      "attacks": "../results/host/attacks.jsonl",
+      "crashcut": "../results/host/crashcut.jsonl",
+      "attacker": "../results/attacker/report.json"
+    },
+    {
+      "id": "qnx",
+      "label": "source_qnx",
+      "attacks": "../results/qnx/attacks.jsonl",
+      "crashcut": "../results/qnx/crashcut.jsonl",
+      "attacker": "../results/qnx/attacker-report.json"
+    }
+  ],
+  "play_step_ms": 900
+}

@@ -98,6 +98,32 @@ class CommittedScenarios(unittest.TestCase):
             self.assertIn("6/7", r.stdout)
             self.assertRegex(r.stdout, r"update-ok +ACCEPTED +FAIL")
 
+    def test_committed_attacks_jsonl_is_current(self):
+        """The dashboard replays results/host/attacks.jsonl; it must match a fresh run."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "attacks.jsonl"
+            r = subprocess.run(["bash", str(ROOT / "scripts" / "run-attacks.sh"), "--jsonl", str(out)],
+                               capture_output=True, text=True, check=False,
+                               env={"PATH": "/usr/bin:/bin", "TS_BIN": str(BUILD / "bin")})
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+            def lines(path):
+                rows = [json.loads(line) for line in path.read_text().splitlines()]
+                rows[0].pop("system")
+                return rows
+            fresh = lines(out)
+            self.assertEqual(fresh, lines(ROOT / "results" / "host" / "attacks.jsonl"),
+                             "results/host/attacks.jsonl is stale: run scripts/run-attacks.sh --jsonl "
+                             "results/host/attacks.jsonl")
+        scen = [x for x in fresh if x["event"] == "scenario"]
+        verdicts = [x for x in fresh if x["event"] == "verify"]
+        self.assertEqual(len(scen), len(verdicts))
+        self.assertEqual(len(scen), len([d for d in ATTACKS.iterdir() if d.is_dir()]))
+        for s, v in zip(scen, verdicts):
+            got = v["verdict"] if v["verdict"] == "ACCEPTED" else v["verdict"] + " " + v["reason"]
+            self.assertEqual(got, s["expect"], s["name"])
+            self.assertTrue(s["pass"])
+
     def test_jsonl_output_is_one_json_line(self):
         r = verify("--scenario", str(ATTACKS / "rollback"), "--jsonl")
         line = json.loads(r.stdout)

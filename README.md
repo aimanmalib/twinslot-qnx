@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-12261f" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/language-C11-12261f" alt="Language: C11"> <img src="https://img.shields.io/badge/target-QNX%208.0-e8a23a" alt="Target: QNX 8.0"> <img src="https://img.shields.io/badge/educational-prototype-c9553f" alt="Educational prototype, not production automotive software"></p>
 
 <p align="center"><b>A car update client that refuses bad updates and survives a kill at every step</b> · <i>klien kemas kini kereta yang menolak kemas kini palsu dan pulih walaupun dibunuh di setiap langkah</i><br>
-<a href="#see-it-run">Demo: host test run</a> · <a href="#quick-start">Quick start</a> · <a href="#qnx-connection">QNX connection</a> · <a href="#status">Status</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="#replay-dashboard">Demo: replay dashboard</a> · <a href="#see-it-run">Results</a> · <a href="#quick-start">Build and run</a> · <a href="#qnx-connection">QNX connection</a> · <a href="docs/tutorial.md">Codelab</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
 **Educational prototype, not production automotive software.** Test keys only. Uptane-style, not a conformant implementation. Nothing here claims compliance with any standard.
@@ -21,7 +21,7 @@ twinslot is an over-the-air update client for QNX 8.0, built to refuse 6 update 
 2. **The claim I will prove:** six classic update attacks are refused.
    The installer can be killed with `kill -9` at any step, and the car still has a whole version.
    A new version that crashes on its trial boot is rolled back by a QNX supervisor.
-3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. The attacker replays 150 generated broken packages and 0 are accepted. 94 host tests pass. This runs on a host so far. See [Status](#status).
+3. **What runs today:** the metadata verifier refuses all six attacks in `scenarios/attacks/` and accepts the one good update (7/7 verdicts as expected). The A/B installer is killed at each of its 21 crash points, for a healthy and a faulty new version, and recovers 42 of 42 times. The attacker replays 150 generated broken packages and 0 are accepted. 108 host tests pass. A [replay dashboard](#replay-dashboard) plays these runs back from the committed result files. This runs on a host so far. See [Status](#status).
 4. **Try it:** `make check && bash scripts/run-attacks.sh && bash scripts/crashcut.sh` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
 5. **QNX part:** the four QNX processes are written ([QNX connection](#qnx-connection)) and compile-checked on the host. Their native build and runs on a real QNX 8.0 target come next. Results from the target will be committed under `results/qnx/`. What I do not claim is in [Honest limits](#honest-limits).
 
@@ -51,7 +51,19 @@ Then the installer. `scripts/crashcut.sh` kills it with `SIGKILL` at every crash
 
 The full host suite:
 
-<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 66 tests OK"></p>
+<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 108 tests OK"></p>
+
+## Replay dashboard
+
+`ui/` is a small static page that replays the committed runs: pick a crash point and see what the two slots held when the installer was killed, and what the device ran after the restart; then the seven scenarios with their verdicts, and the reasons the attacker's packages were refused. It reads only the JSON lines in `results/` (written by `scripts/run-attacks.sh --jsonl` and `scripts/crashcut.sh --jsonl`) and loads nothing from the network. English and Malay. A QNX run appears next to the host run once its files exist in `results/qnx/`.
+
+```sh
+bash scripts/ui-serve.sh      # then open http://127.0.0.1:8730/ui/
+```
+
+<p align="center"><img src="docs/media/dashboard.png" width="760" alt="Replay dashboard: crash point 6 of 21, the installer killed while placing the new image in slot B, and after the restart slot B runs version 2; below, six attacks rejected and the good update accepted"> <img src="docs/media/dashboard-iphone.png" width="240" alt="The same dashboard on an iPhone 13 screen: the crash point grid and slot B half written at point 4"></p>
+
+`python3 scripts/ui-shots.py` drives the page in Chromium and in WebKit (iPhone 13 and a 320 px screen): it switches the trial, clicks a crash point, plays and pauses, changes the language and opens the QNX run, checks that nothing is wider than the screen, and takes these pictures.
 
 ## Why QNX
 
@@ -91,7 +103,13 @@ cp -R $S/trusted /tmp/car/trusted
 $RUN --kill-at 5; $RUN --resume; build/host/bin/ts-run --dev /tmp/car --check
 ```
 
-`make qnx` runs natively on a QNX 8.0 target with its own clang and stops with a message anywhere else. CI runs host tests only; no QNX software is used in CI.
+### Build and run on QNX 8.0
+
+My target is the QNX 8.0 quick start image for x86_64 (QNX SDP 8.0), running in QEMU on a laptop. Its native compiler is QNX clang 22.1.8 (`x86_64-pc-qnx`). The portable core is built with gcc on the host and with that clang on the target, from the same files.
+
+`make qnx` runs natively on the target and stops with a message anywhere else. The scripts that copy the source to the target, build it there and bring the results back come with the first target run. CI runs host tests only; no QNX software is used in CI.
+
+To learn the code by changing it, follow the [codelab](docs/tutorial.md): it adds a new refusal to the verifier and proves it with an attack.
 
 ## QNX connection
 
@@ -121,12 +139,13 @@ Counts come from the committed test files.
 | QNX process layer (`src/qnx/`): supervisor, resource manager, installer, demo app | written and compile-checked on the host ([ADR 0005](docs/decisions/0005-qnx-process-map.md)) |
 | Runs on a QNX 8.0 target | next |
 | AI attacker (`tools/attacker.py`) | done on host: 150 broken packages, 0 accepted ([report](results/attacker/REPORT.md), [ADR 0006](docs/decisions/0006-seeded-attacker.md)) |
+| Replay dashboard (`ui/`) and codelab (`docs/tutorial.md`) | done for the host runs ([ADR 0007](docs/decisions/0007-replay-dashboard.md)) |
 
-The host suite has 94 tests in total.
+The host suite has 108 tests in total.
 
 ## Tests
 
-The host suite has 94 tests in eight groups, all run by `make check` and by CI:
+The host suite has 108 tests in ten groups, all run by `make check` and by CI:
 
 - **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
 - **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
@@ -135,6 +154,8 @@ The host suite has 94 tests in eight groups, all run by `make check` and by CI:
 - **A/B installer** (`tests/test_crashcut.py`): the crash-cut passes at every point for a healthy and a faulty trial, every kind of step is cut, the committed report is current, and a sabotage build that overwrites the state file in place instead of renaming it fails the crash-cut (the test catches what it claims to catch). Device cases: an update commits and leaves the old slot intact, each of the six attacks leaves the device untouched, a faulty trial rolls back and is not retried, an interrupted trial counts as one boot, the boot count comes from `config/boot.conf`, a second install waits while one is in progress, a damaged copy is copied again, and a torn state file is an error, never a guess.
 - **QNX layer** (`tests/test_qnx_layer.py`): the trial verdict of `src/core/trial.c` (enough heartbeats in time, silence, a fault, a verdict that never changes), the trial policy in `config/boot.conf`, the demo image behaviour line, the host compile check of `src/qnx/` (and that it catches a planted mistake), the `EACCES` rule in `ts-slotd`, and that the QNX files call the core instead of copying it.
 - **Attacker** (`tests/test_attacker.py`): the same seed gives the same corpus, the committed corpus rebuilds from its seed, every operation is tried on its own, the vehicle side is never changed, the schema drops bad model proposals, a fake chat endpoint is called correctly, no broken package is accepted, the committed report is current, and a sabotage build without the image length check is caught.
+- **Dashboard** (`tests/test_ui.py`, with `results/` checks in `tests/test_verify.py` and `tests/test_crashcut.py`): English and Malay carry the same texts, every text the page uses exists, every scenario and every refusal reason has a label, the disclaimer is on the page, the result files it replays are current and match a fresh run, it loads nothing from the network, and its fonts match their pins.
+- **Codelab** (`tests/test_tutorial.py`): in a scratch copy of the repository, the attack in `docs/tutorial.md` is accepted, the patch on that page applies and builds, the same attack is then refused with the exact output the page shows, and the seven scenarios keep their verdicts.
 - **README pictures** (`tests/test_media.py`): the terminal pictures are valid SVG, its text is escaped, and it carries no durations.
 
 Counts from the QNX target will be added here as they land.
@@ -146,7 +167,11 @@ Counts from the QNX target will be added here as they land.
 - Today only the host part runs: the verifier, the attack scenarios and the A/B installer with its crash-cut test. The QNX process layer is written but has not been built or run on a QNX target yet, and the trial boot on the host is simulated by a flag. Until it runs there, the [Status](#status) table says so.
 - On the host the cut is a `SIGKILL`, not a power loss: it proves the order of writes and the recovery rule. The `fsync` calls are there for power loss, which no test here simulates.
 - The attacker holds no signing keys, so it tests what an attacker on the network can do. The committed corpus comes from the seeded generator; the language model path is optional and its output is not committed.
-- I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
+- The dashboard replays recorded files. It does not run the client, and it shows no timing.
+
+## Why no timing numbers
+
+The license does not allow publishing benchmark results for QNX software, so this repository has none: no durations, no throughput, no comparisons with other systems. Every result is a count of scenarios or crash points that passed or failed, and the result files carry no clock times.
 
 ## Cryptography
 
@@ -158,7 +183,7 @@ JSON parsing comes from [jsmn](https://github.com/zserge/jsmn) 1.1.0 (MIT), vend
 
 ## Bahasa Melayu
 
-twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini hanya bahagian hos berjalan: pengesah menolak enam serangan, dan pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali (66 ujian lulus). Lapisan QNX sedang dibina. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
+twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini bahagian hos berjalan: pengesah menolak enam serangan, pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali, dan penyerang AI menghasilkan 150 pakej rosak yang semuanya ditolak (108 ujian lulus). Papan pemuka `ui/` memainkan semula larian itu dalam bahasa Inggeris dan Melayu, dan codelab `docs/tutorial.md` menunjukkan cara menambah semakan baharu. Lapisan QNX sudah ditulis; larian pada sasaran QNX 8.0 sebenar menyusul. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
 
 ## Work with Sasa Teguh
 

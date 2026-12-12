@@ -1,0 +1,113 @@
+{"event":"run","target":"host","system":"Linux x86_64","script":"scripts/crashcut.sh","scenario":"scenarios/attacks/update-ok"}
+{"event":"trace","trial":"ok"}
+{"event":"step","step":"check","detail":"ACCEPTED vehicle-app version 2"}
+{"event":"point","k":1,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 2 durable"}
+{"event":"point","k":2,"step":"clear","what":"spare slot emptied"}
+{"event":"point","k":3,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 3 durable"}
+{"event":"point","k":4,"step":"copy","what":"half written"}
+{"event":"step","step":"copy","detail":"vehicle-app -> slot b"}
+{"event":"point","k":5,"step":"re-hash","what":"copy written"}
+{"event":"step","step":"re-hash","detail":"copy matches signed length and SHA-256"}
+{"event":"point","k":6,"step":"place","what":"image renamed"}
+{"event":"point","k":7,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 6 durable"}
+{"event":"point","k":8,"step":"write","what":"root.json"}
+{"event":"point","k":9,"step":"write","what":"timestamp.json"}
+{"event":"point","k":10,"step":"write","what":"snapshot.json"}
+{"event":"point","k":11,"step":"write","what":"targets.json"}
+{"event":"point","k":12,"step":"write","what":"root.json"}
+{"event":"point","k":13,"step":"write","what":"timestamp.json"}
+{"event":"point","k":14,"step":"write","what":"snapshot.json"}
+{"event":"point","k":15,"step":"write","what":"targets.json"}
+{"event":"step","step":"trust","detail":"metadata stored as trusted"}
+{"event":"point","k":16,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 7 durable"}
+{"event":"point","k":17,"step":"write","what":"state"}
+{"event":"step","step":"pending","detail":"slot b on trial"}
+{"event":"point","k":18,"step":"write","what":"state"}
+{"event":"step","step":"trial","detail":"boot 1 of 2 from slot b"}
+{"event":"point","k":19,"step":"trial","what":"new slot booting"}
+{"event":"point","k":20,"step":"write","what":"state"}
+{"event":"step","step":"switch","detail":"slot b active"}
+{"event":"point","k":21,"step":"close","what":"journal"}
+{"event":"step","step":"outcome","detail":"COMMITTED: slot b runs version 2"}
+{"event":"result","outcome":"COMMITTED","points":21}
+{"event":"trace","trial":"fail"}
+{"event":"step","step":"check","detail":"ACCEPTED vehicle-app version 2"}
+{"event":"point","k":1,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 2 durable"}
+{"event":"point","k":2,"step":"clear","what":"spare slot emptied"}
+{"event":"point","k":3,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 3 durable"}
+{"event":"point","k":4,"step":"copy","what":"half written"}
+{"event":"step","step":"copy","detail":"vehicle-app -> slot b"}
+{"event":"point","k":5,"step":"re-hash","what":"copy written"}
+{"event":"step","step":"re-hash","detail":"copy matches signed length and SHA-256"}
+{"event":"point","k":6,"step":"place","what":"image renamed"}
+{"event":"point","k":7,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 6 durable"}
+{"event":"point","k":8,"step":"write","what":"root.json"}
+{"event":"point","k":9,"step":"write","what":"timestamp.json"}
+{"event":"point","k":10,"step":"write","what":"snapshot.json"}
+{"event":"point","k":11,"step":"write","what":"targets.json"}
+{"event":"point","k":12,"step":"write","what":"root.json"}
+{"event":"point","k":13,"step":"write","what":"timestamp.json"}
+{"event":"point","k":14,"step":"write","what":"snapshot.json"}
+{"event":"point","k":15,"step":"write","what":"targets.json"}
+{"event":"step","step":"trust","detail":"metadata stored as trusted"}
+{"event":"point","k":16,"step":"write","what":"journal"}
+{"event":"step","step":"journal","detail":"step 7 durable"}
+{"event":"point","k":17,"step":"write","what":"state"}
+{"event":"step","step":"pending","detail":"slot b on trial"}
+{"event":"point","k":18,"step":"write","what":"state"}
+{"event":"step","step":"trial","detail":"boot 1 of 2 from slot b"}
+{"event":"point","k":19,"step":"trial","what":"new slot booting"}
+{"event":"point","k":20,"step":"write","what":"state"}
+{"event":"step","step":"switch","detail":"slot a active"}
+{"event":"point","k":21,"step":"close","what":"journal"}
+{"event":"step","step":"outcome","detail":"ROLLED-BACK: slot a runs version 1"}
+{"event":"result","outcome":"ROLLED-BACK","points":21}
+{"event":"cut","trial":"ok","k":1,"step":"write","what":"journal","pass":true,"after":"recovered (nothing to resume, next check): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":2,"step":"clear","what":"spare slot emptied","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":3,"step":"write","what":"journal","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":4,"step":"copy","what":"half written","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":5,"step":"re-hash","what":"copy written","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":6,"step":"place","what":"image renamed","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":7,"step":"write","what":"journal","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":8,"step":"write","what":"root.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":9,"step":"write","what":"timestamp.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":10,"step":"write","what":"snapshot.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":11,"step":"write","what":"targets.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":12,"step":"write","what":"root.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":13,"step":"write","what":"timestamp.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":14,"step":"write","what":"snapshot.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":15,"step":"write","what":"targets.json","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":16,"step":"write","what":"journal","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":17,"step":"write","what":"state","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":18,"step":"write","what":"state","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":19,"step":"trial","what":"new slot booting","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":20,"step":"write","what":"state","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"ok","k":21,"step":"close","what":"journal","pass":true,"after":"recovered (resume): COMMITTED, version 2"}
+{"event":"cut","trial":"fail","k":1,"step":"write","what":"journal","pass":true,"after":"recovered (nothing to resume, next check): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":2,"step":"clear","what":"spare slot emptied","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":3,"step":"write","what":"journal","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":4,"step":"copy","what":"half written","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":5,"step":"re-hash","what":"copy written","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":6,"step":"place","what":"image renamed","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":7,"step":"write","what":"journal","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":8,"step":"write","what":"root.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":9,"step":"write","what":"timestamp.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":10,"step":"write","what":"snapshot.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":11,"step":"write","what":"targets.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":12,"step":"write","what":"root.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":13,"step":"write","what":"timestamp.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":14,"step":"write","what":"snapshot.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":15,"step":"write","what":"targets.json","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":16,"step":"write","what":"journal","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":17,"step":"write","what":"state","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":18,"step":"write","what":"state","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":19,"step":"trial","what":"new slot booting","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":20,"step":"write","what":"state","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}
+{"event":"cut","trial":"fail","k":21,"step":"close","what":"journal","pass":true,"after":"recovered (resume): ROLLED-BACK, version 1"}

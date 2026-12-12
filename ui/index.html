@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>twinslot: update replay</title>
+<link rel="icon" href="../docs/media/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#cut" data-i18n="skip">Skip to the replay</a>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><path d="M12 3v18M7 7l10 10M17 7L7 17"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <img src="../docs/media/logo.svg" width="44" height="44" alt="">
+    <div>
+      <h1 data-i18n="title">twinslot update replay</h1>
+      <p class="lede" data-i18n="lede">Recorded runs of the update client, replayed from the result files in this repository.</p>
+    </div>
+  </div>
+  <div class="switches">
+    <div class="seg" role="group" aria-labelledby="lang-l">
+      <span id="lang-l" class="seg-l" data-i18n="lang_label">Language</span>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+    </div>
+    <div class="seg" role="group" aria-labelledby="src-l" id="sources">
+      <span id="src-l" class="seg-l" data-i18n="source_label">Run</span>
+    </div>
+  </div>
+</header>
+
+<p class="disclaimer" data-i18n="disclaimer">Educational prototype, not production automotive software.</p>
+<p class="provenance" id="provenance"></p>
+<p class="notice" id="load-error" hidden data-i18n="load_error"></p>
+
+<main>
+  <section id="cut" class="cut" aria-labelledby="cut-h" tabindex="-1">
+    <div class="sec-head">
+      <h2 id="cut-h" data-i18n="cut_h">Kill the installer at any step</h2>
+      <p data-i18n="cut_p"></p>
+    </div>
+    <p class="notice" id="cut-missing" hidden></p>
+    <div id="cut-body">
+      <div class="controls">
+        <div class="seg" role="group" aria-labelledby="trial-l">
+          <span id="trial-l" class="seg-l" data-i18n="trial_label">New version</span>
+          <button type="button" data-trial="ok" aria-pressed="true" data-i18n="trial_ok">Healthy</button>
+          <button type="button" data-trial="fail" aria-pressed="false" data-i18n="trial_fail">Crashes on trial</button>
+        </div>
+        <div class="transport">
+          <button type="button" class="icon" id="prev" data-i18n-label="prev"><svg><use href="#i-prev"/></svg></button>
+          <button type="button" class="play" id="play"><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-pause"><use href="#i-pause"/></svg><span data-i18n="play">Play every point</span></button>
+          <button type="button" class="icon" id="next" data-i18n-label="next"><svg><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+
+      <ol class="rail" id="rail" aria-labelledby="rail-l"></ol>
+      <p class="rail-l" id="rail-l"><span data-i18n="point_label">Crash point</span> <output id="k-out" class="num"></output></p>
+
+      <div class="bench" aria-live="polite">
+        <div class="moment">
+          <p class="moment-h"><svg class="ic"><use href="#i-cut"/></svg><span id="killed-at"></span></p>
+          <p class="step-name" id="step-name"></p>
+          <div class="slots" id="slots-before"></div>
+        </div>
+        <div class="moment after">
+          <p class="moment-h" data-i18n="after">After restart</p>
+          <p class="verdict" id="verdict"></p>
+          <div class="slots" id="slots-after"></div>
+          <p class="how" id="how"></p>
+        </div>
+      </div>
+      <p class="total" id="cut-total"></p>
+    </div>
+  </section>
+
+  <section class="attacks" aria-labelledby="att-h">
+    <div class="sec-head">
+      <h2 id="att-h" data-i18n="attacks_h">Six attacks and one good update</h2>
+      <p data-i18n="attacks_p"></p>
+    </div>
+    <p class="notice" id="attacks-missing" hidden></p>
+    <div class="table-wrap" id="attacks-body">
+      <table>
+        <thead><tr>
+          <th scope="col" data-i18n="col_scenario">Scenario</th>
+          <th scope="col" data-i18n="col_got">Verifier said</th>
+          <th scope="col" data-i18n="col_detail">Why</th>
+        </tr></thead>
+        <tbody id="attacks-rows"></tbody>
+      </table>
+      <p class="total" id="attacks-total"></p>
+    </div>
+  </section>
+
+  <section class="attacker" aria-labelledby="ai-h">
+    <div class="sec-head">
+      <h2 id="ai-h" data-i18n="attacker_h">AI attacker</h2>
+      <p id="attacker-p"></p>
+    </div>
+    <p class="notice" id="attacker-missing" hidden></p>
+    <div id="attacker-body">
+      <p class="headline" id="attacker-total"></p>
+      <p class="meta" id="attacker-meta"></p>
+      <h3 data-i18n="attacker_reasons">Why each package was refused</h3>
+      <ul class="bars" id="attacker-bars"></ul>
+    </div>
+  </section>
+</main>
+
+<footer><p data-i18n="footer">Data: results/ in this repository.</p></footer>
+<script src="app.js" defer></script>
+</body>
+</html>

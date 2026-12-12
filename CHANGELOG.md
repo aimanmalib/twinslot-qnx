@@ -6,6 +6,10 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Added
 
+- Replay dashboard `ui/` (static, English and Malay, no network loads): crash points with both slots before and after the restart, the seven scenarios, and the attacker's refusal reasons, read from `results/host/attacks.jsonl`, `results/host/crashcut.jsonl` and `results/attacker/report.json`. `scripts/ui-serve.sh` serves it; `scripts/ui-shots.py` clicks through it in Chromium and WebKit and takes the screenshots.
+- `--jsonl` output for `scripts/run-attacks.sh` and `scripts/crashcut.sh`; the committed files are checked against a fresh run.
+- Codelab `docs/tutorial.md`: add a `lifetime-too-long` refusal and prove it with an attack; `tests/test_tutorial.py` runs it end to end.
+
 - AI attacker `tools/attacker.py`: 19 server-side operations behind one schema, a seeded corpus of 150 broken packages (`scenarios/generated/`), optional proposals from an OpenAI-compatible model, a replay report in `results/attacker/` (0 accepted) and a sabotage build without the image length check that the corpus catches.
 - QNX process layer in `src/qnx/`: `ts-launch` (abilities locked, uid dropped, trial boot supervisor on pulses and a timer), `ts-slotd` (resource manager for `/dev/twinslot`, `EACCES` for any writer but the installer), `ts-agent` (the core installer with QNX hooks) and `ts-vehicle-app`. Trial verdict and demo image behaviour in the portable `src/core/trial.c`; trial policy in `config/boot.conf`; host compile check `make qnx-syntax`.
 - A/B installer with a numbered step journal, whole-file state writes and a trial-boot policy in `config/boot.conf`; `ts-run` host harness.

@@ -16,6 +16,7 @@ UPDATE = SCENARIOS / "update-ok"
 CLIENT = ROOT / "config" / "client.conf"
 BOOT = ROOT / "config" / "boot.conf"
 REPORT = ROOT / "results" / "host" / "crashcut.md"
+JSONL = ROOT / "results" / "host" / "crashcut.jsonl"
 SUMMARY = re.compile(r"crashcut: (\d+)/(\d+) crash points recovered "
                      r"\(trial ok: (\d+) points, trial fail: (\d+) points\)")
 
@@ -31,7 +32,8 @@ class CrashCut(unittest.TestCase):
         make_host()
         cls.tmp = tempfile.TemporaryDirectory()
         cls.report = pathlib.Path(cls.tmp.name) / "crashcut.md"
-        cls.cut = crashcut("--bin", str(BUILD / "bin"), "--report", str(cls.report))
+        cls.jsonl = pathlib.Path(cls.tmp.name) / "crashcut.jsonl"
+        cls.cut = crashcut("--bin", str(BUILD / "bin"), "--report", str(cls.report), "--jsonl", str(cls.jsonl))
 
     @classmethod
     def tearDownClass(cls):
@@ -56,6 +58,27 @@ class CrashCut(unittest.TestCase):
         self.assertEqual(self.report.read_text(), REPORT.read_text(),
                          "results/host/crashcut.md is stale: run scripts/crashcut.sh --report "
                          "results/host/crashcut.md")
+
+    def test_committed_jsonl_is_current(self):
+        """The dashboard replays results/host/crashcut.jsonl; it must be this run (system line aside)."""
+        def lines(path):
+            rows = [json.loads(line) for line in path.read_text().splitlines()]
+            rows[0].pop("system")
+            return rows
+        self.assertEqual(lines(self.jsonl), lines(JSONL),
+                         "results/host/crashcut.jsonl is stale: run scripts/crashcut.sh --jsonl "
+                         "results/host/crashcut.jsonl")
+
+    def test_jsonl_has_one_cut_per_point_and_both_traces(self):
+        rows = [json.loads(line) for line in self.jsonl.read_text().splitlines()]
+        self.assertEqual(rows[0]["event"], "run")
+        cuts = [r for r in rows if r["event"] == "cut"]
+        m = SUMMARY.search(self.cut.stdout)
+        self.assertEqual(len(cuts), int(m.group(2)))
+        self.assertTrue(all(c["pass"] for c in cuts))
+        self.assertEqual([r["trial"] for r in rows if r["event"] == "trace"], ["ok", "fail"])
+        results = [r["outcome"] for r in rows if r["event"] == "result"]
+        self.assertEqual(results, ["COMMITTED", "ROLLED-BACK"])
 
     def test_sabotage_build_is_caught(self):
         """Control: state and journal overwritten in place (no rename) must fail some point."""

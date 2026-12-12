@@ -11,6 +11,12 @@ with its original licence next to it:
     Copyright (c) 2010 Serge A. Zaitsev. MIT licence
     (third_party/vendor/jsmn/LICENSE).
 
+The dashboard in ui/ includes two fonts, kept unchanged in ui/fonts/:
+
+  Geist and Geist Mono (https://github.com/vercel/geist-font)
+    Copyright 2024 The Geist Project Authors. SIL Open Font License 1.1
+    (ui/fonts/OFL.txt).
+
 This product links at run time to a library it does not include:
 
   OpenSSL 3 libcrypto (https://www.openssl.org/), Apache License 2.0,
