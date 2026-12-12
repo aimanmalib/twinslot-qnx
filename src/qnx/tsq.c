@@ -46,7 +46,8 @@ int tsq_lock_and_drop(const char *who)
         fprintf(stderr, "%s: switching to uid %ld: %s\n", who, uid, strerror(errno));
         return -1;
     }
-    tsq_event("abilities", who, "\"uid\":%ld,\"kept\":\"pathspace\",\"locked\":true", uid);
+    /* The pid lets the run script stop this process: it no longer runs as root. */
+    tsq_event("abilities", who, "\"pid\":%d,\"uid\":%ld,\"kept\":\"pathspace\",\"locked\":true", (int)getpid(), uid);
     return 0;
 }
 

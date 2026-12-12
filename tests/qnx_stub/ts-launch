@@ -1,0 +1,31 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Host stand-in for build/qnx/bin/ts-launch, used only by tests/test_qnx_run.py
+# to drive scripts/qnx-on-target.sh without a QNX target. It prints the same
+# kind of events as src/qnx/ts-launch.c. STUB_MODE:
+#   ok     a committed update; stops the child it started
+#   leak   ends without stopping its child (the run script must kill it)
+#   hang   never ends (the run script must stop it at TS_RUN_LIMIT)
+#   slotd  like ok, but ts-slotd stays "up" a second longer, for the probe
+printf '{"event":"abilities","role":"ts-launch","pid":%d,"uid":1000,"kept":"pathspace","locked":true}\n' $$
+case ${STUB_MODE:-ok} in
+hang)
+    exec sleep 60 ;;
+esac
+sleep 60 > /dev/null 2>&1 &
+child=$!
+printf '{"event":"spawn","role":"ts-slotd","pid":%d}\n' "$child"
+printf '{"event":"ready","role":"ts-slotd","pid":%d,"state":true}\n' "$child"
+if [ "${STUB_MODE:-ok}" = slotd ]; then
+    sleep 1
+    printf '{"event":"refused","role":"ts-slotd","file":"active","pid":1,"errno":"EACCES"}\n'
+fi
+printf '{"event":"trial","role":"ts-launch","verdict":"pass","beats":3,"ticks":3}\n'
+printf '{"event":"step","role":"ts-agent","step":"outcome","detail":"COMMITTED: slot b runs version 2"}\n'
+printf '{"event":"result","role":"ts-agent","outcome":"COMMITTED"}\n'
+printf '{"event":"done","role":"ts-launch","agent_exit":0}\n'
+if [ "${STUB_MODE:-ok}" != leak ]; then
+    kill "$child"
+    printf '{"event":"stop","role":"ts-slotd","pid":%d}\n' "$child"
+fi
+exit 0
