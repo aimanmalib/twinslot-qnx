@@ -138,6 +138,19 @@ class Words(unittest.TestCase):
         self.assertIn("not production automotive software", filem()["teks"]["penafian"])
 
 
+class ClosingCard(unittest.TestCase):
+    def test_card_shows_the_credit_and_the_label_slot_as_rendered(self):
+        teks = filem()["teks"]
+        page = (VIDEO / "index.html").read_text()
+        close = re.search(r'<div id="s-close".*?<div class="fine">(.*?)</div>', page, re.S)
+        self.assertIsNotNone(close, "closing scene s-close has no fine line")
+        self.assertEqual(close.group(1).strip(), (teks["kredit"] + " " + teks["label_ai"]).strip())
+        self.assertIn("{{label_ai}}", (VIDEO / "index.tmpl").read_text())
+        note = re.search(r'<div id="note"[^>]*data-duration="([\d.]+)"[^>]*>(.*?)</div>', page, re.S)
+        self.assertEqual(note.group(2).strip(), teks["penafian"])
+        self.assertEqual(float(note.group(1)), filem()["tempoh"])
+
+
 class Srt(unittest.TestCase):
     def test_captions_become_subrip_in_time_order(self):
         sys.path.insert(0, str(VIDEO))
