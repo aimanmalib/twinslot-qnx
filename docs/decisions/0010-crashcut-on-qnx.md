@@ -27,7 +27,7 @@ the supervisor notice, keep the right slot running, and does the next start fini
    point (the install must still commit; the state file, not the resource manager, is the truth), and
    `kill -9` to the new application during its trial boot (the trial must fail and roll back).
 5. **The run files are committed as written, with the commit they ran**, the same rule as ADR 0009.
-   `CRASHCUT.md` is exactly what the checker writes; `tests/test_target_crashcut.py` checks that and
+   `results/qnx/crashcut.md` is exactly what the checker writes; `tests/test_target_crashcut.py` checks that and
    that fifteen kinds of broken copy fail.
 
 ## Result

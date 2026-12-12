@@ -61,7 +61,7 @@ def qnx_counts():
     report = (ROOT / "results" / "qnx" / "RUN.md").read_text(encoding="utf-8")
     matched, total = re.search(r"\*\*(\d+)/(\d+)\*\*", report).groups()
     assert int(total) == len(runs)
-    cut = (ROOT / "results" / "qnx" / "crashcut" / "CRASHCUT.md").read_text(encoding="utf-8")
+    cut = (ROOT / "results" / "qnx" / "crashcut.md").read_text(encoding="utf-8")
     recovered, cuts = re.search(r"Cuts recovered: \*\*(\d+)/(\d+)\*\*", cut).groups()
     points = re.search(r"Crash points: update-ok (\d+), v2-bad (\d+)", cut).groups()
     return {"qnx_runs": len(runs), "qnx_matched": int(matched), "qnx_cuts": int(cuts),

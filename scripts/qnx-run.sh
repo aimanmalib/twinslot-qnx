@@ -21,7 +21,7 @@
 # point k (that file holds the uncut install, so N = k - 1). Then for
 # update-ok: ts-slotd gets `kill -9` while ts-agent holds at the trial point,
 # and the new application gets `kill -9` during its trial boot. The files are
-# checked by tools/qnx_crashcut.py, which writes CRASHCUT.md.
+# checked by tools/qnx_crashcut.py, which writes results/qnx/crashcut.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # shellcheck source=scripts/qnx-lib.sh
@@ -76,7 +76,7 @@ if [ -n "$CRASHCUT" ]; then
         | sed -n 's/.*-k0*\([0-9][0-9]*\)\.jsonl$/\1/p')
     cut update-ok-slotd scenarios/attacks/update-ok slotd "${trial_k:?no trial point found}"
     cut update-ok-app scenarios/attacks/update-ok app 0
-    exec python3 tools/qnx_crashcut.py --results "$OUT" --report "$OUT/CRASHCUT.md"
+    exec python3 tools/qnx_crashcut.py --results "$OUT" --report results/qnx/crashcut.md
 fi
 for name in "$@"; do
     probe=

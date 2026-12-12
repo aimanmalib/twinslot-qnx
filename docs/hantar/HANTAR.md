@@ -106,7 +106,7 @@ trial boot, two broken new versions rolled back by the supervisor, and a write t
 
 `scripts/qnx-run.sh --crashcut` repeats the crash-cut test on the target with real processes. `ts-agent`
 stops itself at crash point k, the run script sends it `kill -9`, and `ts-launch` is started again to
-resume. 44 of 44 cuts recover (`results/qnx/crashcut/CRASHCUT.md`): 21 points for a healthy new version,
+resume. 44 of 44 cuts recover (`results/qnx/crashcut.md`): 21 points for a healthy new version,
 21 for a faulty one, the same points as the host run, plus `kill -9` to the `ts-slotd` resource manager
 during a trial boot and to the new application while it is on trial (rolled back).
 Each run file starts with `uname -a`

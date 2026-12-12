@@ -2,7 +2,7 @@
 """The crash-cut runs on the QNX target (results/qnx/crashcut/) and their
 checker, tools/qnx_crashcut.py:
 
-- the committed runs pass the checker and CRASHCUT.md is its report;
+- the committed runs pass the checker and results/qnx/crashcut.md is its report;
 - they come from one commit on QNX 8.0 and have as many crash points per
   trial as the host crash-cut run (results/host/crashcut.jsonl), same steps;
 - every way a cut can go wrong (copied from a committed run and broken)
@@ -42,7 +42,7 @@ class CommittedCrashCut(unittest.TestCase):
             r = check(RESULTS, report)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertEqual(report.read_text(encoding="utf-8"),
-                             (RESULTS / "CRASHCUT.md").read_text(encoding="utf-8"))
+                             (RESULTS.parent / "crashcut.md").read_text(encoding="utf-8"))
 
     def test_one_commit_on_qnx_8(self):
         heads = [lines(p)[0] for p in RESULTS.glob("*.jsonl")]

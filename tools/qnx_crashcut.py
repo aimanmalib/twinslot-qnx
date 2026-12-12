@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Check the crash-cut runs on the QNX target (results/qnx/crashcut/*.jsonl,
-written by `scripts/qnx-run.sh --crashcut`) and write CRASHCUT.md.
+written by `scripts/qnx-run.sh --crashcut`) and write the report (results/qnx/crashcut.md).
 Python standard library only.
 
   qnx_crashcut.py --results DIR [--report FILE] [--host FILE] [--scenarios DIR]
