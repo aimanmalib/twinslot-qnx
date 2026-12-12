@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="554" height="672" viewBox="0 0 554 672" role="img" aria-label="Terminal: twinslot host test run">
+<rect width="554" height="672" rx="10" fill="#0f1c17"/>
+<rect width="554" height="28" rx="10" fill="#1b2e26"/>
+<rect y="18" width="554" height="10" fill="#1b2e26"/>
+<circle cx="16" cy="14" r="5" fill="#e5655c"/>
+<circle cx="34" cy="14" r="5" fill="#e8a23a"/>
+<circle cx="52" cy="14" r="5" fill="#5fbf7f"/>
+<text x="277.0" y="18" fill="#8fa39a" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" text-anchor="middle">twinslot-qnx · host build</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<text x="16" y="57" fill="#e8a23a">$ make -s host</text>
+<text x="16" y="75" fill="#e8a23a">$ python3 -m unittest discover -s tests -t . -v</text>
+<text x="16" y="93" fill="#7fd1a8">HostBuild.test_make_host_succeeds ... ok</text>
+<text x="16" y="111" fill="#7fd1a8">HostBuild.test_own_code_is_strict_c11 ... ok</text>
+<text x="16" y="129" fill="#7fd1a8">SourceRules.test_core_never_reads_the_wall_clock ... ok</text>
+<text x="16" y="147" fill="#7fd1a8">SourceRules.test_own_sources_have_spdx_header ... ok</text>
+<text x="16" y="165" fill="#7fd1a8">SourceRules.test_own_sources_stay_small ... ok</text>
+<text x="16" y="183" fill="#7fd1a8">SourceRules.test_qnx_layer_is_guarded ... ok</text>
+<text x="16" y="201" fill="#7fd1a8">VendoredCode.test_every_vendored_folder_has_its_licence ... ok</text>
+<text x="16" y="219" fill="#7fd1a8">VendoredCode.test_fetched_monocypher_files_are_pinned ... ok</text>
+<text x="16" y="237" fill="#7fd1a8">VendoredCode.test_no_monocypher_source_is_committed ... ok</text>
+<text x="16" y="255" fill="#7fd1a8">VendoredCode.test_only_the_facade_includes_openssl ... ok</text>
+<text x="16" y="273" fill="#7fd1a8">VendoredCode.test_versions_file_matches_vendored_files ... ok</text>
+<text x="16" y="291" fill="#7fd1a8">Backend.test_backend_is_the_one_requested ... ok</text>
+<text x="16" y="309" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test1_empty_message ... ok</text>
+<text x="16" y="327" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test2_one_byte ... ok</text>
+<text x="16" y="345" fill="#7fd1a8">Ed25519Rfc8032.test_rfc8032_test3_two_bytes ... ok</text>
+<text x="16" y="363" fill="#7fd1a8">Ed25519Rfc8032.test_wrong_signature_is_reported ... ok</text>
+<text x="16" y="381" fill="#7fd1a8">Ed25519Verify.test_all_zero_public_key_is_refused ... ok</text>
+<text x="16" y="399" fill="#7fd1a8">Ed25519Verify.test_changed_message_is_refused ... ok</text>
+<text x="16" y="417" fill="#7fd1a8">Ed25519Verify.test_one_changed_signature_byte_is_refused ... ok</text>
+<text x="16" y="435" fill="#7fd1a8">Ed25519Verify.test_other_public_key_is_refused ... ok</text>
+<text x="16" y="453" fill="#7fd1a8">Ed25519Verify.test_published_signatures_are_valid ... ok</text>
+<text x="16" y="471" fill="#7fd1a8">Sha256.test_fips_180_4_vectors ... ok</text>
+<text x="16" y="489" fill="#7fd1a8">Sha256.test_matches_hashlib_on_seeded_random_input ... ok</text>
+<text x="16" y="507" fill="#7fd1a8">Sha256.test_wrong_digest_is_reported ... ok</text>
+<text x="16" y="525" fill="#7fd1a8">TermSvg.test_durations_are_removed_and_test_lines_shortened ... ok</text>
+<text x="16" y="543" fill="#7fd1a8">TermSvg.test_readme_pictures_are_valid_svg_without_durations ... ok</text>
+<text x="16" y="561" fill="#7fd1a8">TermSvg.test_text_is_escaped ... ok</text>
+<text x="16" y="579" fill="#e6e2d8"></text>
+<text x="16" y="597" fill="#8fa39a">------------------------------------------------------------</text>
+<text x="16" y="615" fill="#8fa39a">Ran 27 tests</text>
+<text x="16" y="633" fill="#e6e2d8"></text>
+<text x="16" y="651" fill="#7fd1a8">OK</text>
+</g></svg>

@@ -1,58 +1,128 @@
-# twinslot-qnx
+<p align="center"><img src="docs/media/logo.svg" width="112" height="112" alt="twinslot logo"></p>
 
-> **Educational prototype — not production automotive software.** Test keys only. Uptane-style, not a conformant implementation.
+<h1 align="center">twinslot-qnx</h1>
 
-twinslot-qnx is an over-the-air (OTA) software update client for a car computer running QNX 8.0.
-It is being built in small steps. This page grows with it.
+<p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-12261f" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/language-C11-12261f" alt="Language: C11"> <img src="https://img.shields.io/badge/target-QNX%208.0-e8a23a" alt="Target: QNX 8.0"> <img src="https://img.shields.io/badge/educational-prototype-c9553f" alt="Educational prototype, not production automotive software"></p>
 
-## What I am building
+<p align="center"><b>A car update client that refuses bad updates and survives a kill at every step</b> · <i>klien kemas kini kereta yang menolak kemas kini palsu dan pulih walaupun dibunuh di setiap langkah</i><br>
+<a href="#see-it-run">Demo: host test run</a> · <a href="#quick-start">Quick start</a> · <a href="#qnx-connection">QNX connection</a> · <a href="#status">Status</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
-A car is updated like a phone now. If an update is fake, old, half-written or broken, the car may
-not start. twinslot is a small client that shows three things on a real QNX 8.0 target:
+**Educational prototype, not production automotive software.** Test keys only. Uptane-style, not a conformant implementation. Nothing here claims compliance with any standard.
 
-1. **Six update attacks refused.** Metadata in the style of the Uptane threat model (two
-   repositories, several signing keys per role, versions, expiry, hashes and lengths). Fake
-   software, rollback, freeze, mix-and-match, endless data and a single stolen key are all
-   rejected.
-2. **Two slots, A and B.** The new version goes into the inactive slot. The installer is killed
-   with `kill -9` at every one of its steps, and the system still has either the old version or
-   the complete new one — never a half.
-3. **Automatic recovery.** A new version that crashes during its trial boot is caught by a QNX
-   supervisor, and the old slot comes back.
+The goal on QNX 8.0: 6 attacks refused, a `kill -9` survived at every installer step, and 1 supervisor that brings the old version back.
 
-An "AI attacker" generates new broken update packages to try to get past the verifier.
+<p align="center"><img src="docs/media/architecture.svg" width="860" alt="How twinslot works: download, a chain of metadata checks, then install into the inactive slot and boot it on trial under a QNX supervisor"></p>
+
+## Judges in 2 minutes
+
+1. **What:** an over-the-air (OTA) update client for a car computer on QNX 8.0.
+   It checks each update first. It writes the new version into a second slot. Then it boots that slot on trial.
+2. **The claim I will prove:** six classic update attacks are refused.
+   The installer can be killed with `kill -9` at any step, and the car still has a whole version.
+   A new version that crashes on its trial boot is rolled back by a QNX supervisor.
+3. **What runs today:** the portable core builds with strict C11 on a host, and 27 host tests pass, including the RFC 8032 Ed25519 vectors and the FIPS 180-4 SHA-256 vectors. See [Status](#status).
+4. **Try it:** `make host && make check` on any Linux machine with gcc, OpenSSL 3 development files and Python 3.
+5. **QNX part:** the process layer and runs on a real QNX 8.0 target are planned and marked as such below. Results from the target will be committed under `results/qnx/`.
+
+## Honest limits
+
+- This is a teaching prototype for the QNX Global Hackathon. It is not fit for any vehicle, and the keys in this repository are test keys.
+- The metadata design follows the Uptane threat model as context. It is **Uptane-style, not a conformant implementation**. It makes no claim about R156, ISO 24089 or ISO 26262.
+- Today only the host part runs. The QNX process layer, the A/B installer and the attack scenarios are not built yet. Until they are, every QNX sentence on this page describes a plan, and the [Status](#status) table says so.
+- I publish no timing or performance numbers for QNX software. Results are counts of scenarios that passed or failed.
+
+## What it does
+
+A car is updated like a phone now. If an update is fake, old, half-written or broken, the car may not start, or it may run code that nobody signed. twinslot is a small client that shows, on a real QNX 8.0 target, three things a careful update client should do.
+
+**It trusts nothing it downloads.** Metadata comes from two repositories: a Director that says what this car should run, and an Image repository that holds every signed release. Each role is signed by several keys, and the root file says how many signatures each role needs. Versions only go up, every file expires, and the package must match its SHA-256 hash and its length. Six attacks are refused: fake software, rollback to an old version, a frozen repository, mix-and-match of files from different releases, endless data, and a single stolen key.
+
+**It survives a kill at every step.** The new version goes into the inactive slot, A or B. The installer writes a journal of numbered steps. A test kills it with `kill -9` at each step in turn, restarts it, and checks that the system has either the old version or the complete new one, never a half.
+
+**It brings the old version back.** The new version boots on trial. If it sends its heartbeat in time, it is committed. If it crashes or goes silent, the supervisor rolls back and starts the old slot.
+
+An **AI attacker** generates new broken update packages and replays them through the verifier. Every one must be refused.
+
+## See it run
+
+This is a real run of the host build and test suite, drawn by `scripts/term-svg.py` from the commands' own output (durations removed):
+
+<p align="center"><img src="docs/media/host-tests.svg" width="560" alt="Terminal: make host, then the unittest suite, 27 tests OK"></p>
+
+## Why QNX
+
+A car update client is a small piece of software with a large blast radius, so I want each part in its own process with the least power it needs. QNX 8.0 gives me the tools for that directly:
+
+- a **resource manager** can publish `/dev/twinslot` as a path and decide in its own `io_open` handler who may write the active and pending slot;
+- **pulses** (`MsgSendPulse` to a channel found with `name_attach`) are a cheap heartbeat from the new version to the supervisor during its trial boot;
+- `posix_spawn` and `procmgr_ability` let the launcher start each process and then lock what it may do and drop to a normal user.
+
+The verifier and installer stay portable C11, so the same code is tested on a host and then built natively on the target.
+
+## Quick start
+
+Needs gcc, GNU make, OpenSSL 3 development files (`libssl-dev` on Ubuntu) and Python 3.
+
+```sh
+make host      # portable core + C test drivers, strict C11 with -Werror
+make check     # host build + the Python unittest suite
+```
+
+`make qnx` runs natively on a QNX 8.0 target with its own clang and stops with a message anywhere else. CI runs host tests only; no QNX software is used in CI.
+
+## QNX connection
+
+All planned until the QNX layer lands. The file names below are the plan of record, not code that exists today.
+
+| QNX feature | Where it will be used | State |
+|---|---|---|
+| Resource manager, `resmgr_attach`, `io_open` | `src/qnx/ts-slotd`: `/dev/twinslot/{status,active,pending}`, `EACCES` for any writer except the agent | planned |
+| `name_attach`, `MsgSendPulse` | trial boot heartbeat from the vehicle app to the launcher | planned |
+| `posix_spawn`, `procmgr_ability` | `src/qnx/ts-launch`: start the processes, lock abilities, drop the uid | planned |
+| Native clang build | `make qnx` on the target | planned |
 
 ## Status
 
+Counts come from the committed test files.
+
 | Part | State |
 |---|---|
-| Build skeleton, vendored crypto, RFC 8032 Ed25519 tests on the host | done |
-| Metadata verifier and attack scenarios | next |
-| A/B installer with kill-at-every-step test | planned |
+| Build skeleton, crypto facade over OpenSSL 3, quality gate, CI | done, 27 host tests pass |
+| Metadata verifier and the six attack scenarios | next |
+| A/B installer with the kill-at-every-step test | planned |
 | QNX process layer and runs on a QNX 8.0 target | planned |
+| AI attacker | planned |
 
-## Build and test on a host
+## Tests
 
-Needs `gcc`, GNU `make` and Python 3.
+The host suite has 27 tests in four groups, all run by `make check` and by CI:
 
-```sh
-make host                          # portable core + C test drivers
-bash scripts/gerbang-ujian.sh      # the local quality gate: build + unittest
-```
+- **Build and source rules** (`tests/test_build.py`): strict C11 build, an SPDX header on every own source file, no file over 400 lines, no wall clock in the portable core, QNX code guarded by `__QNX__`, vendored files matching their pins, and no Monocypher source committed.
+- **Ed25519** (`tests/test_crypto.py`): the three RFC 8032 section 7.1 vectors, plus refusals for a changed message, one changed signature byte, another public key and an all-zero public key.
+- **SHA-256**: the FIPS 180-4 vectors and a comparison with Python's `hashlib` on seeded random input.
+- **README pictures** (`tests/test_media.py`): the terminal picture is valid SVG, its text is escaped, and it carries no durations.
 
-The QNX build (`make qnx`) runs natively on a QNX 8.0 target with its own clang. CI runs host
-tests only; no QNX software is used in CI.
+Scenario counts from the verifier, the installer and the QNX target will be added here as they land.
 
 ## Cryptography
 
-I do not write crypto primitives. Ed25519 and SHA-256 come from the platform OpenSSL 3
-library (`libcrypto`), on the Linux host and on the QNX 8.0 target alike. One file,
-`src/core/crypto.c`, talks to it; everything else calls that facade. JSON parsing comes from
-[jsmn](https://github.com/zserge/jsmn) 1.1.0, vendored unchanged in `third_party/vendor/jsmn/`.
-If a target's OpenSSL ever lacks Ed25519, `make host CRYPTO=monocypher` fetches Monocypher 4.0.2
-at build time and checks every file against a pinned checksum; nothing from it is committed.
-Pins are in `third_party/VERSIONS`, licences in `THIRD_PARTY.md`.
+I do not write crypto primitives. Ed25519 and SHA-256 come from the platform OpenSSL 3 library (`libcrypto`), on the host and on the QNX 8.0 target alike. One file, `src/core/crypto.c`, talks to it; everything else calls that facade, and a test checks that no other file includes OpenSSL. If a target's OpenSSL ever lacks Ed25519, `make host CRYPTO=monocypher` fetches Monocypher 4.0.2 at build time and checks every file against a pinned checksum; nothing from it is committed. Design decisions are in [`docs/decisions/`](docs/decisions/).
+
+## Third-party code
+
+JSON parsing comes from [jsmn](https://github.com/zserge/jsmn) 1.1.0 (MIT), vendored unchanged in `third_party/vendor/jsmn/`. OpenSSL is a system library and is not vendored. Pins are in `third_party/VERSIONS`; licences and sources are in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE).
+
+## Bahasa Melayu
+
+twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini hanya bahagian hos berjalan (27 ujian lulus); lapisan QNX sedang dibina. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
+
+## Work with Sasa Teguh
+
+I built this project. I run [Sasa Teguh](https://sasateguh.com), a studio in Malaysia that builds websites found on Google and in AI answers, and sets up systems like this one for businesses.
+
+[Book a call](https://sasateguh.com/book) · hello@sasateguh.com · [More from Sasa Teguh](https://github.com/sasateguh)
 
 ## Licence
 
-Apache-2.0 (see `LICENSE` and `NOTICE`). Design decisions are in `docs/decisions/`.
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="twinslot architecture: a metadata check chain feeds an A/B installer under a QNX boot supervisor">
+  <!-- Drawn by hand from docs/decisions and the planned src/ layout. Colours match docs/media/logo.svg. -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#4c6a5e"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#c9553f"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #12261f; }
+    .h { font-size: 15px; font-weight: 700; }
+    .t { font-size: 13px; }
+    .s { font-size: 11.5px; fill: #4c6a5e; }
+    .m { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+    .w { fill: #f4f1ea; }
+    .q { fill: #a9c4b8; }
+    .box { fill: #ffffff; stroke: #c7d3cc; stroke-width: 1.2; }
+    .chk { fill: #eef3ef; stroke: #9db5aa; stroke-width: 1.2; }
+    .qnx { fill: #12261f; }
+    .ln { stroke: #4c6a5e; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+    .no { stroke: #c9553f; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; marker-end: url(#r); }
+  </style>
+  <rect width="960" height="520" rx="14" fill="#f4f1ea"/>
+
+  <!-- 1. Inputs -->
+  <text x="28" y="40" class="h">1 · Download</text>
+  <rect x="28" y="58" width="190" height="64" rx="8" class="box"/>
+  <text x="44" y="84" class="t">Director repository</text>
+  <text x="44" y="104" class="s">what this car should run</text>
+  <rect x="28" y="136" width="190" height="64" rx="8" class="box"/>
+  <text x="44" y="162" class="t">Image repository</text>
+  <text x="44" y="182" class="s">every signed release</text>
+  <rect x="28" y="214" width="190" height="52" rx="8" class="box"/>
+  <text x="44" y="238" class="t">Update package</text>
+  <text x="44" y="256" class="s">bytes of the new version</text>
+  <text x="28" y="296" class="s">signed with TEST keys only</text>
+
+  <!-- 2. Check chain -->
+  <text x="270" y="40" class="h">2 · Check (src/core, portable C11)</text>
+  <g>
+    <rect x="270" y="58" width="300" height="34" rx="6" class="chk"/>
+    <text x="284" y="80" class="t">root: who may sign, how many keys</text>
+    <rect x="270" y="102" width="300" height="34" rx="6" class="chk"/>
+    <text x="284" y="124" class="t">timestamp → snapshot: is it fresh?</text>
+    <rect x="270" y="146" width="300" height="34" rx="6" class="chk"/>
+    <text x="284" y="168" class="t">targets, from both repositories</text>
+    <rect x="270" y="190" width="300" height="34" rx="6" class="chk"/>
+    <text x="284" y="212" class="t">Director target equals Image target</text>
+    <rect x="270" y="234" width="300" height="34" rx="6" class="chk"/>
+    <text x="284" y="256" class="t">SHA-256 and length of the package</text>
+  </g>
+  <path d="M420 92v10M420 136v10M420 180v10M420 224v10" class="ln"/>
+  <path d="M218 90h52M218 168h52M218 240h52" class="ln"/>
+  <path d="M420 268v26" class="ln"/>
+  <rect x="330" y="296" width="180" height="30" rx="15" fill="#2f7a5b"/>
+  <text x="420" y="316" class="t w" text-anchor="middle" font-weight="600">accepted</text>
+  <path d="M570 160h30" class="no"/>
+  <rect x="604" y="58" width="160" height="210" rx="8" fill="#fbeee9" stroke="#e3b2a6"/>
+  <text x="618" y="82" class="t" font-weight="700" fill="#9b3b28">refused</text>
+  <text x="618" y="106" class="s">fake software</text>
+  <text x="618" y="128" class="s">rollback</text>
+  <text x="618" y="150" class="s">freeze</text>
+  <text x="618" y="172" class="s">mix-and-match</text>
+  <text x="618" y="194" class="s">endless data</text>
+  <text x="618" y="216" class="s">a single stolen key</text>
+  <text x="618" y="252" class="s">+ AI attacker output</text>
+
+  <!-- 3. QNX processes -->
+  <text x="28" y="368" class="h">3 · Install and trial boot (src/qnx, QNX 8.0 · planned)</text>
+  <path d="M420 326v28" class="ln"/>
+  <rect x="28" y="384" width="904" height="112" rx="10" class="qnx"/>
+  <rect x="44" y="402" width="168" height="76" rx="6" fill="#1f3a30"/>
+  <text x="58" y="426" class="m w">ts-launch</text>
+  <text x="58" y="446" class="s q">drops uid, locks abilities,</text>
+  <text x="58" y="463" class="s q">spawns the rest</text>
+  <rect x="236" y="402" width="196" height="76" rx="6" fill="#1f3a30"/>
+  <text x="250" y="426" class="m w">ts-agent</text>
+  <text x="250" y="446" class="s q">journalled installer,</text>
+  <text x="250" y="463" class="s q">resumes after kill -9</text>
+  <rect x="456" y="402" width="216" height="76" rx="6" fill="#1f3a30"/>
+  <text x="470" y="426" class="m w">ts-slotd</text>
+  <text x="470" y="446" class="s q">/dev/twinslot resource manager,</text>
+  <text x="470" y="463" class="s q">EACCES for other writers</text>
+  <rect x="696" y="402" width="106" height="34" rx="6" fill="#2f7a5b"/>
+  <text x="749" y="424" class="m w" text-anchor="middle">slot A</text>
+  <rect x="810" y="402" width="106" height="34" rx="6" fill="#e8a23a"/>
+  <text x="863" y="424" class="m" text-anchor="middle">slot B</text>
+  <text x="696" y="458" class="s q">new version boots on trial:</text>
+  <text x="696" y="475" class="s q">heartbeat → commit, silence → rollback</text>
+  <path d="M212 440h24M432 440h24M672 420h24" stroke="#7fa596" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+
+  <text x="932" y="40" class="s" text-anchor="end">Educational prototype · not production automotive software</text>
+</svg>
