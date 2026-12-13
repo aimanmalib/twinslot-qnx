@@ -4,6 +4,10 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ## Unreleased
 
+### Changed
+
+- Submission text: the project description in `docs/hantar/HANTAR.md` is shortened to under 900 words; every recomputed count, credit and judging criterion stays ([ADR 0014](docs/decisions/0014-shorter-description.md)).
+
 ### Added
 
 - Live view and demo video kit: `scripts/qnx-show.sh` streams one run on the QNX target through `tools/ts_show.py` (one readable line per event, no pids); `video/` records `video/steps.txt` on the target with asciinema, caps every pause (`video/cast_cut.py`), and holds the scene words, voice lines and cut points in `video/filem.json` and `video/skrip.json`; captions as `video/demo.srt` ([ADR 0012](docs/decisions/0012-demo-video.md)).
