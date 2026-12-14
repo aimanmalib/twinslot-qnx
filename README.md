@@ -200,7 +200,7 @@ On the QNX 8.0 target: 10 of 10 runs match their scenario ([RUN.md](results/qnx/
 
 ## Why no timing numbers
 
-The license does not allow publishing benchmark results for QNX software, so this repository has none: no durations, no throughput, no comparisons with other systems. Every result is a count of scenarios or crash points that passed or failed, and the result files carry no clock times.
+QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). This repository has no timing figures yet. Any it adds will be for twinslot's own code.
 
 ## Cryptography
 
