@@ -6,6 +6,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Changed
 
+- Submission text: the Potential Impact paragraph names the over-the-air update case for cars and the QNX timer pulse that ends a silent trial boot ([ADR 0015](docs/decisions/0015-seeded-attacker-and-licence-wording.md)).
 - README: the timing note follows QNX forum topic 45882; no timing figures are added.
 - Wording: the attacker is named a seeded attacker in README and submission text; test_hantar follows the new sentence.
 - Submission text: the project description in `docs/hantar/HANTAR.md` is shortened to under 900 words; every recomputed count, credit and judging criterion stays ([ADR 0014](docs/decisions/0014-shorter-description.md)).

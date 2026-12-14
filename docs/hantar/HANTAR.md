@@ -129,8 +129,11 @@ QNX processes.
 **Design.** Each process holds only the power it needs. Changeable values live in `config/` or
 `ui/strings.json`, not in code.
 
-**Potential Impact.** Check before install, write beside the old version, keep it until the new one
-runs: this fits any device updated in the field.
+**Potential Impact.** Cars now get software over the air, and a bad update can leave a control unit
+that will not start. twinslot shows the three things an update client must get right on the device:
+refuse a fake package, survive a cut at every write, and roll back a version that crashes or goes
+silent on its trial boot. On QNX the trial verdict is a deadline: a timer pulse in
+`src/qnx/ts-launch.c` decides that a silent version has failed. It is an educational prototype.
 
 **Innovation.** The tests kill the installer at every crash point, and the attacker keeps generating
 broken packages that must all be refused.
