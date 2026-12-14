@@ -6,6 +6,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Changed
 
+- Wording: the attacker is named a seeded attacker in README and submission text; test_hantar follows the new sentence.
 - Submission text: the project description in `docs/hantar/HANTAR.md` is shortened to under 900 words; every recomputed count, credit and judging criterion stays ([ADR 0014](docs/decisions/0014-shorter-description.md)).
 
 ### Added

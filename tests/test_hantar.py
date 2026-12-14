@@ -143,7 +143,7 @@ class HantarNumbersTest(unittest.TestCase):
         rep = json.loads((ROOT / "results" / "attacker" / "report.json").read_text(encoding="utf-8"))
         d = description()
         self.assertIn(f"schema of {len(rep['by_operation'])} operations", d)
-        self.assertIn(f"corpus has {rep['packages']} broken packages", d)
+        self.assertIn(f"corpus has {rep['packages']} of them", d)
         self.assertIn(f"and {rep['mutated_accepted']} are accepted", d)
         self.assertEqual(rep["rejected"], rep["packages"])
 

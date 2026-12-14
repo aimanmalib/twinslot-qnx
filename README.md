@@ -35,7 +35,7 @@ A car is updated like a phone now. If an update is fake, old, half-written or br
 
 **It brings the old version back.** The new version boots on trial. If it sends its heartbeat in time, it is committed. If it crashes or goes silent, the supervisor rolls back and starts the old slot.
 
-An **AI attacker** generates new broken update packages and replays them through the verifier. Every one must be refused. It has two generators behind one schema of 19 operations: a seeded mutator, which made the committed corpus, and an optional language model that proposes packages. A model can only pick operations from that list.
+A **seeded attacker** generates new broken update packages and replays them through the verifier. Every one must be refused. It has two generators behind one schema of 19 operations: a seeded mutator, which made the committed corpus, and an optional language model that proposes packages. A model can only pick operations from that list.
 
 ## See it run
 
@@ -160,7 +160,7 @@ Counts come from the committed test files.
 | Target run kit (`scripts/qnx-*.sh`, `tools/qnx_results.py`, `scenarios/trial/`) | done; tested on the host with a stand-in |
 | Runs on a QNX 8.0 target | done: 10/10 runs match ([RUN.md](results/qnx/RUN.md)) |
 | Crash-cut on a QNX 8.0 target (`scripts/qnx-cut-on-target.sh`, `tools/qnx_crashcut.py`) | done: 44/44 cuts recovered, the same 21 points per trial as the host ([`crashcut.md`](results/qnx/crashcut.md)) |
-| AI attacker (`tools/attacker.py`) | done: 150 broken packages, 0 accepted on the host ([report](results/attacker/REPORT.md), [ADR 0006](docs/decisions/0006-seeded-attacker.md)) and on QNX 8.0 ([`attacker.md`](results/qnx/attacker.md), [ADR 0011](docs/decisions/0011-attacker-and-codelab-on-qnx.md)) |
+| Seeded attacker (`tools/attacker.py`) | done: 150 broken packages, 0 accepted on the host ([report](results/attacker/REPORT.md), [ADR 0006](docs/decisions/0006-seeded-attacker.md)) and on QNX 8.0 ([`attacker.md`](results/qnx/attacker.md), [ADR 0011](docs/decisions/0011-attacker-and-codelab-on-qnx.md)) |
 | Replay dashboard (`ui/`) and codelab (`docs/tutorial.md`) | dashboard done for the host runs ([ADR 0007](docs/decisions/0007-replay-dashboard.md)); codelab run on the host and on QNX 8.0 |
 
 The host suite has 175 tests in total.
@@ -212,7 +212,7 @@ JSON parsing comes from [jsmn](https://github.com/zserge/jsmn) 1.1.0 (MIT), vend
 
 ## Bahasa Melayu
 
-twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini bahagian hos berjalan: pengesah menolak enam serangan, pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali, dan penyerang AI menghasilkan 150 pakej rosak yang semuanya ditolak (175 ujian lulus). Papan pemuka `ui/` memainkan semula larian itu dalam bahasa Inggeris dan Melayu, dan codelab `docs/tutorial.md` menunjukkan cara menambah semakan baharu. Pada sasaran QNX 8.0 sebenar, 10 daripada 10 larian sepadan dengan senarionya, termasuk tulisan proses lain yang ditolak dengan `EACCES`, pemasang yang menerima `kill -9` daripada proses lain pada setiap titik pulih 44 daripada 44 kali, dan 150 pakej penyerang yang sama tetap ditolak semuanya. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
+twinslot-qnx ialah klien kemas kini perisian kereta (OTA) untuk QNX 8.0. Ia menyemak setiap kemas kini sebelum menyentuh kereta, menulis versi baharu ke slot kedua, dan memulakannya secara percubaan. Enam serangan kemas kini ditolak, pemasang boleh dibunuh dengan `kill -9` pada setiap langkah tanpa meninggalkan versi separuh, dan versi baharu yang rosak semasa but percubaan dikembalikan ke versi lama. Hari ini bahagian hos berjalan: pengesah menolak enam serangan, pemasang yang dibunuh pada setiap 21 titik pulih 42 daripada 42 kali, dan penyerang bersemai menghasilkan 150 pakej rosak yang semuanya ditolak (175 ujian lulus). Papan pemuka `ui/` memainkan semula larian itu dalam bahasa Inggeris dan Melayu, dan codelab `docs/tutorial.md` menunjukkan cara menambah semakan baharu. Pada sasaran QNX 8.0 sebenar, 10 daripada 10 larian sepadan dengan senarionya, termasuk tulisan proses lain yang ditolak dengan `EACCES`, pemasang yang menerima `kill -9` daripada proses lain pada setiap titik pulih 44 daripada 44 kali, dan 150 pakej penyerang yang sama tetap ditolak semuanya. Ini prototaip pendidikan, bukan perisian kereta pengeluaran.
 
 ## Work with Sasa Teguh
 

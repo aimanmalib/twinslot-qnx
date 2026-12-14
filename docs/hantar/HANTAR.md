@@ -60,8 +60,8 @@ It installs into the inactive slot with a numbered journal. A test sends `kill -
 crash points, for a healthy and a faulty version. It recovers 42 of 42 times: old version or complete
 new one, never a half. The new version boots on trial and is rolled back if it crashes or goes silent.
 
-An AI attacker builds packages from a schema of 19 operations. Its seeded corpus has 150 broken packages
-and 0 are accepted. A dashboard in `ui/` replays the result files in English and Malay.
+A seeded attacker builds broken packages from a schema of 19 operations. Its corpus has 150 of them, and
+0 are accepted. A dashboard in `ui/` replays the result files in English and Malay.
 
 ## How I built it
 
