@@ -1,0 +1,45 @@
+[
+ {
+  "text": "TWINSLOT-QNX, QNX GLOBAL HACKATHON 2026\nA CAR UPDATE CLIENT FOR QNX 8.0\n\ntwinslot refuses bad updates, survives a kill -9 at every install step, and rolls back a broken version.\n\nEducational prototype, not production automotive software. Test keys only.\nUptane-style, not a conformant implementation.\nDownload, a chain of metadata checks, then install into the inactive slot and a trial boot under a QNX supervisor\n\nCategory: Automotive & Mobility. Built in Malaysia by Aiman Malib.\n\nVideo (132 s): https://youtu.be/VvC5lF1bngM\n\nCode: https://github.com/aimanmalib/twinslot-qnx",
+  "links": [
+   {
+    "href": "https://youtu.be/VvC5lF1bngM",
+    "x": 370.046875,
+    "y": 866.21875,
+    "w": 436.875,
+    "h": 33
+   },
+   {
+    "href": "https://github.com/aimanmalib/twinslot-qnx",
+    "x": 229.625,
+    "y": 910.609375,
+    "w": 655.3125,
+    "h": 33
+   }
+  ]
+ },
+ {
+  "text": "TWINSLOT-QNX, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nIT TRUSTS NOTHING IT DOWNLOADS\n\nMetadata comes from a Director and an Image repository. Each role is signed by several keys, and the root file says how many it needs.\n\nVersions only go up, every file expires, and the package must match its SHA-256 hash and its length.\nSix attacks are refused for six different reasons: fake software, rollback, a frozen repository, mix-and-match, endless data and a single stolen key.\nThe one good update is accepted: 7/7 verdicts as expected.\nrun-attacks.sh: six attacks rejected, update-ok accepted",
+  "links": []
+ },
+ {
+  "text": "TWINSLOT-QNX, QNX GLOBAL HACKATHON 2026\nDESIGN\nIT SURVIVES A KILL AT EVERY STEP\n\nThe new version goes into the inactive slot, A or B. The installer writes a journal of numbered steps.\n\nA test kills it with kill -9 at each of its 21 crash points, then restarts it.\nThe device always has the old version or the whole new one, never a half.\nOn the QNX target, 44 of 44 cuts recover.\nOn QNX 8.0: the installer holds at a crash point, gets kill -9, and the restart commits version 2",
+  "links": []
+ },
+ {
+  "text": "TWINSLOT-QNX, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nIT BRINGS THE OLD VERSION BACK\n\nThe new version boots on trial. If its heartbeat arrives in time, it is committed. If it crashes or goes silent, the supervisor starts the old slot.\n\nThe demo application sends a MsgSendPulse heartbeat per tick to a channel found with name_attach.\nTwo broken version 2 images are rolled back on the target.\nA write to /dev/twinslot/active from another process is refused with a permission error.\nThe QNX 8.0 run header and the result checker: 10 of 10 runs match their scenario",
+  "links": []
+ },
+ {
+  "text": "TWINSLOT-QNX, QNX GLOBAL HACKATHON 2026\nINNOVATION & AI CREATIVITY\nWHY QNX\n\nAn update client is small software with a large blast radius, so each part runs in its own process with the least power it needs.\n\nA resource manager publishes /dev/twinslot and decides in io_open who may write the active and pending slot.\nposix_spawn and procmgr_ability start each process, lock what it may do and drop to a normal user.\nThe verifier and installer stay portable C11, tested on a host and built natively on the target with clang.",
+  "links": []
+ },
+ {
+  "text": "TWINSLOT-QNX, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nRECORDED ON A QNX 8.0 TARGET\n10 of 10\nruns match their scenario: six attacks refused, the good update committed, two rollbacks, a foreign write refused\n44 of 44\nkill -9 cuts recover, for a healthy and a faulty new version\n0\nof the 150 generated attacker packages accepted by the verifier built on the target\n\nCounts only: no timing figures for QNX software (forum topic 45882). 179 host tests pass.\n\nSources: results/qnx/RUN.md, results/qnx/crashcut.md, results/qnx/attacker.md",
+  "links": []
+ },
+ {
+  "text": "TWINSLOT-QNX, QNX GLOBAL HACKATHON 2026\nPOTENTIAL IMPACT\nWHAT'S NEXT\nA power cut on a board\nThe fsync calls are there for power loss, which no test here simulates yet. A real board can cut power.\nLonger-lived metadata attacks\nNew attacker operations that stretch metadata lifetimes, refused like the 19 operations today.\nThe model path on QNX\nThe attacker's optional language model path has run on the host only.\nWORKS TODAY\nFour QNX processes: a supervisor, a resource manager, the installer and a demo app.\n30/30 installs commit while 4 busy loops hold every CPU at the update's own priority.\nA codelab whose patch builds and refuses its attack on the target.\nLIMITATIONS\nA teaching prototype with test keys, not fit for any vehicle.\nNo claim about R156, ISO 24089 or ISO 26262.\nThe cut is a kill -9, not a power loss. The dashboard replays files.",
+  "links": []
+ }
+]

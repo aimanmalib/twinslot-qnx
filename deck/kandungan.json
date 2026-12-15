@@ -1,0 +1,151 @@
+{
+ "_note": "Deck source. The shared deck build tool prints docs/deck.pdf from this file. Every number on a slide must appear in a file under `sumber`. Images are paths relative to this folder; they are the README pictures in docs/media.",
+ "tajuk": "twinslot-qnx",
+ "bahasa": "en",
+ "label": "twinslot-qnx, QNX Global Hackathon 2026",
+ "sumber": [
+  "README.md",
+  "results/qnx/RUN.md",
+  "results/qnx/crashcut.md",
+  "results/qnx/attacker.md"
+ ],
+ "tema": [
+  "deck/tema.css"
+ ],
+ "slaid": [
+  {
+   "id": "cover",
+   "jenis": "biasa",
+   "tajuk": "A car update client for QNX 8.0",
+   "lead": "twinslot refuses bad updates, survives a kill -9 at every install step, and rolls back a broken version.",
+   "poin": [
+    "Educational prototype, not production automotive software. Test keys only.",
+    "Uptane-style, not a conformant implementation."
+   ],
+   "gambar": "../docs/media/architecture.svg",
+   "kapsyen": "Download, a chain of metadata checks, then install into the inactive slot and a trial boot under a QNX supervisor",
+   "kaki": [
+    "Category: Automotive & Mobility. Built in Malaysia by Aiman Malib.",
+    "Video (132 s): https://youtu.be/VvC5lF1bngM",
+    "Code: https://github.com/aimanmalib/twinslot-qnx"
+   ],
+   "permukaan": "cerah"
+  },
+  {
+   "id": "trust",
+   "jenis": "biasa",
+   "tajuk": "It trusts nothing it downloads",
+   "kriteria": "Technological Implementation",
+   "lead": "Metadata comes from a Director and an Image repository. Each role is signed by several keys, and the root file says how many it needs.",
+   "poin": [
+    "Versions only go up, every file expires, and the package must match its SHA-256 hash and its length.",
+    "Six attacks are refused for six different reasons: fake software, rollback, a frozen repository, mix-and-match, endless data and a single stolen key.",
+    "The one good update is accepted: 7/7 verdicts as expected."
+   ],
+   "gambar": "../docs/media/attacks.svg",
+   "kapsyen": "run-attacks.sh: six attacks rejected, update-ok accepted",
+   "permukaan": "cerah"
+  },
+  {
+   "id": "kill",
+   "jenis": "biasa",
+   "tajuk": "It survives a kill at every step",
+   "kriteria": "Design",
+   "lead": "The new version goes into the inactive slot, A or B. The installer writes a journal of numbered steps.",
+   "poin": [
+    "A test kills it with kill -9 at each of its 21 crash points, then restarts it.",
+    "The device always has the old version or the whole new one, never a half.",
+    "On the QNX target, 44 of 44 cuts recover."
+   ],
+   "gambar": "../docs/media/qnx-crashcut.svg",
+   "kapsyen": "On QNX 8.0: the installer holds at a crash point, gets kill -9, and the restart commits version 2",
+   "permukaan": "cerah"
+  },
+  {
+   "id": "trial",
+   "jenis": "biasa",
+   "tajuk": "It brings the old version back",
+   "kriteria": "Technological Implementation",
+   "lead": "The new version boots on trial. If its heartbeat arrives in time, it is committed. If it crashes or goes silent, the supervisor starts the old slot.",
+   "poin": [
+    "The demo application sends a MsgSendPulse heartbeat per tick to a channel found with name_attach.",
+    "Two broken version 2 images are rolled back on the target.",
+    "A write to /dev/twinslot/active from another process is refused with a permission error."
+   ],
+   "gambar": "../docs/media/qnx-runs.svg",
+   "kapsyen": "The QNX 8.0 run header and the result checker: 10 of 10 runs match their scenario",
+   "permukaan": "cerah"
+  },
+  {
+   "id": "qnx",
+   "jenis": "biasa",
+   "tajuk": "Why QNX",
+   "kriteria": "Innovation & AI Creativity",
+   "lead": "An update client is small software with a large blast radius, so each part runs in its own process with the least power it needs.",
+   "poin": [
+    "A resource manager publishes /dev/twinslot and decides in io_open who may write the active and pending slot.",
+    "posix_spawn and procmgr_ability start each process, lock what it may do and drop to a normal user.",
+    "The verifier and installer stay portable C11, tested on a host and built natively on the target with clang."
+   ],
+   "permukaan": "cerah"
+  },
+  {
+   "id": "results",
+   "jenis": "angka",
+   "tajuk": "Recorded on a QNX 8.0 target",
+   "kriteria": "Technological Implementation",
+   "angka": [
+    {
+     "nilai": "10 of 10",
+     "label": "runs match their scenario: six attacks refused, the good update committed, two rollbacks, a foreign write refused"
+    },
+    {
+     "nilai": "44 of 44",
+     "label": "kill -9 cuts recover, for a healthy and a faulty new version"
+    },
+    {
+     "nilai": "0",
+     "label": "of the 150 generated attacker packages accepted by the verifier built on the target"
+    }
+   ],
+   "kaki": [
+    "Counts only: no timing figures for QNX software (forum topic 45882). 179 host tests pass.",
+    "Sources: results/qnx/RUN.md, results/qnx/crashcut.md, results/qnx/attacker.md"
+   ],
+   "permukaan": "cerah"
+  },
+  {
+   "id": "next",
+   "jenis": "seterusnya",
+   "tajuk": "What's next",
+   "kriteria": "Potential Impact",
+   "langkah": [
+    {
+     "nama": "A power cut on a board",
+     "buka": "The fsync calls are there for power loss, which no test here simulates yet. A real board can cut power."
+    },
+    {
+     "nama": "Longer-lived metadata attacks",
+     "buka": "New attacker operations that stretch metadata lifetimes, refused like the 19 operations today."
+    },
+    {
+     "nama": "The model path on QNX",
+     "buka": "The attacker's optional language model path has run on the host only."
+    }
+   ],
+   "jalan_tajuk": "Works today",
+   "jalan": [
+    "Four QNX processes: a supervisor, a resource manager, the installer and a demo app.",
+    "30/30 installs commit while 4 busy loops hold every CPU at the update's own priority.",
+    "A codelab whose patch builds and refuses its attack on the target."
+   ],
+   "had_tajuk": "Limitations",
+   "had": [
+    "A teaching prototype with test keys, not fit for any vehicle.",
+    "No claim about R156, ISO 24089 or ISO 26262.",
+    "The cut is a kill -9, not a power loss. The dashboard replays files."
+   ],
+   "permukaan": "cerah"
+  }
+ ]
+}

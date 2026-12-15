@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-12261f" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/language-C11-12261f" alt="Language: C11"> <img src="https://img.shields.io/badge/target-QNX%208.0-e8a23a" alt="Target: QNX 8.0"> <img src="https://img.shields.io/badge/educational-prototype-c9553f" alt="Educational prototype, not production automotive software"></p>
 
 <p align="center"><b>A car update client that refuses bad updates and survives a kill at every step</b> · <i>klien kemas kini kereta yang menolak kemas kini palsu dan pulih walaupun dibunuh di setiap langkah</i><br>
-<a href="https://youtu.be/VvC5lF1bngM">▶ Video, 132 s</a> · <a href="#replay-dashboard">Demo: replay dashboard</a> · <a href="#see-it-run">Results</a> · <a href="#quick-start">Build and run</a> · <a href="#qnx-connection">QNX connection</a> · <a href="docs/tutorial.md">Codelab</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="https://youtu.be/VvC5lF1bngM">▶ Video, 132 s</a> · <a href="#replay-dashboard">Demo: replay dashboard</a> · <a href="#see-it-run">Results</a> · <a href="#quick-start">Build and run</a> · <a href="#qnx-connection">QNX connection</a> · <a href="docs/tutorial.md">Codelab</a> · <a href="docs/deck.pdf">Slides (PDF)</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
 **Educational prototype, not production automotive software.** Test keys only. Uptane-style, not a conformant implementation. Nothing here claims compliance with any standard.
