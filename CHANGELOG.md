@@ -4,6 +4,10 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ## Unreleased
 
+### Added
+
+- Update under CPU load on the QNX 8.0 target: `scripts/qnx-hog.sh` installs the good update 30 times while 4 busy loops hold every CPU at the update's own priority. 30 of 30 runs commit with a healthy trial, end cleanly and leave nothing behind (`results/qnx/hog/RUN.md`, `tests/test_target_hog.py`). Counts only, no durations ([ADR 0016](docs/decisions/0016-update-under-cpu-load-counts-only.md)).
+
 ### Changed
 
 - Submission text: the Potential Impact paragraph names the over-the-air update case for cars and the QNX timer pulse that ends a silent trial boot ([ADR 0015](docs/decisions/0015-seeded-attacker-and-licence-wording.md)).
