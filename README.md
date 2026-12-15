@@ -63,7 +63,7 @@ The full host suite:
 
 ## Replay dashboard
 
-`ui/` is a small static page that replays the committed runs: pick a crash point and see what the two slots held when the installer was killed, and what the device ran after the restart; then the seven scenarios with their verdicts, and the reasons the attacker's packages were refused. It reads only the JSON lines in `results/` (written by `scripts/run-attacks.sh --jsonl` and `scripts/crashcut.sh --jsonl`) and loads nothing from the network. English and Malay. A QNX run appears next to the host run once its files exist in `results/qnx/`.
+`ui/` is a small static page that replays the committed runs: pick a crash point and see what the two slots held when the installer was killed, and what the device ran after the restart; then the seven scenarios with their verdicts, and the reasons the attacker's packages were refused. It reads only the JSON lines in `results/` (written by `scripts/run-attacks.sh --jsonl` and `scripts/crashcut.sh --jsonl`) and loads nothing from the network. English and Malay. The dashboard replays the host runs; the QNX 8.0 runs are reported in `results/qnx/RUN.md`, `results/qnx/crashcut.md` and `results/qnx/attacker.md`.
 
 ```sh
 bash scripts/ui-serve.sh      # then open http://127.0.0.1:8730/ui/
@@ -71,7 +71,7 @@ bash scripts/ui-serve.sh      # then open http://127.0.0.1:8730/ui/
 
 <p align="center"><img src="docs/media/dashboard.png" width="760" alt="Replay dashboard: crash point 6 of 21, the installer killed while placing the new image in slot B, and after the restart slot B runs version 2; below, six attacks rejected and the good update accepted"> <img src="docs/media/dashboard-iphone.png" width="240" alt="The same dashboard on an iPhone 13 screen: the crash point grid and slot B half written at point 4"></p>
 
-`python3 scripts/ui-shots.py` drives the page in Chromium and in WebKit (iPhone 13 and a 320 px screen): it switches the trial, clicks a crash point, plays and pauses, changes the language and opens the QNX run, checks that nothing is wider than the screen, and takes these pictures.
+`python3 scripts/ui-shots.py` drives the page in Chromium and in WebKit (iPhone 13 and a 320 px screen): it switches the trial, clicks a crash point, plays and pauses, changes the language and opens the QNX source (no replay files there, and the page says so), checks that nothing is wider than the screen, and takes these pictures.
 
 ## Why QNX
 

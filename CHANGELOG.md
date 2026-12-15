@@ -12,6 +12,7 @@ All notable changes to this project are listed here. Versions follow [Semantic V
 
 ### Changed
 
+- README: the dashboard section says that the dashboard replays the host runs, and names the three files that report the QNX 8.0 runs.
 - Architecture figure: the install and trial-boot layer is marked as run on QNX 8.0, and the attacker is named a seeded attacker; the gallery card and the slides are rendered again from it.
 - Submission text: the Potential Impact paragraph names the over-the-air update case for cars and the QNX timer pulse that ends a silent trial boot ([ADR 0015](docs/decisions/0015-seeded-attacker-and-licence-wording.md)).
 - README: the timing note follows QNX forum topic 45882; no timing figures are added.
