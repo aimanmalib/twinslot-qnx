@@ -21,7 +21,8 @@ PLANNED = {"results/qnx"}  # named as where target results will land (T4); exist
 # Version strings and identifiers whose digits are not counts. Every other number in HANTAR.md must be
 # one of the counts recomputed from results/ (published_counts below).
 NAMED_NUMBERS = ("QNX SDP 8.0", "QNX 8.0", "qnx-sdp-8.0", "SHA-256", "Ed25519", "C11", "R156", "ISO 24089",
-                 "ISO 26262", "OpenSSL 3", "jsmn 1.1.0", "clang 22.1.8", "x86_64", "Python 3", "kill -9")
+                 "ISO 26262", "OpenSSL 3", "jsmn 1.1.0", "clang 22.1.8", "x86_64", "Python 3", "kill -9",
+                 "forum topic 45882")
 NOT_ON_TARGET_YET = re.compile(r"(?<!to be )built on the target with|built with the QNX target|runs natively|"
                                r"nothing is cross-compiled|from the same files, with", re.I)
 QNX_CALLS = ("io_open", "EACCES", "MsgReceive", "MsgSendPulse", "MsgSend", "name_attach", "name_open",

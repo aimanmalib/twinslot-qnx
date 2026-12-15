@@ -95,8 +95,9 @@ built on the target, 0 accepted, each for the host's reason, and runs the codela
 ## Challenges I ran into
 
 A kill is only proven safe at every moment if the test kills at every moment, so every write is a
-numbered crash point. Each main claim has a sabotage build the test must catch. The license allows no
-QNX timing numbers, so every result is a count.
+numbered crash point. Each main claim has a sabotage build the test must catch. Every result is a count:
+I have not timed twinslot's own code. QNX asks entries not to publish evaluations of QNX's own software
+(forum topic 45882).
 
 ## Accomplishments that I'm proud of
 
