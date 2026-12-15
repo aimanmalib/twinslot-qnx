@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="twinslot architecture: a metadata check chain feeds an A/B installer under a QNX boot supervisor">
-  <!-- Drawn by hand from docs/decisions and the planned src/ layout. Colours match docs/media/logo.svg. -->
+  <!-- Drawn by hand from docs/decisions and the src/ layout. Colours match docs/media/logo.svg. -->
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#4c6a5e"/>
@@ -65,10 +65,11 @@
   <text x="618" y="172" class="s">mix-and-match</text>
   <text x="618" y="194" class="s">endless data</text>
   <text x="618" y="216" class="s">a single stolen key</text>
-  <text x="618" y="252" class="s">+ AI attacker output</text>
+  <text x="618" y="240" class="s">+ seeded attacker</text>
+  <text x="618" y="256" class="s">packages</text>
 
   <!-- 3. QNX processes -->
-  <text x="28" y="368" class="h">3 · Install and trial boot (src/qnx, QNX 8.0 · planned)</text>
+  <text x="28" y="368" class="h">3 · Install and trial boot (src/qnx, run on QNX 8.0)</text>
   <path d="M420 326v28" class="ln"/>
   <rect x="28" y="384" width="904" height="112" rx="10" class="qnx"/>
   <rect x="44" y="402" width="168" height="76" rx="6" fill="#1f3a30"/>
