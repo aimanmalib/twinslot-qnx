@@ -2,7 +2,7 @@
 # twinslot-qnx build.
 #   make host   portable core + C test drivers with the host compiler (gcc)
 #   make qnx    the same, built natively on a QNX 8.0 target with its clang
-#   make check  host build + the Python unittest suite
+#   make check  host build + the Python unittest suite + the gallery checks (docs/decisions/0017)
 #   make qnx-syntax  compile-check src/qnx/ on the host against tests/qnx_shim
 #               (our own C mistakes only; the real API is checked by make qnx)
 #   make host-sabotage  test-only ts-run whose writes are NOT crash-safe
@@ -136,6 +136,7 @@ qnx:
 
 check: host
 	python3 -m unittest discover -s tests -t .
+	python3 -m unittest tests.test_gallery tests.test_borang
 
 clean:
 	rm -rf build

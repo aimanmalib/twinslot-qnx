@@ -7,3 +7,4 @@ cd "$(dirname "$0")/.."
 for f in scripts/*.sh; do bash -n "$f"; done
 make host
 python3 -m unittest discover -s tests -t . -v
+python3 -m unittest tests.test_gallery tests.test_borang -v

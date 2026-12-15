@@ -1,0 +1,147 @@
+{
+ "_note": "The image gallery of the submission form: 3:2 at 1500 x 1000, in upload order; the first card is also the thumbnail. A terminal card shows the lines of 'log' matched by 'pick', in order, each after the previous match ('after' sets the start). A figure card shows a picture from docs/media/; 'view' crops a PNG (top right bottom left, in image pixels) and 'numbers_from' names the text file its caption numbers come from. The form cuts captions over caption_max characters.",
+ "name": "twinslot-qnx",
+ "size": [
+  1500,
+  1000
+ ],
+ "out": "docs/gallery/devpost",
+ "logo": "docs/media/logo.svg",
+ "caption_max": 119,
+ "file_max": 5242880,
+ "term_px": 24,
+ "cards": [
+  {
+   "id": "1-qnx-runs",
+   "kind": "terminal",
+   "title": "twinslot-qnx: a car update client for QNX 8.0",
+   "caption": "10 of 10 runs on QNX 8.0 match their scenario: attacks rejected, the good update committed, bad versions rolled back.",
+   "log": "results/qnx/RUN.md",
+   "term_px": 26,
+   "pick": [
+    "^- System:",
+    "^- Runs matching",
+    "^\\| Run \\|",
+    "^\\|---",
+    "^\\| `arbitrary-software`",
+    "^\\| `eacces`",
+    "^\\| `endless-data`",
+    "^\\| `freeze`",
+    "^\\| `mix-and-match`",
+    "^\\| `partial-key`",
+    "^\\| `rollback`",
+    "^\\| `update-ok`",
+    "^\\| `v2-bad`",
+    "^\\| `v2-silent`"
+   ]
+  },
+  {
+   "id": "2-architecture",
+   "kind": "figure",
+   "title": "How it works",
+   "caption": "Download, a chain of signed metadata checks, then install into the inactive slot and boot it on trial.",
+   "figure": "docs/media/architecture.svg",
+   "figure_bg": "#f4f1ea"
+  },
+  {
+   "id": "3-attacks",
+   "kind": "figure",
+   "title": "Six attacks, one good update",
+   "caption": "Six attacks, refused for six different reasons, and the good update accepted: 7/7 verdicts as expected.",
+   "figure": "docs/media/attacks.svg"
+  },
+  {
+   "id": "4-kill-9",
+   "kind": "figure",
+   "title": "kill -9 in the middle of an install",
+   "caption": "Kill -9 at crash point 4 on QNX: the restart finishes the install and commits version 2. 44/44 cuts recover.",
+   "figure": "docs/media/qnx-crashcut.svg"
+  },
+  {
+   "id": "5-rollback",
+   "kind": "terminal",
+   "title": "A bad version 2, killed at every step",
+   "caption": "A faulty version 2, killed at each of 21 crash points on QNX: every time the car comes back on version 1.",
+   "log": "results/qnx/crashcut.md",
+   "pick": [
+    "^- Crash points",
+    "^- Cuts recovered",
+    "^\\| run \\|",
+    "^\\|---",
+    "^\\| `v2-bad-k01`",
+    "^\\| `v2-bad-k02`",
+    "^\\| `v2-bad-k03`",
+    "^\\| `v2-bad-k04`",
+    "^\\| `v2-bad-k05`",
+    "^\\| `v2-bad-k06`",
+    "^\\| `v2-bad-k19`",
+    "^\\| `v2-bad-k20`",
+    "^\\| `v2-bad-k21`",
+    "^\\| `v2-bad-k22`"
+   ],
+   "term_px": 22
+  },
+  {
+   "id": "6-attacker",
+   "kind": "terminal",
+   "title": "150 broken packages, 0 accepted",
+   "caption": "150 broken packages replayed on QNX through ts-verify: 150 rejected, 0 accepted, and 151/151 verdicts match the host.",
+   "log": "results/qnx/attacker.md",
+   "pick": [
+    "^\\| \\| packages",
+    "^\\|---",
+    "^\\| broken packages",
+    "^\\| rejected",
+    "^\\| \\*\\*accepted",
+    "^\\| same verdict",
+    "^\\| reason \\|",
+    "^\\|---",
+    "^\\| `snapshot-mismatch`",
+    "^\\| `malformed`",
+    "^\\| `signature-quorum`",
+    "^\\| `metadata-too-large`",
+    "^\\| `missing-file`",
+    "^\\| `length-exceeded`",
+    "^\\| `length-short`",
+    "^\\| `target-hash-mismatch`"
+   ],
+   "term_px": 24
+  },
+  {
+   "id": "7-cpu-load",
+   "kind": "terminal",
+   "title": "The update while every CPU is busy",
+   "caption": "The good update played 30 times on QNX while 4 busy loops share its priority: 30 of 30 commit, every loop survives.",
+   "log": "results/qnx/hog/RUN.md",
+   "pick": [
+    "^- target:",
+    "^- scenario:",
+    "^- load:",
+    "^\\| check \\|",
+    "^\\|---",
+    "^\\| agent reports",
+    "^\\| trial verdict",
+    "^\\| run ends",
+    "^\\| no process",
+    "^\\| every busy loop",
+    "^\\| \\*\\*all five",
+    "^Counts only"
+   ]
+  },
+  {
+   "id": "8-dashboard",
+   "kind": "figure",
+   "title": "Replay every crash point",
+   "caption": "The replay dashboard from the host runs: pick any of the 21 crash points, see both slots before the kill and after.",
+   "figure": "docs/media/dashboard.png",
+   "view": [
+    300,
+    70,
+    1582,
+    70
+   ],
+   "numbers_from": "results/host/crashcut.md",
+   "figure_bg": "#12261f"
+  }
+ ]
+}
