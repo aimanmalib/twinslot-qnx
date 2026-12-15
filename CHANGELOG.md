@@ -2,7 +2,9 @@
 
 All notable changes to this project are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## [1.0.0] - 2026-12-15
+
+First tagged release, made when the repository became public for the QNX Global Hackathon. Everything below is in it.
 
 ### Added
 
